@@ -1,8 +1,15 @@
-import { Controller, Get } from '@nestjs/common';
+
+import {
+  Controller,
+  Get,
+  UseGuards,
+} from '@nestjs/common';
+
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 import {
   AiServiceService,
-  AIServiceStatus,
+  type AIServiceStatus,
 } from './ai-service.service';
 
 @Controller('internal/ai-service')
@@ -12,6 +19,7 @@ export class AiServiceController {
   ) {}
 
   @Get('status')
+  @UseGuards(JwtAuthGuard)
   async getStatus(): Promise<AIServiceStatus> {
     return this.aiService.getStatus();
   }

@@ -1,22 +1,49 @@
+
 import { Test, TestingModule } from '@nestjs/testing';
+
 import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { PrismaService } from './prisma/prisma.service';
 
 describe('AppController', () => {
-  let appController: AppController;
+  let controller: AppController;
+
+  const prismaServiceMock = {
+    $queryRaw: jest.fn(),
+  };
 
   beforeEach(async () => {
-    const app: TestingModule = await Test.createTestingModule({
-      controllers: [AppController],
-      providers: [AppService],
-    }).compile();
+    jest.clearAllMocks();
 
-    appController = app.get<AppController>(AppController);
+    prismaServiceMock.$queryRaw.mockResolvedValue([
+      { '?column?': 1 },
+    ]);
+
+    const module: TestingModule =
+      await Test.createTestingModule({
+        controllers: [AppController],
+        providers: [
+          {
+            provide: PrismaService,
+            useValue: prismaServiceMock,
+          },
+        ],
+      }).compile();
+
+    controller = module.get<AppController>(AppController);
   });
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
+  describe('health', () => {
+    it('should return API and database status', async () => {
+      const result = await controller.health();
+
+      expect(result).toEqual({
+        status: 'ok',
+        service: 'lifeflow-api',
+        database: 'connected',
+        timestamp: expect.any(String),
+      });
+
+      expect(prismaServiceMock.$queryRaw).toHaveBeenCalledTimes(1);
     });
   });
 });

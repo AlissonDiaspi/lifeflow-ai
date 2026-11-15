@@ -1,12 +1,13 @@
-from fastapi import Depends, FastAPI
+
+from fastapi import FastAPI, Depends
 
 from app.core.config import settings
 from app.core.security import verify_internal_api_key
+from app.api.chat import router as chat_router
 
 
 app = FastAPI(
     title=settings.APP_NAME,
-    description="LifeFlow AI - Artificial Intelligence Service",
     version="0.1.0",
 )
 
@@ -16,7 +17,6 @@ async def health():
     return {
         "status": "ok",
         "service": "lifeflow-ai-service",
-        "environment": settings.APP_ENV,
     }
 
 
@@ -30,3 +30,6 @@ async def internal_status():
         "service": "lifeflow-ai-service",
         "communication": "authenticated",
     }
+
+
+app.include_router(chat_router)
