@@ -42,3 +42,8 @@ export type Conversation = Prisma.ConversationModel
  * 
  */
 export type ChatMessage = Prisma.ChatMessageModel
+/**
+ * Model ToolApproval
+ * 
+ */
+export type ToolApproval = Prisma.ToolApprovalModel

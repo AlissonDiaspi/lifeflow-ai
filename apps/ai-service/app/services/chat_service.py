@@ -2,11 +2,32 @@
 from uuid import uuid4
 
 from app.core.config import settings
-from app.schemas.chat import ChatRequest, ChatResponse
-from app.services.llm_service import llm_service
+from app.schemas.chat import (
+    ApprovalRequest,
+    ChatRequest,
+    ChatResponse,
+    RecoveryRequest,
+)
+from app.services.agent_service import (
+    AgentResult,
+    agent_service,
+)
 
 
 class ChatService:
+    @staticmethod
+    def _build_response(
+        conversation_id: str,
+        result: AgentResult,
+    ) -> ChatResponse:
+        return ChatResponse(
+            conversation_id=conversation_id,
+            reply=result.reply,
+            model=settings.GEMINI_MODEL,
+            status=result.status,
+            pending_approval=result.pending_approval,
+        )
+
     async def process(
         self,
         request: ChatRequest,
@@ -20,17 +41,49 @@ class ChatService:
             for message in request.messages
         ):
             raise ValueError(
-                "A conversation must contain a user message"
+                "A conversa precisa conter "
+                "uma mensagem do usuário."
             )
 
-        reply = await llm_service.generate(
+        result = await agent_service.process(
             messages=request.messages,
+            conversation_id=conversation_id,
         )
 
-        return ChatResponse(
-            conversation_id=conversation_id,
-            reply=reply,
-            model=settings.GEMINI_MODEL,
+        return self._build_response(
+            conversation_id,
+            result,
+        )
+
+    async def approve(
+        self,
+        request: ApprovalRequest,
+    ) -> ChatResponse:
+        result = await agent_service.resume(
+            conversation_id=request.conversation_id,
+            interrupt_id=request.interrupt_id,
+            approved=request.approved,
+        )
+
+        return self._build_response(
+            request.conversation_id,
+            result,
+        )
+
+    async def recover(
+        self,
+        request: RecoveryRequest,
+    ) -> ChatResponse:
+        result = await agent_service.recover_response(
+            conversation_id=request.conversation_id,
+            interrupt_id=request.interrupt_id,
+            tool_name=request.tool_name,
+            tool_index=request.tool_index,
+        )
+
+        return self._build_response(
+            request.conversation_id,
+            result,
         )
 
 

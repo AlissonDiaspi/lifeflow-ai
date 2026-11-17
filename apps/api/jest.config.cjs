@@ -14,13 +14,40 @@ module.exports = {
   },
 
   transform: {
-  '^.+\\.tsx?$': [
-    'ts-jest',
-    {
-      tsconfig: '<rootDir>/tsconfig.json',
-    },
+    '^.+\\.tsx?$': [
+      'ts-jest',
+      {
+        tsconfig: {
+          target: 'ES2022',
+          module: 'CommonJS',
+          moduleResolution: 'Node',
+          resolvePackageJsonExports: false,
+          resolvePackageJsonImports: false,
+          esModuleInterop: true,
+        },
+      },
+    ],
+
+    '^.+\\.jsx?$': [
+      'ts-jest',
+      {
+        tsconfig: {
+          target: 'ES2022',
+          module: 'CommonJS',
+          moduleResolution: 'Node',
+          resolvePackageJsonExports: false,
+          resolvePackageJsonImports: false,
+          esModuleInterop: true,
+          allowJs: true,
+        },
+      },
+    ],
+  },
+
+  transformIgnorePatterns: [
+    '<rootDir>/../../node_modules/.pnpm/(?!(?:@nestjs\\+jwt)@)',
+    '<rootDir>/node_modules/(?!@nestjs/jwt/)',
   ],
-},
 
   collectCoverageFrom: [
     'src/**/*.(t|j)s',

@@ -1,53 +1,67 @@
 
-import logging
+from fastapi import APIRouter, Depends, Header, HTTPException, status
 
-from fastapi import APIRouter, Depends, HTTPException
-from google.genai.errors import APIError
-
-from app.core.security import verify_internal_api_key
-from app.schemas.chat import ChatRequest, ChatResponse
+from app.core.config import settings
+from app.schemas.chat import (
+    ApprovalRequest,
+    ChatRequest,
+    ChatResponse,
+    RecoveryRequest,
+)
 from app.services.chat_service import chat_service
 
 
-logger = logging.getLogger(__name__)
+async def verify_internal_api_key(
+    x_internal_api_key: str | None = Header(default=None),
+) -> None:
+    expected_key = settings.INTERNAL_API_KEY
+
+    if (
+        not expected_key
+        or not x_internal_api_key
+        or x_internal_api_key != expected_key
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid internal API key",
+        )
+
 
 router = APIRouter(
     prefix="/internal/chat",
-    tags=["LifeChat"],
+    tags=["Internal Chat"],
     dependencies=[Depends(verify_internal_api_key)],
 )
 
 
 @router.post("/", response_model=ChatResponse)
-async def chat(request: ChatRequest) -> ChatResponse:
+async def process_chat(request: ChatRequest):
     try:
         return await chat_service.process(request)
-
     except ValueError as exc:
         raise HTTPException(
-            status_code=422,
+            status_code=status.HTTP_409_CONFLICT,
             detail=str(exc),
         ) from exc
 
-    except APIError as exc:
-        logger.error(
-            "Erro na API do Gemini: status=%s",
-            exc.code,
-        )
 
-        if exc.code == 429:
-            raise HTTPException(
-                status_code=503,
-                detail="Limite de requisições do Gemini atingido.",
-            ) from exc
-
-        if exc.code in (401, 403):
-            raise HTTPException(
-                status_code=502,
-                detail="Falha na autenticação com o provedor de IA.",
-            ) from exc
-
+@router.post("/approvals", response_model=ChatResponse)
+async def approve_tool(request: ApprovalRequest):
+    try:
+        return await chat_service.approve(request)
+    except ValueError as exc:
         raise HTTPException(
-            status_code=502,
-            detail="Não foi possível obter uma resposta do Gemini.",
+            status_code=status.HTTP_409_CONFLICT,
+            detail=str(exc),
+        ) from exc
+
+
+@router.post("/recover", response_model=ChatResponse)
+async def recover_chat(request: RecoveryRequest):
+    try:
+        return await chat_service.recover(request)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=str(exc),
         ) from exc
