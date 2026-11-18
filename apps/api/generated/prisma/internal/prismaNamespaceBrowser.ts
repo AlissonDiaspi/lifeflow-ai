@@ -56,7 +56,9 @@ export const ModelName = {
   Session: 'Session',
   Conversation: 'Conversation',
   ChatMessage: 'ChatMessage',
-  ToolApproval: 'ToolApproval'
+  ToolApproval: 'ToolApproval',
+  GmailAccount: 'GmailAccount',
+  GmailOAuthState: 'GmailOAuthState'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -147,6 +149,35 @@ export const ToolApprovalScalarFieldEnum = {
 } as const
 
 export type ToolApprovalScalarFieldEnum = (typeof ToolApprovalScalarFieldEnum)[keyof typeof ToolApprovalScalarFieldEnum]
+
+
+export const GmailAccountScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  email: 'email',
+  googleAccountId: 'googleAccountId',
+  accessTokenEncrypted: 'accessTokenEncrypted',
+  refreshTokenEncrypted: 'refreshTokenEncrypted',
+  tokenExpiresAt: 'tokenExpiresAt',
+  scopes: 'scopes',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GmailAccountScalarFieldEnum = (typeof GmailAccountScalarFieldEnum)[keyof typeof GmailAccountScalarFieldEnum]
+
+
+export const GmailOAuthStateScalarFieldEnum = {
+  id: 'id',
+  stateHash: 'stateHash',
+  userId: 'userId',
+  codeVerifierEncrypted: 'codeVerifierEncrypted',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type GmailOAuthStateScalarFieldEnum = (typeof GmailOAuthStateScalarFieldEnum)[keyof typeof GmailOAuthStateScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -22,6 +21,7 @@ model User {
 
   sessions      Session[]
   conversations Conversation[]
+  gmailAccounts GmailAccount[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -104,4 +104,40 @@ model ToolApproval {
   conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 
   @@index([conversationId, status])
+}
+
+model GmailAccount {
+  id              String @id @default(uuid())
+  userId          String
+  email           String
+  googleAccountId String
+
+  accessTokenEncrypted  String  @db.Text
+  refreshTokenEncrypted String? @db.Text
+
+  tokenExpiresAt DateTime?
+
+  scopes String[] @default([])
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, googleAccountId])
+  @@index([userId, isActive])
+}
+
+model GmailOAuthState {
+  id                    String   @id @default(uuid())
+  stateHash             String   @unique
+  userId                String
+  codeVerifierEncrypted String   @db.Text
+  expiresAt             DateTime
+  createdAt             DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
 }

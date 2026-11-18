@@ -47,3 +47,13 @@ export type ChatMessage = Prisma.ChatMessageModel
  * 
  */
 export type ToolApproval = Prisma.ToolApprovalModel
+/**
+ * Model GmailAccount
+ * 
+ */
+export type GmailAccount = Prisma.GmailAccountModel
+/**
+ * Model GmailOAuthState
+ * 
+ */
+export type GmailOAuthState = Prisma.GmailOAuthStateModel

@@ -15,6 +15,7 @@ import { AiServiceModule } from './ai-service/ai-service.module';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { ChatModule } from './chat/chat.module';
+import { GmailModule } from './gmail/gmail.module';
 
 @Module({
   imports: [
@@ -40,6 +41,7 @@ import { ChatModule } from './chat/chat.module';
     UsersModule,
     AuthModule,
     ChatModule,
+    GmailModule,
   ],
 
   controllers: [AppController],
