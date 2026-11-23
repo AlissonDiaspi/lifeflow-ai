@@ -26,3 +26,59 @@ export const ApprovalStatus = {
 } as const
 
 export type ApprovalStatus = (typeof ApprovalStatus)[keyof typeof ApprovalStatus]
+
+
+export const GmailMessageCategory = {
+  UNCLASSIFIED: 'UNCLASSIFIED',
+  PRIMARY: 'PRIMARY',
+  WORK: 'WORK',
+  PERSONAL: 'PERSONAL',
+  FINANCE: 'FINANCE',
+  PROMOTIONS: 'PROMOTIONS',
+  SOCIAL: 'SOCIAL',
+  SPAM: 'SPAM',
+  OTHER: 'OTHER'
+} as const
+
+export type GmailMessageCategory = (typeof GmailMessageCategory)[keyof typeof GmailMessageCategory]
+
+
+export const GmailMessagePriority = {
+  UNCLASSIFIED: 'UNCLASSIFIED',
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  URGENT: 'URGENT'
+} as const
+
+export type GmailMessagePriority = (typeof GmailMessagePriority)[keyof typeof GmailMessagePriority]
+
+
+export const GmailProcessingStatus = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED'
+} as const
+
+export type GmailProcessingStatus = (typeof GmailProcessingStatus)[keyof typeof GmailProcessingStatus]
+
+
+export const GmailSyncStatus = {
+  IDLE: 'IDLE',
+  RUNNING: 'RUNNING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED'
+} as const
+
+export type GmailSyncStatus = (typeof GmailSyncStatus)[keyof typeof GmailSyncStatus]
+
+
+export const GmailBootstrapStatus = {
+  NOT_STARTED: 'NOT_STARTED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  AWAITING_RECONCILIATION: 'AWAITING_RECONCILIATION',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type GmailBootstrapStatus = (typeof GmailBootstrapStatus)[keyof typeof GmailBootstrapStatus]

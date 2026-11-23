@@ -7,10 +7,18 @@ datasource db {
   provider = "postgresql"
 }
 
+// ======================================================
+// SISTEMA
+// ======================================================
+
 model SystemHealth {
   id        String   @id @default(uuid())
   createdAt DateTime @default(now())
 }
+
+// ======================================================
+// USUÁRIOS E AUTENTICAÇÃO
+// ======================================================
 
 model User {
   id           String  @id @default(uuid())
@@ -46,6 +54,10 @@ model Session {
   @@index([expiresAt])
 }
 
+// ======================================================
+// LIFECHAT
+// ======================================================
+
 enum MessageRole {
   USER
   ASSISTANT
@@ -78,6 +90,10 @@ model ChatMessage {
   @@index([conversationId, createdAt])
 }
 
+// ======================================================
+// APROVAÇÕES DE FERRAMENTAS
+// ======================================================
+
 enum ApprovalStatus {
   PENDING
   PROCESSING
@@ -106,16 +122,19 @@ model ToolApproval {
   @@index([conversationId, status])
 }
 
+// ======================================================
+// GMAIL — CONTAS E AUTORIZAÇÃO OAUTH
+// ======================================================
+
 model GmailAccount {
   id              String @id @default(uuid())
   userId          String
   email           String
   googleAccountId String
 
-  accessTokenEncrypted  String  @db.Text
-  refreshTokenEncrypted String? @db.Text
-
-  tokenExpiresAt DateTime?
+  accessTokenEncrypted  String    @db.Text
+  refreshTokenEncrypted String?   @db.Text
+  tokenExpiresAt        DateTime?
 
   scopes String[] @default([])
 
@@ -125,6 +144,10 @@ model GmailAccount {
   updatedAt DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  threads   GmailThread[]
+  messages  GmailMessage[]
+  syncState GmailSyncState?
 
   @@unique([userId, googleAccountId])
   @@index([userId, isActive])
@@ -140,4 +163,214 @@ model GmailOAuthState {
 
   @@index([userId])
   @@index([expiresAt])
+}
+
+// ======================================================
+// SMART INBOX — THREADS
+// ======================================================
+
+model GmailThread {
+  id             String @id @default(uuid())
+  gmailAccountId String
+  gmailThreadId  String
+
+  subject String? @db.Text
+  snippet String? @db.Text
+
+  lastMessageAt DateTime?
+
+  messageCount Int @default(0)
+
+  isUnread Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  gmailAccount GmailAccount @relation(fields: [gmailAccountId], references: [id], onDelete: Cascade)
+
+  messages GmailMessage[]
+
+  @@unique([gmailAccountId, gmailThreadId])
+  @@index([gmailAccountId, lastMessageAt])
+  @@index([gmailAccountId, isUnread])
+}
+
+// ======================================================
+// SMART INBOX — ENUMS DE CLASSIFICAÇÃO
+// ======================================================
+
+enum GmailMessageCategory {
+  UNCLASSIFIED
+  PRIMARY
+  WORK
+  PERSONAL
+  FINANCE
+  PROMOTIONS
+  SOCIAL
+  SPAM
+  OTHER
+}
+
+enum GmailMessagePriority {
+  UNCLASSIFIED
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum GmailProcessingStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+// ======================================================
+// SMART INBOX — MENSAGENS
+// ======================================================
+
+model GmailMessage {
+  id             String  @id @default(uuid())
+  gmailAccountId String
+  gmailThreadId  String?
+
+  gmailMessageId String
+
+  // Identificação
+  internetMessageId String?
+
+  subject String? @db.Text
+
+  fromAddress String? @db.Text
+  fromName    String? @db.Text
+
+  toAddresses  String[] @default([])
+  ccAddresses  String[] @default([])
+  bccAddresses String[] @default([])
+
+  replyToAddress String? @db.Text
+
+  // Conteúdo
+  snippet  String? @db.Text
+  bodyText String? @db.Text
+  bodyHtml String? @db.Text
+
+  // Metadados do Gmail
+  labelIds String[] @default([])
+
+  gmailHistoryId String?
+
+  internalDate DateTime?
+  sentAt       DateTime?
+  receivedAt   DateTime?
+
+  sizeEstimate Int?
+
+  hasAttachments Boolean @default(false)
+
+  isUnread    Boolean @default(false)
+  isStarred   Boolean @default(false)
+  isImportant Boolean @default(false)
+
+  // Classificação futura por IA
+  category GmailMessageCategory @default(UNCLASSIFIED)
+
+  priority GmailMessagePriority @default(UNCLASSIFIED)
+
+  processingStatus GmailProcessingStatus @default(PENDING)
+
+  // Processamento futuro
+  aiSummary String? @db.Text
+
+  requiresAction Boolean?
+
+  actionDescription String? @db.Text
+
+  deadlineAt DateTime?
+
+  processedAt DateTime?
+
+  processingError String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  gmailAccount GmailAccount @relation(fields: [gmailAccountId], references: [id], onDelete: Cascade)
+
+  thread GmailThread? @relation(fields: [gmailThreadId], references: [id], onDelete: SetNull)
+
+  // Evita mensagens duplicadas na mesma conta.
+  @@unique([gmailAccountId, gmailMessageId])
+  @@index([gmailAccountId, receivedAt])
+  @@index([gmailAccountId, isUnread])
+  @@index([gmailAccountId, category])
+  @@index([gmailAccountId, priority])
+  @@index([gmailAccountId, processingStatus])
+  @@index([gmailThreadId])
+  @@index([deadlineAt])
+}
+
+// ======================================================
+// SMART INBOX — SINCRONIZAÇÃO
+// ======================================================
+
+enum GmailSyncStatus {
+  IDLE
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+enum GmailBootstrapStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  AWAITING_RECONCILIATION
+  COMPLETED
+}
+
+model GmailSyncState {
+  id             String @id @default(uuid())
+  gmailAccountId String @unique
+
+  // Cursor confirmado para sincronização incremental.
+  lastHistoryId String?
+
+  // Estado da importação inicial.
+  bootstrapStatus GmailBootstrapStatus @default(NOT_STARTED)
+
+  // Cursor capturado antes da importação inicial.
+  bootstrapHistoryId String?
+
+  // Próxima página da importação inicial.
+  bootstrapPageToken String? @db.Text
+
+  bootstrapStartedAt   DateTime?
+  bootstrapCompletedAt DateTime?
+
+  status GmailSyncStatus @default(IDLE)
+
+  lastSyncStartedAt    DateTime?
+  lastSyncCompletedAt  DateTime?
+  lastSuccessfulSyncAt DateTime?
+
+  lastError String? @db.Text
+
+  totalMessagesSynced  Int @default(0)
+  lastSyncMessageCount Int @default(0)
+
+  // Controle de concorrência.
+  lockExpiresAt DateTime?
+
+  // Identificador exclusivo de cada execução.
+  lockOwnerId String? @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  gmailAccount GmailAccount @relation(fields: [gmailAccountId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([bootstrapStatus])
+  @@index([lastSuccessfulSyncAt])
 }

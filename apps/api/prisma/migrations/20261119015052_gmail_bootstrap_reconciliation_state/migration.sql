@@ -1,0 +1,2 @@
+-- AlterEnum
+ALTER TYPE "GmailBootstrapStatus" ADD VALUE 'AWAITING_RECONCILIATION';

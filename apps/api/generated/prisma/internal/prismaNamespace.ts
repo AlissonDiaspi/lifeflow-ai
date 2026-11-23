@@ -404,7 +404,10 @@ export const ModelName = {
   ChatMessage: 'ChatMessage',
   ToolApproval: 'ToolApproval',
   GmailAccount: 'GmailAccount',
-  GmailOAuthState: 'GmailOAuthState'
+  GmailOAuthState: 'GmailOAuthState',
+  GmailThread: 'GmailThread',
+  GmailMessage: 'GmailMessage',
+  GmailSyncState: 'GmailSyncState'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -420,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "systemHealth" | "user" | "session" | "conversation" | "chatMessage" | "toolApproval" | "gmailAccount" | "gmailOAuthState"
+    modelProps: "systemHealth" | "user" | "session" | "conversation" | "chatMessage" | "toolApproval" | "gmailAccount" | "gmailOAuthState" | "gmailThread" | "gmailMessage" | "gmailSyncState"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1016,6 +1019,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    GmailThread: {
+      payload: Prisma.$GmailThreadPayload<ExtArgs>
+      fields: Prisma.GmailThreadFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GmailThreadFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailThreadPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GmailThreadFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailThreadPayload>
+        }
+        findFirst: {
+          args: Prisma.GmailThreadFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailThreadPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GmailThreadFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailThreadPayload>
+        }
+        findMany: {
+          args: Prisma.GmailThreadFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailThreadPayload>[]
+        }
+        create: {
+          args: Prisma.GmailThreadCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailThreadPayload>
+        }
+        createMany: {
+          args: Prisma.GmailThreadCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GmailThreadCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailThreadPayload>[]
+        }
+        delete: {
+          args: Prisma.GmailThreadDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailThreadPayload>
+        }
+        update: {
+          args: Prisma.GmailThreadUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailThreadPayload>
+        }
+        deleteMany: {
+          args: Prisma.GmailThreadDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GmailThreadUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GmailThreadUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailThreadPayload>[]
+        }
+        upsert: {
+          args: Prisma.GmailThreadUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailThreadPayload>
+        }
+        aggregate: {
+          args: Prisma.GmailThreadAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGmailThread>
+        }
+        groupBy: {
+          args: Prisma.GmailThreadGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GmailThreadGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GmailThreadCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GmailThreadCountAggregateOutputType> | number
+        }
+      }
+    }
+    GmailMessage: {
+      payload: Prisma.$GmailMessagePayload<ExtArgs>
+      fields: Prisma.GmailMessageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GmailMessageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailMessagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GmailMessageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailMessagePayload>
+        }
+        findFirst: {
+          args: Prisma.GmailMessageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailMessagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GmailMessageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailMessagePayload>
+        }
+        findMany: {
+          args: Prisma.GmailMessageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailMessagePayload>[]
+        }
+        create: {
+          args: Prisma.GmailMessageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailMessagePayload>
+        }
+        createMany: {
+          args: Prisma.GmailMessageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GmailMessageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailMessagePayload>[]
+        }
+        delete: {
+          args: Prisma.GmailMessageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailMessagePayload>
+        }
+        update: {
+          args: Prisma.GmailMessageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailMessagePayload>
+        }
+        deleteMany: {
+          args: Prisma.GmailMessageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GmailMessageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GmailMessageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailMessagePayload>[]
+        }
+        upsert: {
+          args: Prisma.GmailMessageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailMessagePayload>
+        }
+        aggregate: {
+          args: Prisma.GmailMessageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGmailMessage>
+        }
+        groupBy: {
+          args: Prisma.GmailMessageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GmailMessageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GmailMessageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GmailMessageCountAggregateOutputType> | number
+        }
+      }
+    }
+    GmailSyncState: {
+      payload: Prisma.$GmailSyncStatePayload<ExtArgs>
+      fields: Prisma.GmailSyncStateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GmailSyncStateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailSyncStatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GmailSyncStateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailSyncStatePayload>
+        }
+        findFirst: {
+          args: Prisma.GmailSyncStateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailSyncStatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GmailSyncStateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailSyncStatePayload>
+        }
+        findMany: {
+          args: Prisma.GmailSyncStateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailSyncStatePayload>[]
+        }
+        create: {
+          args: Prisma.GmailSyncStateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailSyncStatePayload>
+        }
+        createMany: {
+          args: Prisma.GmailSyncStateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GmailSyncStateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailSyncStatePayload>[]
+        }
+        delete: {
+          args: Prisma.GmailSyncStateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailSyncStatePayload>
+        }
+        update: {
+          args: Prisma.GmailSyncStateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailSyncStatePayload>
+        }
+        deleteMany: {
+          args: Prisma.GmailSyncStateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GmailSyncStateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GmailSyncStateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailSyncStatePayload>[]
+        }
+        upsert: {
+          args: Prisma.GmailSyncStateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GmailSyncStatePayload>
+        }
+        aggregate: {
+          args: Prisma.GmailSyncStateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGmailSyncState>
+        }
+        groupBy: {
+          args: Prisma.GmailSyncStateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GmailSyncStateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GmailSyncStateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GmailSyncStateCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1158,6 +1383,89 @@ export const GmailOAuthStateScalarFieldEnum = {
 export type GmailOAuthStateScalarFieldEnum = (typeof GmailOAuthStateScalarFieldEnum)[keyof typeof GmailOAuthStateScalarFieldEnum]
 
 
+export const GmailThreadScalarFieldEnum = {
+  id: 'id',
+  gmailAccountId: 'gmailAccountId',
+  gmailThreadId: 'gmailThreadId',
+  subject: 'subject',
+  snippet: 'snippet',
+  lastMessageAt: 'lastMessageAt',
+  messageCount: 'messageCount',
+  isUnread: 'isUnread',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GmailThreadScalarFieldEnum = (typeof GmailThreadScalarFieldEnum)[keyof typeof GmailThreadScalarFieldEnum]
+
+
+export const GmailMessageScalarFieldEnum = {
+  id: 'id',
+  gmailAccountId: 'gmailAccountId',
+  gmailThreadId: 'gmailThreadId',
+  gmailMessageId: 'gmailMessageId',
+  internetMessageId: 'internetMessageId',
+  subject: 'subject',
+  fromAddress: 'fromAddress',
+  fromName: 'fromName',
+  toAddresses: 'toAddresses',
+  ccAddresses: 'ccAddresses',
+  bccAddresses: 'bccAddresses',
+  replyToAddress: 'replyToAddress',
+  snippet: 'snippet',
+  bodyText: 'bodyText',
+  bodyHtml: 'bodyHtml',
+  labelIds: 'labelIds',
+  gmailHistoryId: 'gmailHistoryId',
+  internalDate: 'internalDate',
+  sentAt: 'sentAt',
+  receivedAt: 'receivedAt',
+  sizeEstimate: 'sizeEstimate',
+  hasAttachments: 'hasAttachments',
+  isUnread: 'isUnread',
+  isStarred: 'isStarred',
+  isImportant: 'isImportant',
+  category: 'category',
+  priority: 'priority',
+  processingStatus: 'processingStatus',
+  aiSummary: 'aiSummary',
+  requiresAction: 'requiresAction',
+  actionDescription: 'actionDescription',
+  deadlineAt: 'deadlineAt',
+  processedAt: 'processedAt',
+  processingError: 'processingError',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GmailMessageScalarFieldEnum = (typeof GmailMessageScalarFieldEnum)[keyof typeof GmailMessageScalarFieldEnum]
+
+
+export const GmailSyncStateScalarFieldEnum = {
+  id: 'id',
+  gmailAccountId: 'gmailAccountId',
+  lastHistoryId: 'lastHistoryId',
+  bootstrapStatus: 'bootstrapStatus',
+  bootstrapHistoryId: 'bootstrapHistoryId',
+  bootstrapPageToken: 'bootstrapPageToken',
+  bootstrapStartedAt: 'bootstrapStartedAt',
+  bootstrapCompletedAt: 'bootstrapCompletedAt',
+  status: 'status',
+  lastSyncStartedAt: 'lastSyncStartedAt',
+  lastSyncCompletedAt: 'lastSyncCompletedAt',
+  lastSuccessfulSyncAt: 'lastSuccessfulSyncAt',
+  lastError: 'lastError',
+  totalMessagesSynced: 'totalMessagesSynced',
+  lastSyncMessageCount: 'lastSyncMessageCount',
+  lockExpiresAt: 'lockExpiresAt',
+  lockOwnerId: 'lockOwnerId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GmailSyncStateScalarFieldEnum = (typeof GmailSyncStateScalarFieldEnum)[keyof typeof GmailSyncStateScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1292,6 +1600,76 @@ export type EnumApprovalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$P
  * Reference to a field of type 'ApprovalStatus[]'
  */
 export type ListEnumApprovalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ApprovalStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'GmailMessageCategory'
+ */
+export type EnumGmailMessageCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GmailMessageCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'GmailMessageCategory[]'
+ */
+export type ListEnumGmailMessageCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GmailMessageCategory[]'>
+    
+
+
+/**
+ * Reference to a field of type 'GmailMessagePriority'
+ */
+export type EnumGmailMessagePriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GmailMessagePriority'>
+    
+
+
+/**
+ * Reference to a field of type 'GmailMessagePriority[]'
+ */
+export type ListEnumGmailMessagePriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GmailMessagePriority[]'>
+    
+
+
+/**
+ * Reference to a field of type 'GmailProcessingStatus'
+ */
+export type EnumGmailProcessingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GmailProcessingStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'GmailProcessingStatus[]'
+ */
+export type ListEnumGmailProcessingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GmailProcessingStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'GmailBootstrapStatus'
+ */
+export type EnumGmailBootstrapStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GmailBootstrapStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'GmailBootstrapStatus[]'
+ */
+export type ListEnumGmailBootstrapStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GmailBootstrapStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'GmailSyncStatus'
+ */
+export type EnumGmailSyncStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GmailSyncStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'GmailSyncStatus[]'
+ */
+export type ListEnumGmailSyncStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GmailSyncStatus[]'>
     
 
 
@@ -1467,6 +1845,9 @@ export type GlobalOmitConfig = {
   toolApproval?: Prisma.ToolApprovalOmit
   gmailAccount?: Prisma.GmailAccountOmit
   gmailOAuthState?: Prisma.GmailOAuthStateOmit
+  gmailThread?: Prisma.GmailThreadOmit
+  gmailMessage?: Prisma.GmailMessageOmit
+  gmailSyncState?: Prisma.GmailSyncStateOmit
 }
 
 /* Types for Logging */

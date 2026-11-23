@@ -57,3 +57,18 @@ export type GmailAccount = Prisma.GmailAccountModel
  * 
  */
 export type GmailOAuthState = Prisma.GmailOAuthStateModel
+/**
+ * Model GmailThread
+ * 
+ */
+export type GmailThread = Prisma.GmailThreadModel
+/**
+ * Model GmailMessage
+ * 
+ */
+export type GmailMessage = Prisma.GmailMessageModel
+/**
+ * Model GmailSyncState
+ * 
+ */
+export type GmailSyncState = Prisma.GmailSyncStateModel

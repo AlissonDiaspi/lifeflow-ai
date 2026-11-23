@@ -227,6 +227,9 @@ export type GmailAccountWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"GmailAccount"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GmailAccount"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  threads?: Prisma.GmailThreadListRelationFilter
+  messages?: Prisma.GmailMessageListRelationFilter
+  syncState?: Prisma.XOR<Prisma.GmailSyncStateNullableScalarRelationFilter, Prisma.GmailSyncStateWhereInput> | null
 }
 
 export type GmailAccountOrderByWithRelationInput = {
@@ -242,6 +245,9 @@ export type GmailAccountOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  threads?: Prisma.GmailThreadOrderByRelationAggregateInput
+  messages?: Prisma.GmailMessageOrderByRelationAggregateInput
+  syncState?: Prisma.GmailSyncStateOrderByWithRelationInput
 }
 
 export type GmailAccountWhereUniqueInput = Prisma.AtLeast<{
@@ -261,6 +267,9 @@ export type GmailAccountWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"GmailAccount"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GmailAccount"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  threads?: Prisma.GmailThreadListRelationFilter
+  messages?: Prisma.GmailMessageListRelationFilter
+  syncState?: Prisma.XOR<Prisma.GmailSyncStateNullableScalarRelationFilter, Prisma.GmailSyncStateWhereInput> | null
 }, "id" | "userId_googleAccountId">
 
 export type GmailAccountOrderByWithAggregationInput = {
@@ -309,6 +318,9 @@ export type GmailAccountCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutGmailAccountsInput
+  threads?: Prisma.GmailThreadCreateNestedManyWithoutGmailAccountInput
+  messages?: Prisma.GmailMessageCreateNestedManyWithoutGmailAccountInput
+  syncState?: Prisma.GmailSyncStateCreateNestedOneWithoutGmailAccountInput
 }
 
 export type GmailAccountUncheckedCreateInput = {
@@ -323,6 +335,9 @@ export type GmailAccountUncheckedCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  threads?: Prisma.GmailThreadUncheckedCreateNestedManyWithoutGmailAccountInput
+  messages?: Prisma.GmailMessageUncheckedCreateNestedManyWithoutGmailAccountInput
+  syncState?: Prisma.GmailSyncStateUncheckedCreateNestedOneWithoutGmailAccountInput
 }
 
 export type GmailAccountUpdateInput = {
@@ -337,6 +352,9 @@ export type GmailAccountUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutGmailAccountsNestedInput
+  threads?: Prisma.GmailThreadUpdateManyWithoutGmailAccountNestedInput
+  messages?: Prisma.GmailMessageUpdateManyWithoutGmailAccountNestedInput
+  syncState?: Prisma.GmailSyncStateUpdateOneWithoutGmailAccountNestedInput
 }
 
 export type GmailAccountUncheckedUpdateInput = {
@@ -351,6 +369,9 @@ export type GmailAccountUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  threads?: Prisma.GmailThreadUncheckedUpdateManyWithoutGmailAccountNestedInput
+  messages?: Prisma.GmailMessageUncheckedUpdateManyWithoutGmailAccountNestedInput
+  syncState?: Prisma.GmailSyncStateUncheckedUpdateOneWithoutGmailAccountNestedInput
 }
 
 export type GmailAccountCreateManyInput = {
@@ -457,6 +478,11 @@ export type GmailAccountMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type GmailAccountScalarRelationFilter = {
+  is?: Prisma.GmailAccountWhereInput
+  isNot?: Prisma.GmailAccountWhereInput
+}
+
 export type GmailAccountCreateNestedManyWithoutUserInput = {
   create?: Prisma.XOR<Prisma.GmailAccountCreateWithoutUserInput, Prisma.GmailAccountUncheckedCreateWithoutUserInput> | Prisma.GmailAccountCreateWithoutUserInput[] | Prisma.GmailAccountUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.GmailAccountCreateOrConnectWithoutUserInput | Prisma.GmailAccountCreateOrConnectWithoutUserInput[]
@@ -508,6 +534,48 @@ export type GmailAccountUpdatescopesInput = {
   push?: string | string[]
 }
 
+export type GmailAccountCreateNestedOneWithoutThreadsInput = {
+  create?: Prisma.XOR<Prisma.GmailAccountCreateWithoutThreadsInput, Prisma.GmailAccountUncheckedCreateWithoutThreadsInput>
+  connectOrCreate?: Prisma.GmailAccountCreateOrConnectWithoutThreadsInput
+  connect?: Prisma.GmailAccountWhereUniqueInput
+}
+
+export type GmailAccountUpdateOneRequiredWithoutThreadsNestedInput = {
+  create?: Prisma.XOR<Prisma.GmailAccountCreateWithoutThreadsInput, Prisma.GmailAccountUncheckedCreateWithoutThreadsInput>
+  connectOrCreate?: Prisma.GmailAccountCreateOrConnectWithoutThreadsInput
+  upsert?: Prisma.GmailAccountUpsertWithoutThreadsInput
+  connect?: Prisma.GmailAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GmailAccountUpdateToOneWithWhereWithoutThreadsInput, Prisma.GmailAccountUpdateWithoutThreadsInput>, Prisma.GmailAccountUncheckedUpdateWithoutThreadsInput>
+}
+
+export type GmailAccountCreateNestedOneWithoutMessagesInput = {
+  create?: Prisma.XOR<Prisma.GmailAccountCreateWithoutMessagesInput, Prisma.GmailAccountUncheckedCreateWithoutMessagesInput>
+  connectOrCreate?: Prisma.GmailAccountCreateOrConnectWithoutMessagesInput
+  connect?: Prisma.GmailAccountWhereUniqueInput
+}
+
+export type GmailAccountUpdateOneRequiredWithoutMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.GmailAccountCreateWithoutMessagesInput, Prisma.GmailAccountUncheckedCreateWithoutMessagesInput>
+  connectOrCreate?: Prisma.GmailAccountCreateOrConnectWithoutMessagesInput
+  upsert?: Prisma.GmailAccountUpsertWithoutMessagesInput
+  connect?: Prisma.GmailAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GmailAccountUpdateToOneWithWhereWithoutMessagesInput, Prisma.GmailAccountUpdateWithoutMessagesInput>, Prisma.GmailAccountUncheckedUpdateWithoutMessagesInput>
+}
+
+export type GmailAccountCreateNestedOneWithoutSyncStateInput = {
+  create?: Prisma.XOR<Prisma.GmailAccountCreateWithoutSyncStateInput, Prisma.GmailAccountUncheckedCreateWithoutSyncStateInput>
+  connectOrCreate?: Prisma.GmailAccountCreateOrConnectWithoutSyncStateInput
+  connect?: Prisma.GmailAccountWhereUniqueInput
+}
+
+export type GmailAccountUpdateOneRequiredWithoutSyncStateNestedInput = {
+  create?: Prisma.XOR<Prisma.GmailAccountCreateWithoutSyncStateInput, Prisma.GmailAccountUncheckedCreateWithoutSyncStateInput>
+  connectOrCreate?: Prisma.GmailAccountCreateOrConnectWithoutSyncStateInput
+  upsert?: Prisma.GmailAccountUpsertWithoutSyncStateInput
+  connect?: Prisma.GmailAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GmailAccountUpdateToOneWithWhereWithoutSyncStateInput, Prisma.GmailAccountUpdateWithoutSyncStateInput>, Prisma.GmailAccountUncheckedUpdateWithoutSyncStateInput>
+}
+
 export type GmailAccountCreateWithoutUserInput = {
   id?: string
   email: string
@@ -519,6 +587,9 @@ export type GmailAccountCreateWithoutUserInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  threads?: Prisma.GmailThreadCreateNestedManyWithoutGmailAccountInput
+  messages?: Prisma.GmailMessageCreateNestedManyWithoutGmailAccountInput
+  syncState?: Prisma.GmailSyncStateCreateNestedOneWithoutGmailAccountInput
 }
 
 export type GmailAccountUncheckedCreateWithoutUserInput = {
@@ -532,6 +603,9 @@ export type GmailAccountUncheckedCreateWithoutUserInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  threads?: Prisma.GmailThreadUncheckedCreateNestedManyWithoutGmailAccountInput
+  messages?: Prisma.GmailMessageUncheckedCreateNestedManyWithoutGmailAccountInput
+  syncState?: Prisma.GmailSyncStateUncheckedCreateNestedOneWithoutGmailAccountInput
 }
 
 export type GmailAccountCreateOrConnectWithoutUserInput = {
@@ -577,6 +651,246 @@ export type GmailAccountScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"GmailAccount"> | Date | string
 }
 
+export type GmailAccountCreateWithoutThreadsInput = {
+  id?: string
+  email: string
+  googleAccountId: string
+  accessTokenEncrypted: string
+  refreshTokenEncrypted?: string | null
+  tokenExpiresAt?: Date | string | null
+  scopes?: Prisma.GmailAccountCreatescopesInput | string[]
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutGmailAccountsInput
+  messages?: Prisma.GmailMessageCreateNestedManyWithoutGmailAccountInput
+  syncState?: Prisma.GmailSyncStateCreateNestedOneWithoutGmailAccountInput
+}
+
+export type GmailAccountUncheckedCreateWithoutThreadsInput = {
+  id?: string
+  userId: string
+  email: string
+  googleAccountId: string
+  accessTokenEncrypted: string
+  refreshTokenEncrypted?: string | null
+  tokenExpiresAt?: Date | string | null
+  scopes?: Prisma.GmailAccountCreatescopesInput | string[]
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messages?: Prisma.GmailMessageUncheckedCreateNestedManyWithoutGmailAccountInput
+  syncState?: Prisma.GmailSyncStateUncheckedCreateNestedOneWithoutGmailAccountInput
+}
+
+export type GmailAccountCreateOrConnectWithoutThreadsInput = {
+  where: Prisma.GmailAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.GmailAccountCreateWithoutThreadsInput, Prisma.GmailAccountUncheckedCreateWithoutThreadsInput>
+}
+
+export type GmailAccountUpsertWithoutThreadsInput = {
+  update: Prisma.XOR<Prisma.GmailAccountUpdateWithoutThreadsInput, Prisma.GmailAccountUncheckedUpdateWithoutThreadsInput>
+  create: Prisma.XOR<Prisma.GmailAccountCreateWithoutThreadsInput, Prisma.GmailAccountUncheckedCreateWithoutThreadsInput>
+  where?: Prisma.GmailAccountWhereInput
+}
+
+export type GmailAccountUpdateToOneWithWhereWithoutThreadsInput = {
+  where?: Prisma.GmailAccountWhereInput
+  data: Prisma.XOR<Prisma.GmailAccountUpdateWithoutThreadsInput, Prisma.GmailAccountUncheckedUpdateWithoutThreadsInput>
+}
+
+export type GmailAccountUpdateWithoutThreadsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  googleAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  accessTokenEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  refreshTokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scopes?: Prisma.GmailAccountUpdatescopesInput | string[]
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutGmailAccountsNestedInput
+  messages?: Prisma.GmailMessageUpdateManyWithoutGmailAccountNestedInput
+  syncState?: Prisma.GmailSyncStateUpdateOneWithoutGmailAccountNestedInput
+}
+
+export type GmailAccountUncheckedUpdateWithoutThreadsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  googleAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  accessTokenEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  refreshTokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scopes?: Prisma.GmailAccountUpdatescopesInput | string[]
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messages?: Prisma.GmailMessageUncheckedUpdateManyWithoutGmailAccountNestedInput
+  syncState?: Prisma.GmailSyncStateUncheckedUpdateOneWithoutGmailAccountNestedInput
+}
+
+export type GmailAccountCreateWithoutMessagesInput = {
+  id?: string
+  email: string
+  googleAccountId: string
+  accessTokenEncrypted: string
+  refreshTokenEncrypted?: string | null
+  tokenExpiresAt?: Date | string | null
+  scopes?: Prisma.GmailAccountCreatescopesInput | string[]
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutGmailAccountsInput
+  threads?: Prisma.GmailThreadCreateNestedManyWithoutGmailAccountInput
+  syncState?: Prisma.GmailSyncStateCreateNestedOneWithoutGmailAccountInput
+}
+
+export type GmailAccountUncheckedCreateWithoutMessagesInput = {
+  id?: string
+  userId: string
+  email: string
+  googleAccountId: string
+  accessTokenEncrypted: string
+  refreshTokenEncrypted?: string | null
+  tokenExpiresAt?: Date | string | null
+  scopes?: Prisma.GmailAccountCreatescopesInput | string[]
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  threads?: Prisma.GmailThreadUncheckedCreateNestedManyWithoutGmailAccountInput
+  syncState?: Prisma.GmailSyncStateUncheckedCreateNestedOneWithoutGmailAccountInput
+}
+
+export type GmailAccountCreateOrConnectWithoutMessagesInput = {
+  where: Prisma.GmailAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.GmailAccountCreateWithoutMessagesInput, Prisma.GmailAccountUncheckedCreateWithoutMessagesInput>
+}
+
+export type GmailAccountUpsertWithoutMessagesInput = {
+  update: Prisma.XOR<Prisma.GmailAccountUpdateWithoutMessagesInput, Prisma.GmailAccountUncheckedUpdateWithoutMessagesInput>
+  create: Prisma.XOR<Prisma.GmailAccountCreateWithoutMessagesInput, Prisma.GmailAccountUncheckedCreateWithoutMessagesInput>
+  where?: Prisma.GmailAccountWhereInput
+}
+
+export type GmailAccountUpdateToOneWithWhereWithoutMessagesInput = {
+  where?: Prisma.GmailAccountWhereInput
+  data: Prisma.XOR<Prisma.GmailAccountUpdateWithoutMessagesInput, Prisma.GmailAccountUncheckedUpdateWithoutMessagesInput>
+}
+
+export type GmailAccountUpdateWithoutMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  googleAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  accessTokenEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  refreshTokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scopes?: Prisma.GmailAccountUpdatescopesInput | string[]
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutGmailAccountsNestedInput
+  threads?: Prisma.GmailThreadUpdateManyWithoutGmailAccountNestedInput
+  syncState?: Prisma.GmailSyncStateUpdateOneWithoutGmailAccountNestedInput
+}
+
+export type GmailAccountUncheckedUpdateWithoutMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  googleAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  accessTokenEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  refreshTokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scopes?: Prisma.GmailAccountUpdatescopesInput | string[]
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  threads?: Prisma.GmailThreadUncheckedUpdateManyWithoutGmailAccountNestedInput
+  syncState?: Prisma.GmailSyncStateUncheckedUpdateOneWithoutGmailAccountNestedInput
+}
+
+export type GmailAccountCreateWithoutSyncStateInput = {
+  id?: string
+  email: string
+  googleAccountId: string
+  accessTokenEncrypted: string
+  refreshTokenEncrypted?: string | null
+  tokenExpiresAt?: Date | string | null
+  scopes?: Prisma.GmailAccountCreatescopesInput | string[]
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutGmailAccountsInput
+  threads?: Prisma.GmailThreadCreateNestedManyWithoutGmailAccountInput
+  messages?: Prisma.GmailMessageCreateNestedManyWithoutGmailAccountInput
+}
+
+export type GmailAccountUncheckedCreateWithoutSyncStateInput = {
+  id?: string
+  userId: string
+  email: string
+  googleAccountId: string
+  accessTokenEncrypted: string
+  refreshTokenEncrypted?: string | null
+  tokenExpiresAt?: Date | string | null
+  scopes?: Prisma.GmailAccountCreatescopesInput | string[]
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  threads?: Prisma.GmailThreadUncheckedCreateNestedManyWithoutGmailAccountInput
+  messages?: Prisma.GmailMessageUncheckedCreateNestedManyWithoutGmailAccountInput
+}
+
+export type GmailAccountCreateOrConnectWithoutSyncStateInput = {
+  where: Prisma.GmailAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.GmailAccountCreateWithoutSyncStateInput, Prisma.GmailAccountUncheckedCreateWithoutSyncStateInput>
+}
+
+export type GmailAccountUpsertWithoutSyncStateInput = {
+  update: Prisma.XOR<Prisma.GmailAccountUpdateWithoutSyncStateInput, Prisma.GmailAccountUncheckedUpdateWithoutSyncStateInput>
+  create: Prisma.XOR<Prisma.GmailAccountCreateWithoutSyncStateInput, Prisma.GmailAccountUncheckedCreateWithoutSyncStateInput>
+  where?: Prisma.GmailAccountWhereInput
+}
+
+export type GmailAccountUpdateToOneWithWhereWithoutSyncStateInput = {
+  where?: Prisma.GmailAccountWhereInput
+  data: Prisma.XOR<Prisma.GmailAccountUpdateWithoutSyncStateInput, Prisma.GmailAccountUncheckedUpdateWithoutSyncStateInput>
+}
+
+export type GmailAccountUpdateWithoutSyncStateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  googleAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  accessTokenEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  refreshTokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scopes?: Prisma.GmailAccountUpdatescopesInput | string[]
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutGmailAccountsNestedInput
+  threads?: Prisma.GmailThreadUpdateManyWithoutGmailAccountNestedInput
+  messages?: Prisma.GmailMessageUpdateManyWithoutGmailAccountNestedInput
+}
+
+export type GmailAccountUncheckedUpdateWithoutSyncStateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  googleAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  accessTokenEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
+  refreshTokenEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scopes?: Prisma.GmailAccountUpdatescopesInput | string[]
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  threads?: Prisma.GmailThreadUncheckedUpdateManyWithoutGmailAccountNestedInput
+  messages?: Prisma.GmailMessageUncheckedUpdateManyWithoutGmailAccountNestedInput
+}
+
 export type GmailAccountCreateManyUserInput = {
   id?: string
   email: string
@@ -601,6 +915,9 @@ export type GmailAccountUpdateWithoutUserInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  threads?: Prisma.GmailThreadUpdateManyWithoutGmailAccountNestedInput
+  messages?: Prisma.GmailMessageUpdateManyWithoutGmailAccountNestedInput
+  syncState?: Prisma.GmailSyncStateUpdateOneWithoutGmailAccountNestedInput
 }
 
 export type GmailAccountUncheckedUpdateWithoutUserInput = {
@@ -614,6 +931,9 @@ export type GmailAccountUncheckedUpdateWithoutUserInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  threads?: Prisma.GmailThreadUncheckedUpdateManyWithoutGmailAccountNestedInput
+  messages?: Prisma.GmailMessageUncheckedUpdateManyWithoutGmailAccountNestedInput
+  syncState?: Prisma.GmailSyncStateUncheckedUpdateOneWithoutGmailAccountNestedInput
 }
 
 export type GmailAccountUncheckedUpdateManyWithoutUserInput = {
@@ -630,6 +950,44 @@ export type GmailAccountUncheckedUpdateManyWithoutUserInput = {
 }
 
 
+/**
+ * Count Type GmailAccountCountOutputType
+ */
+
+export type GmailAccountCountOutputType = {
+  threads: number
+  messages: number
+}
+
+export type GmailAccountCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  threads?: boolean | GmailAccountCountOutputTypeCountThreadsArgs
+  messages?: boolean | GmailAccountCountOutputTypeCountMessagesArgs
+}
+
+/**
+ * GmailAccountCountOutputType without action
+ */
+export type GmailAccountCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GmailAccountCountOutputType
+   */
+  select?: Prisma.GmailAccountCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * GmailAccountCountOutputType without action
+ */
+export type GmailAccountCountOutputTypeCountThreadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GmailThreadWhereInput
+}
+
+/**
+ * GmailAccountCountOutputType without action
+ */
+export type GmailAccountCountOutputTypeCountMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GmailMessageWhereInput
+}
+
 
 export type GmailAccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -644,6 +1002,10 @@ export type GmailAccountSelect<ExtArgs extends runtime.Types.Extensions.Internal
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  threads?: boolean | Prisma.GmailAccount$threadsArgs<ExtArgs>
+  messages?: boolean | Prisma.GmailAccount$messagesArgs<ExtArgs>
+  syncState?: boolean | Prisma.GmailAccount$syncStateArgs<ExtArgs>
+  _count?: boolean | Prisma.GmailAccountCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["gmailAccount"]>
 
 export type GmailAccountSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -693,6 +1055,10 @@ export type GmailAccountSelectScalar = {
 export type GmailAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "email" | "googleAccountId" | "accessTokenEncrypted" | "refreshTokenEncrypted" | "tokenExpiresAt" | "scopes" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["gmailAccount"]>
 export type GmailAccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  threads?: boolean | Prisma.GmailAccount$threadsArgs<ExtArgs>
+  messages?: boolean | Prisma.GmailAccount$messagesArgs<ExtArgs>
+  syncState?: boolean | Prisma.GmailAccount$syncStateArgs<ExtArgs>
+  _count?: boolean | Prisma.GmailAccountCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GmailAccountIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -705,6 +1071,9 @@ export type $GmailAccountPayload<ExtArgs extends runtime.Types.Extensions.Intern
   name: "GmailAccount"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    threads: Prisma.$GmailThreadPayload<ExtArgs>[]
+    messages: Prisma.$GmailMessagePayload<ExtArgs>[]
+    syncState: Prisma.$GmailSyncStatePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1113,6 +1482,9 @@ readonly fields: GmailAccountFieldRefs;
 export interface Prisma__GmailAccountClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  threads<T extends Prisma.GmailAccount$threadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GmailAccount$threadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GmailThreadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  messages<T extends Prisma.GmailAccount$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GmailAccount$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GmailMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  syncState<T extends Prisma.GmailAccount$syncStateArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GmailAccount$syncStateArgs<ExtArgs>>): Prisma.Prisma__GmailSyncStateClient<runtime.Types.Result.GetResult<Prisma.$GmailSyncStatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1551,6 +1923,73 @@ export type GmailAccountDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many GmailAccounts to delete.
    */
   limit?: number
+}
+
+/**
+ * GmailAccount.threads
+ */
+export type GmailAccount$threadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GmailThread
+   */
+  select?: Prisma.GmailThreadSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GmailThread
+   */
+  omit?: Prisma.GmailThreadOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GmailThreadInclude<ExtArgs> | null
+  where?: Prisma.GmailThreadWhereInput
+  orderBy?: Prisma.GmailThreadOrderByWithRelationInput | Prisma.GmailThreadOrderByWithRelationInput[]
+  cursor?: Prisma.GmailThreadWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GmailThreadScalarFieldEnum | Prisma.GmailThreadScalarFieldEnum[]
+}
+
+/**
+ * GmailAccount.messages
+ */
+export type GmailAccount$messagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GmailMessage
+   */
+  select?: Prisma.GmailMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GmailMessage
+   */
+  omit?: Prisma.GmailMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GmailMessageInclude<ExtArgs> | null
+  where?: Prisma.GmailMessageWhereInput
+  orderBy?: Prisma.GmailMessageOrderByWithRelationInput | Prisma.GmailMessageOrderByWithRelationInput[]
+  cursor?: Prisma.GmailMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GmailMessageScalarFieldEnum | Prisma.GmailMessageScalarFieldEnum[]
+}
+
+/**
+ * GmailAccount.syncState
+ */
+export type GmailAccount$syncStateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GmailSyncState
+   */
+  select?: Prisma.GmailSyncStateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GmailSyncState
+   */
+  omit?: Prisma.GmailSyncStateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GmailSyncStateInclude<ExtArgs> | null
+  where?: Prisma.GmailSyncStateWhereInput
 }
 
 /**

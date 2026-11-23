@@ -58,7 +58,10 @@ export const ModelName = {
   ChatMessage: 'ChatMessage',
   ToolApproval: 'ToolApproval',
   GmailAccount: 'GmailAccount',
-  GmailOAuthState: 'GmailOAuthState'
+  GmailOAuthState: 'GmailOAuthState',
+  GmailThread: 'GmailThread',
+  GmailMessage: 'GmailMessage',
+  GmailSyncState: 'GmailSyncState'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -178,6 +181,89 @@ export const GmailOAuthStateScalarFieldEnum = {
 } as const
 
 export type GmailOAuthStateScalarFieldEnum = (typeof GmailOAuthStateScalarFieldEnum)[keyof typeof GmailOAuthStateScalarFieldEnum]
+
+
+export const GmailThreadScalarFieldEnum = {
+  id: 'id',
+  gmailAccountId: 'gmailAccountId',
+  gmailThreadId: 'gmailThreadId',
+  subject: 'subject',
+  snippet: 'snippet',
+  lastMessageAt: 'lastMessageAt',
+  messageCount: 'messageCount',
+  isUnread: 'isUnread',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GmailThreadScalarFieldEnum = (typeof GmailThreadScalarFieldEnum)[keyof typeof GmailThreadScalarFieldEnum]
+
+
+export const GmailMessageScalarFieldEnum = {
+  id: 'id',
+  gmailAccountId: 'gmailAccountId',
+  gmailThreadId: 'gmailThreadId',
+  gmailMessageId: 'gmailMessageId',
+  internetMessageId: 'internetMessageId',
+  subject: 'subject',
+  fromAddress: 'fromAddress',
+  fromName: 'fromName',
+  toAddresses: 'toAddresses',
+  ccAddresses: 'ccAddresses',
+  bccAddresses: 'bccAddresses',
+  replyToAddress: 'replyToAddress',
+  snippet: 'snippet',
+  bodyText: 'bodyText',
+  bodyHtml: 'bodyHtml',
+  labelIds: 'labelIds',
+  gmailHistoryId: 'gmailHistoryId',
+  internalDate: 'internalDate',
+  sentAt: 'sentAt',
+  receivedAt: 'receivedAt',
+  sizeEstimate: 'sizeEstimate',
+  hasAttachments: 'hasAttachments',
+  isUnread: 'isUnread',
+  isStarred: 'isStarred',
+  isImportant: 'isImportant',
+  category: 'category',
+  priority: 'priority',
+  processingStatus: 'processingStatus',
+  aiSummary: 'aiSummary',
+  requiresAction: 'requiresAction',
+  actionDescription: 'actionDescription',
+  deadlineAt: 'deadlineAt',
+  processedAt: 'processedAt',
+  processingError: 'processingError',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GmailMessageScalarFieldEnum = (typeof GmailMessageScalarFieldEnum)[keyof typeof GmailMessageScalarFieldEnum]
+
+
+export const GmailSyncStateScalarFieldEnum = {
+  id: 'id',
+  gmailAccountId: 'gmailAccountId',
+  lastHistoryId: 'lastHistoryId',
+  bootstrapStatus: 'bootstrapStatus',
+  bootstrapHistoryId: 'bootstrapHistoryId',
+  bootstrapPageToken: 'bootstrapPageToken',
+  bootstrapStartedAt: 'bootstrapStartedAt',
+  bootstrapCompletedAt: 'bootstrapCompletedAt',
+  status: 'status',
+  lastSyncStartedAt: 'lastSyncStartedAt',
+  lastSyncCompletedAt: 'lastSyncCompletedAt',
+  lastSuccessfulSyncAt: 'lastSuccessfulSyncAt',
+  lastError: 'lastError',
+  totalMessagesSynced: 'totalMessagesSynced',
+  lastSyncMessageCount: 'lastSyncMessageCount',
+  lockExpiresAt: 'lockExpiresAt',
+  lockOwnerId: 'lockOwnerId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GmailSyncStateScalarFieldEnum = (typeof GmailSyncStateScalarFieldEnum)[keyof typeof GmailSyncStateScalarFieldEnum]
 
 
 export const SortOrder = {

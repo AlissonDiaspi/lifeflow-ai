@@ -273,6 +273,118 @@ export type BoolNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedBoolNullableFilter<$PrismaModel>
 }
 
+export type IntNullableFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null
+}
+
+export type EnumGmailMessageCategoryFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailMessageCategory | Prisma.EnumGmailMessageCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailMessageCategory[] | Prisma.ListEnumGmailMessageCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailMessageCategory[] | Prisma.ListEnumGmailMessageCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailMessageCategoryFilter<$PrismaModel> | $Enums.GmailMessageCategory
+}
+
+export type EnumGmailMessagePriorityFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailMessagePriority | Prisma.EnumGmailMessagePriorityFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailMessagePriority[] | Prisma.ListEnumGmailMessagePriorityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailMessagePriority[] | Prisma.ListEnumGmailMessagePriorityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailMessagePriorityFilter<$PrismaModel> | $Enums.GmailMessagePriority
+}
+
+export type EnumGmailProcessingStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailProcessingStatus | Prisma.EnumGmailProcessingStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailProcessingStatus[] | Prisma.ListEnumGmailProcessingStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailProcessingStatus[] | Prisma.ListEnumGmailProcessingStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailProcessingStatusFilter<$PrismaModel> | $Enums.GmailProcessingStatus
+}
+
+export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _sum?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
+}
+
+export type EnumGmailMessageCategoryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailMessageCategory | Prisma.EnumGmailMessageCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailMessageCategory[] | Prisma.ListEnumGmailMessageCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailMessageCategory[] | Prisma.ListEnumGmailMessageCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailMessageCategoryWithAggregatesFilter<$PrismaModel> | $Enums.GmailMessageCategory
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGmailMessageCategoryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGmailMessageCategoryFilter<$PrismaModel>
+}
+
+export type EnumGmailMessagePriorityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailMessagePriority | Prisma.EnumGmailMessagePriorityFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailMessagePriority[] | Prisma.ListEnumGmailMessagePriorityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailMessagePriority[] | Prisma.ListEnumGmailMessagePriorityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailMessagePriorityWithAggregatesFilter<$PrismaModel> | $Enums.GmailMessagePriority
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGmailMessagePriorityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGmailMessagePriorityFilter<$PrismaModel>
+}
+
+export type EnumGmailProcessingStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailProcessingStatus | Prisma.EnumGmailProcessingStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailProcessingStatus[] | Prisma.ListEnumGmailProcessingStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailProcessingStatus[] | Prisma.ListEnumGmailProcessingStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailProcessingStatusWithAggregatesFilter<$PrismaModel> | $Enums.GmailProcessingStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGmailProcessingStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGmailProcessingStatusFilter<$PrismaModel>
+}
+
+export type EnumGmailBootstrapStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailBootstrapStatus | Prisma.EnumGmailBootstrapStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailBootstrapStatus[] | Prisma.ListEnumGmailBootstrapStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailBootstrapStatus[] | Prisma.ListEnumGmailBootstrapStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailBootstrapStatusFilter<$PrismaModel> | $Enums.GmailBootstrapStatus
+}
+
+export type EnumGmailSyncStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailSyncStatus | Prisma.EnumGmailSyncStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailSyncStatus[] | Prisma.ListEnumGmailSyncStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailSyncStatus[] | Prisma.ListEnumGmailSyncStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailSyncStatusFilter<$PrismaModel> | $Enums.GmailSyncStatus
+}
+
+export type EnumGmailBootstrapStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailBootstrapStatus | Prisma.EnumGmailBootstrapStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailBootstrapStatus[] | Prisma.ListEnumGmailBootstrapStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailBootstrapStatus[] | Prisma.ListEnumGmailBootstrapStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailBootstrapStatusWithAggregatesFilter<$PrismaModel> | $Enums.GmailBootstrapStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGmailBootstrapStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGmailBootstrapStatusFilter<$PrismaModel>
+}
+
+export type EnumGmailSyncStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailSyncStatus | Prisma.EnumGmailSyncStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailSyncStatus[] | Prisma.ListEnumGmailSyncStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailSyncStatus[] | Prisma.ListEnumGmailSyncStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailSyncStatusWithAggregatesFilter<$PrismaModel> | $Enums.GmailSyncStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGmailSyncStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGmailSyncStatusFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -516,6 +628,118 @@ export type NestedBoolNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedBoolNullableFilter<$PrismaModel>
   _max?: Prisma.NestedBoolNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumGmailMessageCategoryFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailMessageCategory | Prisma.EnumGmailMessageCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailMessageCategory[] | Prisma.ListEnumGmailMessageCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailMessageCategory[] | Prisma.ListEnumGmailMessageCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailMessageCategoryFilter<$PrismaModel> | $Enums.GmailMessageCategory
+}
+
+export type NestedEnumGmailMessagePriorityFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailMessagePriority | Prisma.EnumGmailMessagePriorityFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailMessagePriority[] | Prisma.ListEnumGmailMessagePriorityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailMessagePriority[] | Prisma.ListEnumGmailMessagePriorityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailMessagePriorityFilter<$PrismaModel> | $Enums.GmailMessagePriority
+}
+
+export type NestedEnumGmailProcessingStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailProcessingStatus | Prisma.EnumGmailProcessingStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailProcessingStatus[] | Prisma.ListEnumGmailProcessingStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailProcessingStatus[] | Prisma.ListEnumGmailProcessingStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailProcessingStatusFilter<$PrismaModel> | $Enums.GmailProcessingStatus
+}
+
+export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+  _sum?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
+}
+
+export type NestedFloatNullableFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
+  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
+}
+
+export type NestedEnumGmailMessageCategoryWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailMessageCategory | Prisma.EnumGmailMessageCategoryFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailMessageCategory[] | Prisma.ListEnumGmailMessageCategoryFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailMessageCategory[] | Prisma.ListEnumGmailMessageCategoryFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailMessageCategoryWithAggregatesFilter<$PrismaModel> | $Enums.GmailMessageCategory
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGmailMessageCategoryFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGmailMessageCategoryFilter<$PrismaModel>
+}
+
+export type NestedEnumGmailMessagePriorityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailMessagePriority | Prisma.EnumGmailMessagePriorityFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailMessagePriority[] | Prisma.ListEnumGmailMessagePriorityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailMessagePriority[] | Prisma.ListEnumGmailMessagePriorityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailMessagePriorityWithAggregatesFilter<$PrismaModel> | $Enums.GmailMessagePriority
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGmailMessagePriorityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGmailMessagePriorityFilter<$PrismaModel>
+}
+
+export type NestedEnumGmailProcessingStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailProcessingStatus | Prisma.EnumGmailProcessingStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailProcessingStatus[] | Prisma.ListEnumGmailProcessingStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailProcessingStatus[] | Prisma.ListEnumGmailProcessingStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailProcessingStatusWithAggregatesFilter<$PrismaModel> | $Enums.GmailProcessingStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGmailProcessingStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGmailProcessingStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumGmailBootstrapStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailBootstrapStatus | Prisma.EnumGmailBootstrapStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailBootstrapStatus[] | Prisma.ListEnumGmailBootstrapStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailBootstrapStatus[] | Prisma.ListEnumGmailBootstrapStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailBootstrapStatusFilter<$PrismaModel> | $Enums.GmailBootstrapStatus
+}
+
+export type NestedEnumGmailSyncStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailSyncStatus | Prisma.EnumGmailSyncStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailSyncStatus[] | Prisma.ListEnumGmailSyncStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailSyncStatus[] | Prisma.ListEnumGmailSyncStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailSyncStatusFilter<$PrismaModel> | $Enums.GmailSyncStatus
+}
+
+export type NestedEnumGmailBootstrapStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailBootstrapStatus | Prisma.EnumGmailBootstrapStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailBootstrapStatus[] | Prisma.ListEnumGmailBootstrapStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailBootstrapStatus[] | Prisma.ListEnumGmailBootstrapStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailBootstrapStatusWithAggregatesFilter<$PrismaModel> | $Enums.GmailBootstrapStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGmailBootstrapStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGmailBootstrapStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumGmailSyncStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.GmailSyncStatus | Prisma.EnumGmailSyncStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.GmailSyncStatus[] | Prisma.ListEnumGmailSyncStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GmailSyncStatus[] | Prisma.ListEnumGmailSyncStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGmailSyncStatusWithAggregatesFilter<$PrismaModel> | $Enums.GmailSyncStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGmailSyncStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGmailSyncStatusFilter<$PrismaModel>
 }
 
 
