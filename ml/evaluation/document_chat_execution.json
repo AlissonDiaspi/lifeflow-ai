@@ -1,0 +1,32 @@
+{
+  "provenance": "Observed structured logs from the actual FastAPI process during documents-controlled-v1; no replay or additional Gemini call",
+  "execution_id": "c4933b16-9125-4c2f-9a1a-c3fb7c558a1b",
+  "events": [
+    {
+      "timestamp": "2026-11-28T19:11:47.107843+00:00",
+      "event": "agent.tool_requested",
+      "tool_names": ["document_read"],
+      "tool_count": 1
+    },
+    {
+      "timestamp": "2026-11-28T19:11:47.302580+00:00",
+      "event": "agent.tool_executed",
+      "tool_name": "document_read",
+      "status": "success",
+      "duration_ms": 192.16
+    },
+    {
+      "timestamp": "2026-11-28T19:11:48.667498+00:00",
+      "event": "agent.completed",
+      "duration_ms": 2840.42
+    }
+  ],
+  "checkpoint_verifier_diagnosis": {
+    "inheritedApiDsnHasPrismaSchema": true,
+    "inheritedChildExitCode": 1,
+    "errorWasUnsupportedSchemaParameter": true,
+    "isolatedChildExitCode": 0,
+    "verificationRepeatedProviderCalls": 0,
+    "note": "The original fixture and checkpoint were already removed by cleanup. Tool execution was independently verified in the actual runtime logs above. The CLI now lets the Python process load its own service DATABASE_URL."
+  }
+}

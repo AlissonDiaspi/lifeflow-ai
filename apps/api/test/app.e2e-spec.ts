@@ -1,29 +1,48 @@
-import { Test, TestingModule } from '@nestjs/testing';
+import { Test } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import request from 'supertest';
-import { App } from 'supertest/types';
-import { AppModule } from './../src/app.module';
+import type { Server } from 'node:http';
+import { AppModule } from '../src/app.module';
+import { PrismaService } from '../src/prisma/prisma.service';
 
-describe('AppController (e2e)', () => {
-  let app: INestApplication<App>;
-
-  beforeEach(async () => {
-    const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [AppModule],
-    }).compile();
-
-    app = moduleFixture.createNestApplication();
+describe('Application health and Gmail module wiring (e2e)', () => {
+  let app: INestApplication<Server>;
+  beforeAll(async () => {
+    const module = await Test.createTestingModule({ imports: [AppModule] })
+      .overrideProvider(PrismaService)
+      .useValue({ $queryRaw: jest.fn().mockResolvedValue([{ value: 1 }]) })
+      .overrideProvider(ConfigService)
+      .useValue(
+        new ConfigService({
+          JWT_ACCESS_SECRET: 'synthetic-access-secret',
+          GMAIL_TOKEN_ENCRYPTION_KEY: '1'.repeat(64),
+          GMAIL_SYNC_WORKER_ENABLED: 'false',
+          GMAIL_PROCESSING_WORKER_ENABLED: 'false',
+          GMAIL_DIGEST_WORKER_ENABLED: 'false',
+        }),
+      )
+      .compile();
+    app = module.createNestApplication<INestApplication<Server>>();
+    app.setGlobalPrefix('api');
     await app.init();
   });
-
-  it('/ (GET)', () => {
-    return request(app.getHttpServer())
-      .get('/')
-      .expect(200)
-      .expect('Hello World!');
+  afterAll(async () => {
+    await app?.close();
   });
-
-  afterEach(async () => {
-    await app.close();
+  it('serves the actual /api/health contract', async () => {
+    const response = await request(app.getHttpServer())
+      .get('/api/health')
+      .expect(200);
+    expect(response.body).toMatchObject({
+      status: 'ok',
+      service: 'lifeflow-api',
+      database: 'connected',
+    });
+  });
+  it('protects Gmail dashboard through the full application module', async () => {
+    await request(app.getHttpServer())
+      .get('/api/integrations/gmail/accounts/not-authorized/dashboard')
+      .expect(401);
   });
 });

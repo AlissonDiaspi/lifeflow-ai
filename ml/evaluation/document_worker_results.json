@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-11-28T19:20:21.687Z",
+  "providerCallsExpected": 0,
+  "backgroundExtractionCompleted": true,
+  "backgroundPurgeCompleted": true,
+  "status": "PASSED",
+  "fixtureCleanedUp": true,
+  "providerCallsUsed": 0
+}

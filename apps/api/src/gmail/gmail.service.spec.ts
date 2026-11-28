@@ -1,4 +1,3 @@
-
 import {
   BadGatewayException,
   BadRequestException,
@@ -51,9 +50,7 @@ describe('GmailService — OAuth 2.0', () => {
 
   const crypto = {
     encrypt: jest.fn((value: string) => `encrypted:${value}`),
-    decrypt: jest.fn((value: string) =>
-      value.replace(/^encrypted:/, ''),
-    ),
+    decrypt: jest.fn((value: string) => value.replace(/^encrypted:/, '')),
   };
 
   const oauth = {
@@ -135,9 +132,9 @@ describe('GmailService — OAuth 2.0', () => {
 
   describe('Validação do OAuth state', () => {
     it('rejeita state ausente', async () => {
-      await expect(
-        service.callback(undefined, 'code'),
-      ).rejects.toBeInstanceOf(BadRequestException);
+      await expect(service.callback(undefined, 'code')).rejects.toBeInstanceOf(
+        BadRequestException,
+      );
 
       expect(prisma.gmailOAuthState.delete).not.toHaveBeenCalled();
     });
@@ -173,11 +170,7 @@ describe('GmailService — OAuth 2.0', () => {
         .mockRejectedValueOnce({ code: 'P2025' });
 
       await expect(
-        service.callback(
-          'same-state',
-          undefined,
-          'access_denied',
-        ),
+        service.callback('same-state', undefined, 'access_denied'),
       ).rejects.toBeInstanceOf(BadRequestException);
 
       await expect(
@@ -193,9 +186,9 @@ describe('GmailService — OAuth 2.0', () => {
         new Error('Database unavailable'),
       );
 
-      await expect(
-        service.callback('valid-state', 'code'),
-      ).rejects.toThrow('Database unavailable');
+      await expect(service.callback('valid-state', 'code')).rejects.toThrow(
+        'Database unavailable',
+      );
     });
 
     it('rejeita autorização de usuário inativo', async () => {
@@ -220,9 +213,7 @@ describe('GmailService — OAuth 2.0', () => {
     });
 
     it('trata falha na troca do código com o Google', async () => {
-      oauth.getToken.mockRejectedValue(
-        new Error('Google unavailable'),
-      );
+      oauth.getToken.mockRejectedValue(new Error('Google unavailable'));
 
       await expect(
         service.callback('valid-state', 'code'),
@@ -289,15 +280,13 @@ describe('GmailService — OAuth 2.0', () => {
 
       expect(oauth.refreshAccessToken).toHaveBeenCalledTimes(1);
 
-      expect(prisma.gmailAccount.update).toHaveBeenCalledWith({
-        where: {
-          id: accountId,
-        },
-        data: expect.objectContaining({
-          accessTokenEncrypted:
-            'encrypted:refreshed-access-token',
-        }),
-      });
+      const call = prisma.gmailAccount.update.mock.calls.at(-1) as
+        | [{ where: { id: string }; data: { accessTokenEncrypted: string } }]
+        | undefined;
+      expect(call?.[0].where.id).toBe(accountId);
+      expect(call?.[0].data.accessTokenEncrypted).toBe(
+        'encrypted:refreshed-access-token',
+      );
     });
 
     it('retorna erro controlado quando Google falha', async () => {
@@ -342,15 +331,11 @@ describe('GmailService — OAuth 2.0', () => {
         where: { id: accountId },
       });
 
-      expect(oauth.revokeToken).toHaveBeenCalledWith(
-        'refresh-token',
-      );
+      expect(oauth.revokeToken).toHaveBeenCalledWith('refresh-token');
     });
 
     it('informa quando a revogação remota falha', async () => {
-      oauth.revokeToken.mockRejectedValue(
-        new Error('Google unavailable'),
-      );
+      oauth.revokeToken.mockRejectedValue(new Error('Google unavailable'));
 
       const result = await service.disconnect(userId, accountId);
 

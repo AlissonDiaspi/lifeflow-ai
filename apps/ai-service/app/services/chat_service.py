@@ -12,6 +12,7 @@ from app.services.agent_service import (
     AgentResult,
     agent_service,
 )
+from app.services.memory_context import memory_context
 
 
 class ChatService:
@@ -45,10 +46,14 @@ class ChatService:
                 "uma mensagem do usuário."
             )
 
-        result = await agent_service.process(
-            messages=request.messages,
-            conversation_id=conversation_id,
-        )
+        token=memory_context.set(tuple(item.model_dump() for item in request.memory_context))
+        try:
+            result = await agent_service.process(
+                messages=request.messages,
+                conversation_id=conversation_id,
+            )
+        finally:
+            memory_context.reset(token)
 
         return self._build_response(
             conversation_id,

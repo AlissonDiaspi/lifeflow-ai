@@ -16,6 +16,16 @@ model SystemHealth {
   createdAt DateTime @default(now())
 }
 
+// Shared Gemini allowance, reserved before every provider call (including failures).
+model GeminiDailyUsage {
+  scope     String
+  day       String
+  calls     Int      @default(0)
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@id([scope, day])
+}
+
 // ======================================================
 // USUÁRIOS E AUTENTICAÇÃO
 // ======================================================
@@ -27,14 +37,122 @@ model User {
   name         String
   isActive     Boolean @default(true)
 
-  sessions      Session[]
-  conversations Conversation[]
-  gmailAccounts GmailAccount[]
+  sessions       Session[]
+  conversations  Conversation[]
+  gmailAccounts  GmailAccount[]
+  memories       PersonalMemory[]
+  memorySettings MemorySettings?
+  documents      Document[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([createdAt])
+}
+
+model Document {
+  id             String             @id @default(uuid())
+  userId         String
+  title          String
+  currentVersion Int                @default(1)
+  deletedAt      DateTime?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  user           User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  revisions      DocumentRevision[]
+  jobs           DocumentJob[]
+
+  @@index([userId, deletedAt, updatedAt])
+}
+
+model DocumentRevision {
+  id          String          @id @default(uuid())
+  documentId  String
+  version     Int
+  filename    String
+  format      String
+  byteSize    Int
+  storageKey  String          @unique
+  contentHash String
+  status      String          @default("UPLOADED")
+  text        String?         @db.Text
+  metadata    Json?
+  summary     Json?
+  analysis    Json?
+  lastError   String?
+  createdAt   DateTime        @default(now())
+  document    Document        @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  chunks      DocumentChunk[]
+
+  @@unique([documentId, version])
+}
+
+model DocumentChunk {
+  id             String                      @id @default(uuid())
+  revisionId     String
+  ordinal        Int
+  location       String
+  text           String                      @db.Text
+  contentHash    String
+  embedding      Unsupported("vector(768)")?
+  embeddingModel String?
+  revision       DocumentRevision            @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+
+  @@unique([revisionId, ordinal])
+}
+
+model DocumentJob {
+  id             String    @id @default(uuid())
+  documentId     String
+  version        Int
+  kind           String
+  status         String    @default("PENDING")
+  attempts       Int       @default(0)
+  availableAt    DateTime  @default(now())
+  ownerId        String?
+  leaseExpiresAt DateTime?
+  lastError      String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  document       Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, version, kind])
+  @@index([status, kind, availableAt])
+}
+
+model MemorySettings {
+  userId           String  @id
+  enabled          Boolean @default(true)
+  automaticCapture Boolean @default(false)
+  user             User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PersonalMemory {
+  id                   String                      @id @default(uuid())
+  userId               String
+  kind                 String
+  key                  String
+  content              String                      @db.Text
+  contentHash          String
+  status               String                      @default("ACTIVE")
+  importance           Float                       @default(0.5)
+  isPrivate            Boolean                     @default(false)
+  source               String                      @default("MANUAL")
+  sourceConversationId String?
+  conflictsWithId      String?
+  version              Int                         @default(1)
+  expiresAt            DateTime?
+  embedding            Unsupported("vector(768)")?
+  embeddingModel       String?
+  embeddedHash         String?
+  indexError           String?
+  createdAt            DateTime                    @default(now())
+  updatedAt            DateTime                    @updatedAt
+  user                 User                        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status, updatedAt])
+  @@index([userId, contentHash])
+  @@index([expiresAt])
 }
 
 model Session {
@@ -145,12 +263,34 @@ model GmailAccount {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  threads   GmailThread[]
-  messages  GmailMessage[]
-  syncState GmailSyncState?
+  threads        GmailThread[]
+  messages       GmailMessage[]
+  syncState      GmailSyncState?
+  aiUsage        GmailAiUsage[]
+  drafts         GmailReplyDraft[]
+  digestSchedule GmailDigestSchedule?
+  digests        GmailDigest[]
 
   @@unique([userId, googleAccountId])
   @@index([userId, isActive])
+}
+
+model GmailReplyDraft {
+  id                String       @id @default(uuid())
+  gmailAccountId    String
+  replyToMessageId  String?
+  toAddress         String
+  subject           String
+  body              String       @db.Text
+  contentHash       String
+  status            String       @default("DRAFT")
+  providerMessageId String?
+  lastError         String?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+  gmailAccount      GmailAccount @relation(fields: [gmailAccountId], references: [id], onDelete: Cascade)
+
+  @@index([gmailAccountId, status])
 }
 
 model GmailOAuthState {
@@ -293,6 +433,18 @@ model GmailMessage {
 
   processingError String? @db.Text
 
+  // Marca da última varredura completa; permite remover registros obsoletos
+  // somente depois de importar e reconciliar toda a caixa.
+  syncGeneration   String?
+  contentHash      String?
+  analysis         Json?
+  analysisVersion  String?
+  analyzedHash     String?
+  requiresReply    Boolean?
+  actionResolvedAt DateTime?
+  jobs             GmailWorkJob[]
+  chunks           GmailEmbeddingChunk[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -309,6 +461,77 @@ model GmailMessage {
   @@index([gmailAccountId, processingStatus])
   @@index([gmailThreadId])
   @@index([deadlineAt])
+  @@index([gmailAccountId, syncGeneration])
+}
+
+model GmailDigestSchedule {
+  id             String       @id @default(uuid())
+  gmailAccountId String       @unique
+  enabled        Boolean      @default(false)
+  hour           Int          @default(8)
+  timezone       String       @default("America/Bahia")
+  frequency      String       @default("daily")
+  weekday        Int          @default(0)
+  lastCheckedAt  DateTime?
+  gmailAccount   GmailAccount @relation(fields: [gmailAccountId], references: [id], onDelete: Cascade)
+}
+
+model GmailDigest {
+  id             String       @id @default(uuid())
+  gmailAccountId String
+  periodKey      String
+  payload        Json
+  createdAt      DateTime     @default(now())
+  gmailAccount   GmailAccount @relation(fields: [gmailAccountId], references: [id], onDelete: Cascade)
+
+  @@unique([gmailAccountId, periodKey])
+  @@index([gmailAccountId, createdAt])
+}
+
+model GmailEmbeddingChunk {
+  id          String                     @id @default(uuid())
+  messageId   String
+  contentHash String
+  ordinal     Int
+  text        String                     @db.Text
+  model       String
+  embedding   Unsupported("vector(768)")
+  message     GmailMessage               @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, ordinal])
+  @@index([messageId, contentHash])
+}
+
+model GmailWorkJob {
+  id             String                @id @default(uuid())
+  messageId      String
+  kind           String
+  contentHash    String
+  version        String
+  status         GmailProcessingStatus @default(PENDING)
+  attempts       Int                   @default(0)
+  availableAt    DateTime              @default(now())
+  ownerId        String?
+  leaseExpiresAt DateTime?
+  lastError      String?
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+  message        GmailMessage          @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, kind])
+  @@index([status, availableAt])
+}
+
+model GmailAiUsage {
+  id             String       @id @default(uuid())
+  gmailAccountId String
+  day            String
+  reservedCalls  Int          @default(0)
+  inputTokens    Int          @default(0)
+  outputTokens   Int          @default(0)
+  gmailAccount   GmailAccount @relation(fields: [gmailAccountId], references: [id], onDelete: Cascade)
+
+  @@unique([gmailAccountId, day])
 }
 
 // ======================================================
@@ -348,6 +571,24 @@ model GmailSyncState {
   bootstrapStartedAt   DateTime?
   bootstrapCompletedAt DateTime?
 
+  bootstrapGeneration String?
+  cleanupPending      Boolean @default(false)
+
+  // Página preparada duravelmente; nenhum cursor avança antes de persistir os IDs.
+  pendingMessageIds    String[] @default([])
+  pendingPageReady     Boolean  @default(false)
+  pendingNextPageToken String?  @db.Text
+  pendingHistoryId     String?
+  historyStartId       String?
+  historyPageToken     String?  @db.Text
+
+  // Fila durável, deduplicada por conta. Não agenda importações automaticamente.
+  syncRequested Boolean   @default(false)
+  batchSize     Int       @default(50)
+  nextRunAt     DateTime?
+  retryCount    Int       @default(0)
+  recoveryCount Int       @default(0)
+
   status GmailSyncStatus @default(IDLE)
 
   lastSyncStartedAt    DateTime?
@@ -373,4 +614,5 @@ model GmailSyncState {
   @@index([status])
   @@index([bootstrapStatus])
   @@index([lastSuccessfulSyncAt])
+  @@index([syncRequested, nextRunAt])
 }

@@ -7,6 +7,7 @@ import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  app.enableShutdownHooks();
 
   app.setGlobalPrefix('api');
 
@@ -21,4 +22,4 @@ async function bootstrap() {
   await app.listen(3001, '127.0.0.1');
 }
 
-bootstrap();
+void bootstrap();

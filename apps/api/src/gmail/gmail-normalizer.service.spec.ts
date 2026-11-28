@@ -1,4 +1,3 @@
-
 import { GmailNormalizerService } from './gmail-normalizer.service';
 import type { gmail_v1 } from 'googleapis';
 
@@ -47,6 +46,22 @@ describe('GmailNormalizerService', () => {
     service = new GmailNormalizerService();
   });
 
+  it('extracts deadlines from HTML-only mail without scripts, tracking URLs or images', () => {
+    const html =
+      '<style>.x{color:red}</style><script>stealSecrets()</script><p>Pagamento &amp; prazo</p><table><tr><td>Vencimento:</td><td>30/11/2026</td></tr></table><a href="https://example.test/private?token=secret">Detalhes</a><img src="https://example.test/tracker">';
+    const result = service.normalize(
+      makeMessage({
+        payload: { mimeType: 'text/html', body: { data: encode(html) } },
+      }),
+    );
+    expect(result.bodyText).toContain('30/11/2026');
+    expect(result.bodyText).toContain('Pagamento & prazo');
+    expect(result.bodyText).not.toMatch(
+      /stealSecrets|color:red|token=secret|tracker/,
+    );
+    expect(result.bodyHtml).toBe(html);
+  });
+
   it('normaliza uma mensagem de texto simples', () => {
     const result = service.normalize(makeMessage());
 
@@ -55,12 +70,8 @@ describe('GmailNormalizerService', () => {
     expect(result.subject).toBe('Assunto de teste');
     expect(result.fromAddress).toBe('joao@example.com');
     expect(result.fromName).toBe('João Silva');
-    expect(result.bodyText).toBe(
-      'Olá, esta é uma mensagem.',
-    );
-    expect(result.internetMessageId).toBe(
-      '<abc@example.com>',
-    );
+    expect(result.bodyText).toBe('Olá, esta é uma mensagem.');
+    expect(result.internetMessageId).toBe('<abc@example.com>');
   });
 
   it('identifica mensagens não lidas', () => {
@@ -88,9 +99,7 @@ describe('GmailNormalizerService', () => {
       makeMessage({
         payload: {
           mimeType: 'multipart/alternative',
-          headers: [
-            { name: 'Subject', value: 'Multipart' },
-          ],
+          headers: [{ name: 'Subject', value: 'Multipart' }],
           parts: [
             {
               mimeType: 'text/plain',
@@ -110,9 +119,7 @@ describe('GmailNormalizerService', () => {
     );
 
     expect(result.bodyText).toBe('Versão texto');
-    expect(result.bodyHtml).toBe(
-      '<p>Versão HTML</p>',
-    );
+    expect(result.bodyHtml).toBe('<p>Versão HTML</p>');
   });
 
   it('detecta anexos sem baixar seu conteúdo', () => {
@@ -141,9 +148,7 @@ describe('GmailNormalizerService', () => {
     );
 
     expect(result.hasAttachments).toBe(true);
-    expect(result.bodyText).toBe(
-      'Mensagem com anexo',
-    );
+    expect(result.bodyText).toBe('Mensagem com anexo');
   });
 
   it('suporta mensagens sem assunto ou remetente', () => {
@@ -181,21 +186,13 @@ describe('GmailNormalizerService', () => {
   });
 
   it('rejeita mensagens sem ID', () => {
-    expect(() =>
-      service.normalize(
-        makeMessage({ id: null }),
-      ),
-    ).toThrow(
+    expect(() => service.normalize(makeMessage({ id: null }))).toThrow(
       'Gmail message is missing id or threadId',
     );
   });
 
   it('rejeita mensagens sem threadId', () => {
-    expect(() =>
-      service.normalize(
-        makeMessage({ threadId: null }),
-      ),
-    ).toThrow(
+    expect(() => service.normalize(makeMessage({ threadId: null }))).toThrow(
       'Gmail message is missing id or threadId',
     );
   });

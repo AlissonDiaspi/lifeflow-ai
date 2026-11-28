@@ -1,4 +1,3 @@
-
 import {
   BadGatewayException,
   BadRequestException,
@@ -36,11 +35,12 @@ export class GmailService {
   ) {}
 
   private oauthClient(): OAuth2Client {
-    return new google.auth.OAuth2(
-      this.config.getOrThrow<string>('GOOGLE_CLIENT_ID'),
-      this.config.getOrThrow<string>('GOOGLE_CLIENT_SECRET'),
-      this.config.getOrThrow<string>('GOOGLE_REDIRECT_URI'),
-    );
+    return new google.auth.OAuth2({
+      clientId: this.config.getOrThrow<string>('GOOGLE_CLIENT_ID'),
+      clientSecret: this.config.getOrThrow<string>('GOOGLE_CLIENT_SECRET'),
+      redirectUri: this.config.getOrThrow<string>('GOOGLE_REDIRECT_URI'),
+      transporterOptions: { timeout: 15_000, retry: false },
+    });
   }
 
   private hash(value: string): string {
@@ -51,9 +51,7 @@ export class GmailService {
     const state = randomBytes(32).toString('base64url');
     const verifier = randomBytes(32).toString('base64url');
 
-    const challenge = createHash('sha256')
-      .update(verifier)
-      .digest('base64url');
+    const challenge = createHash('sha256').update(verifier).digest('base64url');
 
     await this.prisma.gmailOAuthState.create({
       data: {
@@ -111,21 +109,15 @@ export class GmailService {
       });
 
     if (!pending || pending.expiresAt <= new Date()) {
-      throw new BadRequestException(
-        'Invalid or expired OAuth state',
-      );
+      throw new BadRequestException('Invalid or expired OAuth state');
     }
 
     if (error) {
-      throw new BadRequestException(
-        'Google authorization was not completed',
-      );
+      throw new BadRequestException('Google authorization was not completed');
     }
 
     if (!code) {
-      throw new BadRequestException(
-        'Missing authorization code',
-      );
+      throw new BadRequestException('Missing authorization code');
     }
 
     const user = await this.prisma.user.findUnique({
@@ -142,9 +134,7 @@ export class GmailService {
       throw new UnauthorizedException('User is not active');
     }
 
-    const verifier = this.crypto.decrypt(
-      pending.codeVerifierEncrypted,
-    );
+    const verifier = this.crypto.decrypt(pending.codeVerifierEncrypted);
 
     const oauth = this.oauthClient();
 
@@ -154,8 +144,7 @@ export class GmailService {
       const result = await oauth.getToken({
         code,
         codeVerifier: verifier,
-        redirect_uri:
-          this.config.getOrThrow<string>('GOOGLE_REDIRECT_URI'),
+        redirect_uri: this.config.getOrThrow<string>('GOOGLE_REDIRECT_URI'),
       });
 
       tokens = result.tokens;
@@ -166,9 +155,7 @@ export class GmailService {
     }
 
     if (!tokens.access_token) {
-      throw new BadGatewayException(
-        'Google did not return an access token',
-      );
+      throw new BadGatewayException('Google did not return an access token');
     }
 
     oauth.setCredentials(tokens);
@@ -191,9 +178,7 @@ export class GmailService {
       googleAccountId = profile.data.id;
       email = profile.data.email;
     } catch {
-      throw new BadGatewayException(
-        'Unable to identify Google account',
-      );
+      throw new BadGatewayException('Unable to identify Google account');
     }
 
     const existing = await this.prisma.gmailAccount.findUnique({
@@ -205,19 +190,12 @@ export class GmailService {
       },
     });
 
-    if (
-      !tokens.refresh_token &&
-      !existing?.refreshTokenEncrypted
-    ) {
-      throw new BadGatewayException(
-        'Google did not provide a refresh token',
-      );
+    if (!tokens.refresh_token && !existing?.refreshTokenEncrypted) {
+      throw new BadGatewayException('Google did not provide a refresh token');
     }
 
     const grantedScopes =
-      tokens.scope?.split(' ').filter(Boolean) ??
-      existing?.scopes ??
-      [];
+      tokens.scope?.split(' ').filter(Boolean) ?? existing?.scopes ?? [];
 
     for (const scope of SCOPES) {
       if (!grantedScopes.includes(scope)) {
@@ -229,12 +207,8 @@ export class GmailService {
 
     const data = {
       email,
-      accessTokenEncrypted: this.crypto.encrypt(
-        tokens.access_token,
-      ),
-      tokenExpiresAt: tokens.expiry_date
-        ? new Date(tokens.expiry_date)
-        : null,
+      accessTokenEncrypted: this.crypto.encrypt(tokens.access_token),
+      tokenExpiresAt: tokens.expiry_date ? new Date(tokens.expiry_date) : null,
       scopes: grantedScopes,
       isActive: true,
     };
@@ -258,9 +232,7 @@ export class GmailService {
         ...data,
         ...(tokens.refresh_token
           ? {
-              refreshTokenEncrypted: this.crypto.encrypt(
-                tokens.refresh_token,
-              ),
+              refreshTokenEncrypted: this.crypto.encrypt(tokens.refresh_token),
             }
           : {}),
       },
@@ -309,20 +281,14 @@ export class GmailService {
     }
 
     if (!account.refreshTokenEncrypted) {
-      throw new ConflictException(
-        'Gmail account requires reconnection',
-      );
+      throw new ConflictException('Gmail account requires reconnection');
     }
 
     const oauth = this.oauthClient();
 
     oauth.setCredentials({
-      access_token: this.crypto.decrypt(
-        account.accessTokenEncrypted,
-      ),
-      refresh_token: this.crypto.decrypt(
-        account.refreshTokenEncrypted,
-      ),
+      access_token: this.crypto.decrypt(account.accessTokenEncrypted),
+      refresh_token: this.crypto.decrypt(account.refreshTokenEncrypted),
       expiry_date: account.tokenExpiresAt?.getTime(),
     });
 
@@ -342,9 +308,7 @@ export class GmailService {
             id: account.id,
           },
           data: {
-            accessTokenEncrypted: this.crypto.encrypt(
-              refreshed.access_token,
-            ),
+            accessTokenEncrypted: this.crypto.encrypt(refreshed.access_token),
             tokenExpiresAt: refreshed.expiry_date
               ? new Date(refreshed.expiry_date)
               : null,
@@ -363,9 +327,7 @@ export class GmailService {
           ...refreshed,
         });
       } catch {
-        throw new BadGatewayException(
-          'Unable to refresh Gmail authorization',
-        );
+        throw new BadGatewayException('Unable to refresh Gmail authorization');
       }
     }
 

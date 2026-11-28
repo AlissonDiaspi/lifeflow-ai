@@ -1,9 +1,9 @@
-
 import {
   BadRequestException,
   Controller,
   Delete,
   Get,
+  HttpCode,
   Param,
   Post,
   Query,
@@ -58,16 +58,10 @@ export class GmailController {
 
   @Delete('accounts/:accountId')
   @UseGuards(JwtAuthGuard)
-  disconnect(
-    @Req() req: Request,
-    @Param('accountId') accountId: string,
-  ) {
+  disconnect(@Req() req: Request, @Param('accountId') accountId: string) {
     const user = (req as AuthenticatedRequest).user;
 
-    return this.gmail.disconnect(
-      user.id,
-      accountId,
-    );
+    return this.gmail.disconnect(user.id, accountId);
   }
 
   @Get('accounts/:accountId/check')
@@ -78,11 +72,7 @@ export class GmailController {
   ) {
     const user = (req as AuthenticatedRequest).user;
 
-    const oauth =
-      await this.gmail.getAuthorizedClient(
-        user.id,
-        accountId,
-      );
+    const oauth = await this.gmail.getAuthorizedClient(user.id, accountId);
 
     const gmail = google.gmail({
       version: 'v1',
@@ -109,10 +99,7 @@ export class GmailController {
   ) {
     const user = (req as AuthenticatedRequest).user;
 
-    const parsedMaxResults =
-      maxResults === undefined
-        ? 10
-        : Number(maxResults);
+    const parsedMaxResults = maxResults === undefined ? 10 : Number(maxResults);
 
     if (
       !Number.isInteger(parsedMaxResults) ||
@@ -141,14 +128,11 @@ export class GmailController {
   ) {
     const user = (req as AuthenticatedRequest).user;
 
-    return this.gmailReader.getMessage(
-      user.id,
-      accountId,
-      messageId,
-    );
+    return this.gmailReader.getMessage(user.id, accountId, messageId);
   }
 
   @Post('accounts/:accountId/sync')
+  @HttpCode(202)
   @UseGuards(JwtAuthGuard)
   async synchronize(
     @Req() req: Request,
@@ -157,8 +141,7 @@ export class GmailController {
   ) {
     const user = (req as AuthenticatedRequest).user;
 
-    const parsedLimit =
-      limit === undefined ? 20 : Number(limit);
+    const parsedLimit = limit === undefined ? 20 : Number(limit);
 
     if (
       !Number.isInteger(parsedLimit) ||
@@ -170,81 +153,67 @@ export class GmailController {
       );
     }
 
-    return this.gmailSync.sync(
-      user.id,
-      accountId,
-      parsedLimit,
-    );
+    return this.gmailSync.sync(user.id, accountId, parsedLimit);
   }
 
   @Get('accounts/:accountId/sync/status')
   @UseGuards(JwtAuthGuard)
-  async syncStatus(
+  async syncStatus(@Req() req: Request, @Param('accountId') accountId: string) {
+    const user = (req as AuthenticatedRequest).user;
+
+    return this.gmailSync.getStatus(user.id, accountId);
+  }
+
+  @Get('accounts/:accountId/history/profile')
+  @UseGuards(JwtAuthGuard)
+  async historyProfile(
     @Req() req: Request,
     @Param('accountId') accountId: string,
   ) {
     const user = (req as AuthenticatedRequest).user;
 
-    return this.gmailSync.getStatus(
-      user.id,
-      accountId,
-    );
+    return this.gmailReader.getMailboxProfile(user.id, accountId);
   }
 
-@Get('accounts/:accountId/history/profile')
-@UseGuards(JwtAuthGuard)
-async historyProfile(
-  @Req() req: Request,
-  @Param('accountId') accountId: string,
-) {
-  const user = (req as AuthenticatedRequest).user;
-
-  return this.gmailReader.getMailboxProfile(
-    user.id,
-    accountId,
-  );
-}
-
-@Get('accounts/:accountId/history')
-@UseGuards(JwtAuthGuard)
-async history(
-  @Req() req: Request,
-  @Param('accountId') accountId: string,
-  @Query('startHistoryId') startHistoryId?: string,
-  @Query('pageToken') pageToken?: string,
-) {
-  if (
-    !startHistoryId ||
-    !/^\d+$/.test(startHistoryId)
+  @Get('accounts/:accountId/history')
+  @UseGuards(JwtAuthGuard)
+  async history(
+    @Req() req: Request,
+    @Param('accountId') accountId: string,
+    @Query('startHistoryId') startHistoryId?: string,
+    @Query('pageToken') pageToken?: string,
   ) {
-    throw new BadRequestException(
-      'A valid startHistoryId is required',
+    if (!startHistoryId || !/^\d+$/.test(startHistoryId)) {
+      throw new BadRequestException('A valid startHistoryId is required');
+    }
+
+    return this.gmailReader.listHistory(
+      (req as AuthenticatedRequest).user.id,
+      accountId,
+      startHistoryId,
+      pageToken,
     );
   }
+  @Post('accounts/:accountId/bootstrap')
+  @HttpCode(202)
+  @UseGuards(JwtAuthGuard)
+  async bootstrap(
+    @Req() req: Request,
+    @Param('accountId') accountId: string,
+    @Query('batchSize') batchSize?: string,
+  ) {
+    const size = batchSize === undefined ? 50 : Number(batchSize);
 
-  return this.gmailReader.listHistory(
-    (req as AuthenticatedRequest).user.id,
-    accountId,
-    startHistoryId,
-    pageToken,
-  );
-}
-@Post('accounts/:accountId/bootstrap')
-@UseGuards(JwtAuthGuard)
-async bootstrap(
-  @Req() req: Request,
-  @Param('accountId') accountId: string,
-  @Query('batchSize') batchSize?: string,
-) {
-  const size = batchSize === undefined
-    ? 50
-    : Number(batchSize);
+    if (!Number.isInteger(size) || size < 1 || size > 100) {
+      throw new BadRequestException(
+        'batchSize must be an integer between 1 and 100',
+      );
+    }
 
-  return this.gmailBootstrap.run(
-    (req as AuthenticatedRequest).user.id,
-    accountId,
-    size,
-  );
-}
-
+    return this.gmailBootstrap.run(
+      (req as AuthenticatedRequest).user.id,
+      accountId,
+      size,
+    );
+  }
 }

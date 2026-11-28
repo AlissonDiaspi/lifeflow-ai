@@ -16,6 +16,11 @@ class ToolPolicy:
 
 
 TOOL_POLICIES = {
+    **{name:ToolPolicy(permission=ToolPermission.READ,requires_approval=False) for name in ['document_list','document_search','document_read']},
+    **{name: ToolPolicy(permission=ToolPermission.READ, requires_approval=False) for name in [
+        "gmail_accounts","gmail_search","gmail_read","gmail_thread","gmail_pending","gmail_priorities","gmail_draft_reply","gmail_drafts",
+    ]},
+    "send_gmail_reply": ToolPolicy(permission=ToolPermission.SENSITIVE, requires_approval=True),
     "calculator": ToolPolicy(
         permission=ToolPermission.READ,
         requires_approval=False,

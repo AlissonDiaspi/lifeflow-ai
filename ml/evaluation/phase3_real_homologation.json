@@ -1,0 +1,2403 @@
+{
+  "checks": [
+    {
+      "step": "preflight",
+      "status": "FAILED",
+      "timestamp": "2026-11-27T14:41:32.289Z",
+      "errorType": "Error",
+      "httpStatus": null,
+      "failureCode": "EPERM"
+    },
+    {
+      "step": "preflight",
+      "status": "PASSED",
+      "timestamp": "2026-11-27T14:42:02.022Z",
+      "accountRef": "24328af7bd27",
+      "authenticated": true,
+      "mailboxMessages": 7620,
+      "mailboxThreads": 6813,
+      "historyCursorPresent": true,
+      "automaticWorkers": false,
+      "sendingAllowed": false
+    },
+    {
+      "step": "sync",
+      "status": "PASSED",
+      "timestamp": "2026-11-27T14:44:30.975Z",
+      "httpAccepted": true,
+      "batches": [
+        {
+          "processed": 10,
+          "phase": "IN_PROGRESS",
+          "hasMore": true
+        },
+        {
+          "processed": 10,
+          "phase": "IN_PROGRESS",
+          "hasMore": true
+        }
+      ],
+      "localMessagesBefore": 20,
+      "localMessagesAfter": 40,
+      "checkpointPersisted": true,
+      "bootstrapStatus": "IN_PROGRESS",
+      "scope": "two real batches, not full mailbox bootstrap"
+    },
+    {
+      "step": "select",
+      "status": "PASSED",
+      "timestamp": "2026-11-27T14:45:16.577Z",
+      "sampleSize": 3,
+      "messageRefs": [
+        "3ae7e767495c",
+        "eea2502037b5",
+        "e24d75580f5b"
+      ],
+      "bodyFormat": "existing plain text",
+      "sensitiveSubjectFilter": true
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T14:45:39.633Z",
+      "jobs": [
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T14:45:40.832Z",
+      "jobs": [
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T14:45:41.221Z",
+      "jobs": [
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T14:45:41.638Z",
+      "jobs": [
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T14:45:46.215Z",
+      "jobs": [
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "FAILED",
+          "attempts": 1,
+          "lastError": "UNSUPPORTED_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T14:45:46.264Z",
+      "jobs": [
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "FAILED",
+          "attempts": 1,
+          "lastError": "UNSUPPORTED_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "step": "process",
+      "status": "INCOMPLETE",
+      "timestamp": "2026-11-27T14:45:46.277Z",
+      "jobs": [
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "FAILED",
+          "attempts": 1,
+          "lastError": "UNSUPPORTED_EVIDENCE"
+        }
+      ],
+      "indexedChunks": 31,
+      "analyses": [
+        {
+          "messageRef": "e24d75580f5b",
+          "category": "UNCLASSIFIED",
+          "priority": "UNCLASSIFIED",
+          "summaryPresent": false,
+          "requiresAction": null,
+          "requiresReply": null,
+          "deadlinePresent": false,
+          "analysisVersion": null,
+          "processed": false
+        },
+        {
+          "messageRef": "eea2502037b5",
+          "category": "PROMOTIONS",
+          "priority": "LOW",
+          "summaryPresent": true,
+          "requiresAction": true,
+          "requiresReply": false,
+          "deadlinePresent": false,
+          "analysisVersion": "gmail-analysis-v1",
+          "processed": true
+        },
+        {
+          "messageRef": "3ae7e767495c",
+          "category": "SPAM",
+          "priority": "LOW",
+          "summaryPresent": true,
+          "requiresAction": false,
+          "requiresReply": false,
+          "deadlinePresent": false,
+          "analysisVersion": "gmail-analysis-v1",
+          "processed": true
+        }
+      ]
+    },
+    {
+      "step": "search",
+      "status": "PASSED",
+      "timestamp": "2026-11-27T14:46:12.836Z",
+      "textResults": 1,
+      "hybridResults": 3,
+      "targetInHybrid": true,
+      "ragAnswerPresent": true,
+      "ragCitationCount": 1,
+      "ragCitationsValid": true,
+      "insufficientContext": false,
+      "queryRef": "1da0208d3218"
+    },
+    {
+      "step": "select",
+      "status": "PASSED",
+      "timestamp": "2026-11-27T14:51:11.204Z",
+      "sampleSize": 3,
+      "messageRefs": [
+        "eea2502037b5",
+        "e24d75580f5b",
+        "874bda468d72"
+      ],
+      "bodyFormat": "existing plain text",
+      "sensitiveSubjectFilter": true
+    },
+    {
+      "step": "retry_evidence",
+      "status": "READY",
+      "timestamp": "2026-11-27T14:51:13.649Z",
+      "retried": 1,
+      "attemptsPreserved": true
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T14:51:18.374Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "FAILED",
+          "attempts": 1,
+          "lastError": "MODEL_RESPONSE_INVALID"
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 1,
+          "lastError": "UNSUPPORTED_EVIDENCE"
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T14:51:18.849Z",
+      "jobs": [
+        {
+          "kind": "ANALYZE",
+          "status": "FAILED",
+          "attempts": 1,
+          "lastError": "MODEL_RESPONSE_INVALID"
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 1,
+          "lastError": "UNSUPPORTED_EVIDENCE"
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T14:51:22.514Z",
+      "jobs": [
+        {
+          "kind": "ANALYZE",
+          "status": "FAILED",
+          "attempts": 1,
+          "lastError": "MODEL_RESPONSE_INVALID"
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        }
+      ]
+    },
+    {
+      "step": "process",
+      "status": "INCOMPLETE",
+      "timestamp": "2026-11-27T14:51:22.530Z",
+      "jobs": [
+        {
+          "kind": "ANALYZE",
+          "status": "FAILED",
+          "attempts": 1,
+          "lastError": "MODEL_RESPONSE_INVALID"
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        }
+      ],
+      "indexedChunks": 33,
+      "analyses": [
+        {
+          "messageRef": "e24d75580f5b",
+          "category": "PROMOTIONS",
+          "priority": "LOW",
+          "summaryPresent": true,
+          "requiresAction": false,
+          "requiresReply": false,
+          "deadlinePresent": false,
+          "analysisVersion": "gmail-analysis-v1",
+          "processed": true
+        },
+        {
+          "messageRef": "874bda468d72",
+          "category": "UNCLASSIFIED",
+          "priority": "UNCLASSIFIED",
+          "summaryPresent": false,
+          "requiresAction": null,
+          "requiresReply": null,
+          "deadlinePresent": false,
+          "analysisVersion": null,
+          "processed": false
+        },
+        {
+          "messageRef": "eea2502037b5",
+          "category": "PROMOTIONS",
+          "priority": "LOW",
+          "summaryPresent": true,
+          "requiresAction": true,
+          "requiresReply": false,
+          "deadlinePresent": false,
+          "analysisVersion": "gmail-analysis-v1",
+          "processed": true
+        }
+      ]
+    },
+    {
+      "step": "chat",
+      "status": "PASSED",
+      "timestamp": "2026-11-27T14:52:52.407Z",
+      "responseStatus": "completed",
+      "conversationRef": "8b47f82d6324",
+      "answerPresent": true,
+      "referencePresent": true,
+      "pendingApproval": false
+    },
+    {
+      "step": "draft",
+      "status": "PASSED",
+      "timestamp": "2026-11-27T14:54:44.045Z",
+      "draftRef": "43a49afa5ab1",
+      "draftBodyPresent": true,
+      "approvalRequested": true,
+      "approvedHashMatches": true,
+      "userDecision": "REJECTED",
+      "draftStatusBefore": "DRAFT",
+      "draftStatusAfter": "DRAFT",
+      "providerMessageIdPresent": false,
+      "sendingExecuted": false,
+      "positiveSendNotTested": true
+    },
+    {
+      "step": "deadline_candidates",
+      "status": "PASSED",
+      "timestamp": "2026-11-27T14:56:22.663Z",
+      "candidateMessages": 6,
+      "processed": 6,
+      "cursorPreserved": true
+    },
+    {
+      "step": "recovery_prepare",
+      "status": "READY",
+      "timestamp": "2026-11-27T14:58:44.447Z",
+      "messageRef": "eea2502037b5",
+      "jobRef": "a9ea9ff60c4d"
+    },
+    {
+      "step": "recovery_attempt",
+      "status": "PENDING",
+      "timestamp": "2026-11-27T15:00:28.858Z",
+      "attempts": 1,
+      "lastError": "AI_SERVICE_UNREACHABLE",
+      "nextRunInMs": 6591,
+      "jobRef": "a9ea9ff60c4d"
+    },
+    {
+      "step": "recovery_attempt",
+      "status": "PENDING",
+      "timestamp": "2026-11-27T15:03:28.883Z",
+      "attempts": 2,
+      "lastError": "PROVIDER_UNAVAILABLE",
+      "nextRunInMs": 12249,
+      "jobRef": "a9ea9ff60c4d"
+    },
+    {
+      "step": "select",
+      "status": "PASSED",
+      "timestamp": "2026-11-27T15:03:31.294Z",
+      "sampleSize": 3,
+      "messageRefs": [
+        "e21482557900",
+        "e24d75580f5b",
+        "9e8f11b7b60f"
+      ],
+      "bodyFormat": "existing plain text",
+      "sensitiveSubjectFilter": true
+    },
+    {
+      "step": "retry_validation",
+      "status": "READY",
+      "timestamp": "2026-11-27T15:03:33.491Z",
+      "retried": 1,
+      "attemptsPreserved": true
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T15:03:36.780Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 1,
+          "lastError": "MODEL_RESPONSE_INVALID"
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 2,
+          "lastError": "PROVIDER_UNAVAILABLE"
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T15:03:38.606Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 2,
+          "lastError": "PROVIDER_UNAVAILABLE"
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T15:03:39.044Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 2,
+          "lastError": "PROVIDER_UNAVAILABLE"
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T15:03:39.793Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 2,
+          "lastError": "PROVIDER_UNAVAILABLE"
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 1,
+          "lastError": "PROVIDER_UNAVAILABLE"
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T15:03:40.484Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 2,
+          "lastError": "PROVIDER_UNAVAILABLE"
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 1,
+          "lastError": "PROVIDER_UNAVAILABLE"
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 1,
+          "lastError": "PROVIDER_UNAVAILABLE"
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T15:03:41.554Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 1,
+          "lastError": "PROVIDER_UNAVAILABLE"
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 1,
+          "lastError": "PROVIDER_UNAVAILABLE"
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "FAILED",
+          "attempts": 3,
+          "lastError": "PROVIDER_RATE_LIMIT"
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T15:03:48.377Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 1,
+          "lastError": "PROVIDER_UNAVAILABLE"
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "FAILED",
+          "attempts": 3,
+          "lastError": "PROVIDER_RATE_LIMIT"
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T15:03:48.703Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "FAILED",
+          "attempts": 3,
+          "lastError": "PROVIDER_RATE_LIMIT"
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 2,
+          "lastError": "PROVIDER_RATE_LIMIT"
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T15:04:03.036Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "FAILED",
+          "attempts": 3,
+          "lastError": "PROVIDER_RATE_LIMIT"
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "FAILED",
+          "attempts": 3,
+          "lastError": "UNSUPPORTED_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "step": "process",
+      "status": "INCOMPLETE",
+      "timestamp": "2026-11-27T15:04:03.056Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "FAILED",
+          "attempts": 3,
+          "lastError": "PROVIDER_RATE_LIMIT"
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "FAILED",
+          "attempts": 3,
+          "lastError": "UNSUPPORTED_EVIDENCE"
+        }
+      ],
+      "indexedChunks": 37,
+      "analyses": [
+        {
+          "messageRef": "e24d75580f5b",
+          "category": "PROMOTIONS",
+          "priority": "LOW",
+          "summaryPresent": true,
+          "requiresAction": false,
+          "requiresReply": false,
+          "deadlinePresent": false,
+          "analysisVersion": "gmail-analysis-v1",
+          "processed": true
+        },
+        {
+          "messageRef": "874bda468d72",
+          "category": "PROMOTIONS",
+          "priority": "LOW",
+          "summaryPresent": true,
+          "requiresAction": false,
+          "requiresReply": false,
+          "deadlinePresent": false,
+          "analysisVersion": "gmail-analysis-v1",
+          "processed": true
+        },
+        {
+          "messageRef": "9e8f11b7b60f",
+          "category": "UNCLASSIFIED",
+          "priority": "UNCLASSIFIED",
+          "summaryPresent": false,
+          "requiresAction": null,
+          "requiresReply": null,
+          "deadlinePresent": false,
+          "analysisVersion": null,
+          "processed": false
+        },
+        {
+          "messageRef": "eea2502037b5",
+          "category": "PROMOTIONS",
+          "priority": "LOW",
+          "summaryPresent": true,
+          "requiresAction": true,
+          "requiresReply": false,
+          "deadlinePresent": false,
+          "analysisVersion": "gmail-analysis-v1",
+          "processed": true
+        },
+        {
+          "messageRef": "e21482557900",
+          "category": "PRIMARY",
+          "priority": "LOW",
+          "summaryPresent": true,
+          "requiresAction": false,
+          "requiresReply": false,
+          "deadlinePresent": false,
+          "analysisVersion": "gmail-analysis-v1",
+          "processed": true
+        }
+      ]
+    },
+    {
+      "step": "dashboard",
+      "status": "PASSED",
+      "timestamp": "2026-11-27T15:06:17.811Z",
+      "totalMessages": 46,
+      "unread": 34,
+      "pendingCount": 1,
+      "digestTotal": 21,
+      "digestAnalyzed": 3,
+      "digestHighlights": 21
+    },
+    {
+      "step": "manual_retry",
+      "status": "READY",
+      "timestamp": "2026-11-27T15:07:13.310Z",
+      "explicitRetryAfterExhaustion": true,
+      "priorFailures": [
+        {
+          "jobRef": "a9ea9ff60c4d",
+          "attempts": 3,
+          "code": "PROVIDER_RATE_LIMIT"
+        },
+        {
+          "jobRef": "e891545adc3a",
+          "attempts": 3,
+          "code": "UNSUPPORTED_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T15:07:18.230Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 0,
+          "lastError": "UNSUPPORTED_EVIDENCE"
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T15:07:18.575Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 1,
+          "lastError": "PROVIDER_RATE_LIMIT"
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T15:07:33.623Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 1,
+          "lastError": "PROVIDER_RATE_LIMIT"
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T15:07:48.663Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 1,
+          "lastError": "PROVIDER_RATE_LIMIT"
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T15:08:03.686Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 1,
+          "lastError": "PROVIDER_RATE_LIMIT"
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T15:08:18.715Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 1,
+          "lastError": "PROVIDER_RATE_LIMIT"
+        }
+      ]
+    },
+    {
+      "step": "processing_progress",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T15:08:33.746Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 1,
+          "lastError": "PROVIDER_RATE_LIMIT"
+        }
+      ]
+    },
+    {
+      "step": "process",
+      "status": "INCOMPLETE",
+      "timestamp": "2026-11-27T15:08:33.764Z",
+      "jobs": [
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 2,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        },
+        {
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "attempts": 1,
+          "lastError": "PROVIDER_RATE_LIMIT"
+        }
+      ],
+      "indexedChunks": 37,
+      "analyses": [
+        {
+          "messageRef": "e24d75580f5b",
+          "category": "PROMOTIONS",
+          "priority": "LOW",
+          "summaryPresent": true,
+          "requiresAction": false,
+          "requiresReply": false,
+          "deadlinePresent": false,
+          "analysisVersion": "gmail-analysis-v1",
+          "processed": true
+        },
+        {
+          "messageRef": "874bda468d72",
+          "category": "PROMOTIONS",
+          "priority": "LOW",
+          "summaryPresent": true,
+          "requiresAction": false,
+          "requiresReply": false,
+          "deadlinePresent": false,
+          "analysisVersion": "gmail-analysis-v1",
+          "processed": true
+        },
+        {
+          "messageRef": "9e8f11b7b60f",
+          "category": "UNCLASSIFIED",
+          "priority": "UNCLASSIFIED",
+          "summaryPresent": false,
+          "requiresAction": null,
+          "requiresReply": null,
+          "deadlinePresent": false,
+          "analysisVersion": null,
+          "processed": false
+        },
+        {
+          "messageRef": "e21482557900",
+          "category": "PRIMARY",
+          "priority": "LOW",
+          "summaryPresent": true,
+          "requiresAction": false,
+          "requiresReply": false,
+          "deadlinePresent": false,
+          "analysisVersion": "gmail-analysis-v1",
+          "processed": true
+        },
+        {
+          "messageRef": "eea2502037b5",
+          "category": "PROMOTIONS",
+          "priority": "LOW",
+          "summaryPresent": true,
+          "requiresAction": true,
+          "requiresReply": false,
+          "deadlinePresent": false,
+          "analysisVersion": "gmail-analysis-v1",
+          "processed": true
+        }
+      ]
+    },
+    {
+      "step": "recovery_attempt",
+      "status": "RECOVERED",
+      "timestamp": "2026-11-27T15:10:26.924Z",
+      "attempts": 1,
+      "lastError": null,
+      "nextRunInMs": 0,
+      "jobRef": "a9ea9ff60c4d"
+    },
+    {
+      "step": "source_quality",
+      "status": "OBSERVED",
+      "timestamp": "2026-11-27T15:10:29.243Z",
+      "sources": [
+        {
+          "messageRef": "e24d75580f5b",
+          "bodyCharacters": 26143,
+          "replacementCharacters": 0,
+          "explicitDateSignals": 0,
+          "deadlineCue": true
+        },
+        {
+          "messageRef": "874bda468d72",
+          "bodyCharacters": 3990,
+          "replacementCharacters": 0,
+          "explicitDateSignals": 0,
+          "deadlineCue": false
+        },
+        {
+          "messageRef": "9e8f11b7b60f",
+          "bodyCharacters": 2513,
+          "replacementCharacters": 0,
+          "explicitDateSignals": 0,
+          "deadlineCue": true
+        },
+        {
+          "messageRef": "e21482557900",
+          "bodyCharacters": 43,
+          "replacementCharacters": 0,
+          "explicitDateSignals": 0,
+          "deadlineCue": false
+        },
+        {
+          "messageRef": "eea2502037b5",
+          "bodyCharacters": 642,
+          "replacementCharacters": 0,
+          "explicitDateSignals": 0,
+          "deadlineCue": false
+        }
+      ],
+      "jobs": [
+        {
+          "messageRef": "874bda468d72",
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "lastError": null,
+          "attempts": 1,
+          "nextRunInMs": 0
+        },
+        {
+          "messageRef": "874bda468d72",
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "lastError": null,
+          "attempts": 2,
+          "nextRunInMs": 0
+        },
+        {
+          "messageRef": "e24d75580f5b",
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "lastError": null,
+          "attempts": 1,
+          "nextRunInMs": 0
+        },
+        {
+          "messageRef": "eea2502037b5",
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "lastError": null,
+          "attempts": 1,
+          "nextRunInMs": 0
+        },
+        {
+          "messageRef": "e24d75580f5b",
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "lastError": null,
+          "attempts": 2,
+          "nextRunInMs": 0
+        },
+        {
+          "messageRef": "9e8f11b7b60f",
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "lastError": null,
+          "attempts": 1,
+          "nextRunInMs": 0
+        },
+        {
+          "messageRef": "e21482557900",
+          "kind": "INDEX",
+          "status": "COMPLETED",
+          "lastError": null,
+          "attempts": 1,
+          "nextRunInMs": 0
+        },
+        {
+          "messageRef": "e21482557900",
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "lastError": null,
+          "attempts": 2,
+          "nextRunInMs": 0
+        },
+        {
+          "messageRef": "eea2502037b5",
+          "kind": "ANALYZE",
+          "status": "COMPLETED",
+          "lastError": null,
+          "attempts": 1,
+          "nextRunInMs": 0
+        },
+        {
+          "messageRef": "9e8f11b7b60f",
+          "kind": "ANALYZE",
+          "status": "PENDING",
+          "lastError": "PROVIDER_RATE_LIMIT",
+          "attempts": 1,
+          "nextRunInMs": 60569289
+        }
+      ]
+    },
+    {
+      "step": "pause_sample_sync",
+      "status": "PASSED",
+      "timestamp": "2026-11-27T20:55:44.154Z",
+      "queuedRequestPaused": true,
+      "checkpointPreserved": true,
+      "automaticFullImport": false
+    },
+    {
+      "step": "wait_for_quota",
+      "status": "WAITING",
+      "timestamp": "2026-11-27T20:55:46.296Z",
+      "userDecision": "WAIT_FOR_PROVIDER_QUOTA",
+      "automaticResumption": false,
+      "jobs": [
+        {
+          "jobRef": "e891545adc3a",
+          "messageRef": "9e8f11b7b60f",
+          "attempts": 1,
+          "nextRunAt": "2026-11-28T07:59:58.531Z"
+        }
+      ]
+    },
+    {
+      "step": "chat_checkpoint",
+      "status": "PASSED",
+      "timestamp": "2026-11-27T20:55:48.951340+00:00",
+      "checkpointPresent": true,
+      "nextNodes": [],
+      "tools": [
+        {
+          "name": "gmail_read",
+          "status": "success"
+        }
+      ],
+      "gmailReadSucceeded": true
+    },
+    {
+      "step": "process_pending_once",
+      "status": "PENDING",
+      "timestamp": "2026-11-28T15:24:35.678Z",
+      "messageRef": "9e8f11b7b60f",
+      "attempts": 2,
+      "lastError": "MODEL_RESPONSE_INVALID",
+      "category": "UNCLASSIFIED",
+      "priority": "UNCLASSIFIED",
+      "summaryPresent": false,
+      "requiresAction": null,
+      "deadlinePresent": false
+    },
+    {
+      "step": "process_pending_once",
+      "status": "FAILED",
+      "timestamp": "2026-11-28T15:25:45.047Z",
+      "messageRef": "9e8f11b7b60f",
+      "attempts": 3,
+      "lastError": "UNSUPPORTED_EVIDENCE",
+      "category": "UNCLASSIFIED",
+      "priority": "UNCLASSIFIED",
+      "summaryPresent": false,
+      "requiresAction": null,
+      "deadlinePresent": false
+    },
+    {
+      "step": "manual_retry",
+      "status": "READY",
+      "timestamp": "2026-11-28T15:26:55.099Z",
+      "explicitRetryAfterExhaustion": true,
+      "priorFailures": [
+        {
+          "jobRef": "e891545adc3a",
+          "attempts": 3,
+          "code": "UNSUPPORTED_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "step": "process_pending_once",
+      "status": "PENDING",
+      "timestamp": "2026-11-28T15:26:59.765Z",
+      "messageRef": "9e8f11b7b60f",
+      "attempts": 1,
+      "lastError": "MODEL_RESPONSE_INVALID",
+      "category": "UNCLASSIFIED",
+      "priority": "UNCLASSIFIED",
+      "summaryPresent": false,
+      "requiresAction": null,
+      "deadlinePresent": false
+    },
+    {
+      "step": "process_pending_once",
+      "status": "COMPLETED",
+      "timestamp": "2026-11-28T15:32:03.795Z",
+      "messageRef": "9e8f11b7b60f",
+      "attempts": 2,
+      "lastError": null,
+      "category": "PRIMARY",
+      "priority": "LOW",
+      "summaryPresent": true,
+      "requiresAction": false,
+      "deadlinePresent": false
+    },
+    {
+      "step": "deadline_explicit",
+      "status": "NO_EXPLICIT_DATE",
+      "timestamp": "2026-11-28T15:33:53.858Z",
+      "candidates": 8
+    },
+    {
+      "step": "process_pending_once",
+      "status": "NO_DUE_JOB",
+      "timestamp": "2026-11-28T15:33:55.907Z"
+    },
+    {
+      "step": "deadline_explicit",
+      "status": "NO_EXPLICIT_DATE",
+      "timestamp": "2026-11-28T15:37:43.048Z",
+      "candidates": 14
+    },
+    {
+      "step": "process_pending_once",
+      "status": "NO_DUE_JOB",
+      "timestamp": "2026-11-28T15:37:45.277Z"
+    },
+    {
+      "step": "deadline_explicit",
+      "status": "NO_EXPLICIT_DATE",
+      "timestamp": "2026-11-28T15:45:21.614Z",
+      "candidates": 14
+    },
+    {
+      "step": "process_pending_once",
+      "status": "NO_DUE_JOB",
+      "timestamp": "2026-11-28T15:45:23.656Z"
+    },
+    {
+      "step": "deadline_explicit",
+      "status": "READY",
+      "timestamp": "2026-11-28T15:48:17.450Z",
+      "messageRef": "90ee6bb48314",
+      "candidates": 1,
+      "explicitDeadlineSignals": 1
+    },
+    {
+      "step": "process_pending_once",
+      "status": "COMPLETED",
+      "timestamp": "2026-11-28T15:48:22.652Z",
+      "messageRef": "90ee6bb48314",
+      "attempts": 1,
+      "lastError": null,
+      "category": "WORK",
+      "priority": "HIGH",
+      "summaryPresent": true,
+      "requiresAction": true,
+      "deadlinePresent": true
+    },
+    {
+      "step": "index_current_once",
+      "status": "PASSED",
+      "timestamp": "2026-11-28T15:54:02.345Z",
+      "jobs": [
+        {
+          "status": "COMPLETED",
+          "attempts": 1,
+          "lastError": null
+        }
+      ]
+    },
+    {
+      "step": "verification_snapshot",
+      "status": "PASSED",
+      "timestamp": "2026-11-28T15:54:04.450Z",
+      "localMessages": 67,
+      "sampleMessages": 6,
+      "completedAnalyses": 6,
+      "indexedMessages": 6,
+      "indexedChunks": 39,
+      "positiveDeadlinePresent": true,
+      "deadlineMatchesLiteralSource": true,
+      "literalEvidenceVerified": true,
+      "priorRealFlowsPassed": true,
+      "draftStillLocal": true,
+      "sendingExecuted": false,
+      "approvalStatus": "REJECTED",
+      "bootstrapStatus": "IN_PROGRESS",
+      "fullMailboxImported": false,
+      "automaticSyncRequested": false,
+      "geminiUsage": [
+        {
+          "day": "2026-11-28",
+          "calls": 11,
+          "limit": 20
+        }
+      ]
+    },
+    {
+      "step": "session_cleanup",
+      "status": "PASSED",
+      "timestamp": "2026-11-28T16:01:37.853Z",
+      "sessionRevoked": true,
+      "temporaryCredentialFileRemoved": true,
+      "gmailDisconnected": false
+    }
+  ]
+}

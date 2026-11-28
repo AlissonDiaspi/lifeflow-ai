@@ -4,6 +4,8 @@ from google.genai import types
 
 from app.core.config import settings
 from app.schemas.chat import ChatMessage
+from app.services.gemini_runtime import create_client
+from app.services.memory_context import contextual_system
 
 
 SYSTEM_PROMPT = """
@@ -26,13 +28,7 @@ Diretrizes:
 
 class LLMService:
     def __init__(self):
-        self.client = genai.Client(
-            api_key=settings.GEMINI_API_KEY,
-            http_options=types.HttpOptions(
-                api_version="v1beta",
-                timeout=30000,
-            ),
-        )
+        self.client = create_client()
 
     async def generate(
         self,
@@ -65,7 +61,7 @@ class LLMService:
             model=settings.GEMINI_MODEL,
             contents=contents,
             config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_PROMPT,
+                system_instruction=contextual_system(SYSTEM_PROMPT),
                 temperature=0.3,
             ),
         )

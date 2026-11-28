@@ -1,11 +1,7 @@
-
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
-import {
-  ThrottlerModule,
-  ThrottlerGuard,
-} from '@nestjs/throttler';
+import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -16,6 +12,8 @@ import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { ChatModule } from './chat/chat.module';
 import { GmailModule } from './gmail/gmail.module';
+import { MemoryModule } from './memory/memory.module';
+import { DocumentsModule } from './documents/documents.module';
 
 @Module({
   imports: [
@@ -42,6 +40,8 @@ import { GmailModule } from './gmail/gmail.module';
     AuthModule,
     ChatModule,
     GmailModule,
+    MemoryModule,
+    DocumentsModule,
   ],
 
   controllers: [AppController],

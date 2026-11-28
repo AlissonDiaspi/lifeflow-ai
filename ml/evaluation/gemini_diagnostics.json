@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-11-27T14:26:44.212896+00:00",
+  "model": "gemini-2.5-flash",
+  "apiVersion": "v1beta",
+  "sdkAttempts": 1,
+  "requestTimeoutMs": 30000,
+  "applicationTimeoutSeconds": 35,
+  "nodeTimeoutMs": 40000,
+  "gmailAiEnabled": false,
+  "cases": [
+    {
+      "case": "plain",
+      "status": "OK",
+      "elapsedSeconds": 0.769,
+      "outputNonempty": true,
+      "inputTokens": 7,
+      "outputTokens": 1
+    },
+    {
+      "case": "structured",
+      "status": "OK",
+      "elapsedSeconds": 0.648,
+      "outputNonempty": true,
+      "inputTokens": 21,
+      "outputTokens": 5
+    }
+  ]
+}

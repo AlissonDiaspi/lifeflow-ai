@@ -1,116 +1,91 @@
-
-import {
-  BadGatewayException,
-  Injectable,
-} from '@nestjs/common';
-
-import { google } from 'googleapis';
-
+import { Injectable } from '@nestjs/common';
+import { setTimeout as delay } from 'node:timers/promises';
+import { google, type gmail_v1 } from 'googleapis';
 import { GmailService } from './gmail.service';
+import { classifyGmailError, type GmailOperation } from './gmail-api.error';
 
 @Injectable()
 export class GmailReaderService {
-  constructor(
-    private readonly gmailService: GmailService,
-  ) {}
+  constructor(private readonly gmailService: GmailService) {}
+
+  private async request<T>(
+    userId: string,
+    accountId: string,
+    operation: GmailOperation,
+    call: (gmail: gmail_v1.Gmail) => Promise<{ data: T }>,
+    hasPageToken = false,
+  ): Promise<T> {
+    const oauth = await this.gmailService.getAuthorizedClient(
+      userId,
+      accountId,
+    );
+    const gmail = google.gmail({ version: 'v1', auth: oauth });
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return (await call(gmail)).data;
+      } catch (cause: unknown) {
+        const error = classifyGmailError(cause, operation, hasPageToken);
+        if (!error.retryable || attempt >= 2) throw error;
+        const wait = Math.max(
+          error.retryAfterMs,
+          1000 * 2 ** attempt + Math.floor(Math.random() * 1000),
+        );
+        if (wait > 10_000) throw error;
+        await delay(wait);
+      }
+    }
+  }
 
   async listMessages(
     userId: string,
     accountId: string,
     maxResults = 10,
     pageToken?: string,
+    query?: string,
   ) {
-    const oauth =
-      await this.gmailService.getAuthorizedClient(
-        userId,
-        accountId,
-      );
-
-    const gmail = google.gmail({
-      version: 'v1',
-      auth: oauth,
-    });
-
-    try {
-      const response = await gmail.users.messages.list({
-        userId: 'me',
-        maxResults: Math.min(
-          Math.max(maxResults, 1),
-          100,
-        ),
-        pageToken,
-      });
-
-      return {
-        messages: response.data.messages ?? [],
-        nextPageToken:
-          response.data.nextPageToken ?? null,
-        resultSizeEstimate:
-          response.data.resultSizeEstimate ?? 0,
-      };
-    } catch {
-      throw new BadGatewayException(
-        'Unable to list Gmail messages',
-      );
-    }
-  }
-
-  async getRawMessage(
-    userId: string,
-    accountId: string,
-    messageId: string,
-  ) {
-    const oauth =
-      await this.gmailService.getAuthorizedClient(
-        userId,
-        accountId,
-      );
-
-    const gmail = google.gmail({
-      version: 'v1',
-      auth: oauth,
-    });
-
-    try {
-      const response = await gmail.users.messages.get({
-        userId: 'me',
-        id: messageId,
-        format: 'full',
-      });
-
-      return response.data;
-    } catch {
-      throw new BadGatewayException(
-        'Unable to retrieve Gmail message',
-      );
-    }
-  }
-
-  async getMessage(
-    userId: string,
-    accountId: string,
-    messageId: string,
-  ) {
-    const message = await this.getRawMessage(
+    const data = await this.request(
       userId,
       accountId,
-      messageId,
+      'messages',
+      (gmail) =>
+        gmail.users.messages.list(
+          {
+            userId: 'me',
+            maxResults: Math.min(Math.max(maxResults, 1), 100),
+            pageToken,
+            q: query,
+            includeSpamTrash: true,
+          },
+          { timeout: 15_000, retry: false },
+        ),
+      Boolean(pageToken),
     );
-
-    const headers = message.payload?.headers ?? [];
-
-    const getHeader = (
-      name: string,
-    ): string | null => {
-      const header = headers.find(
-        (item) =>
-          item.name?.toLowerCase() ===
-          name.toLowerCase(),
-      );
-
-      return header?.value ?? null;
+    return {
+      messages: data.messages ?? [],
+      nextPageToken: data.nextPageToken ?? null,
+      resultSizeEstimate: data.resultSizeEstimate ?? 0,
     };
+  }
 
+  async getRawMessage(userId: string, accountId: string, messageId: string) {
+    return this.request(userId, accountId, 'message', (gmail) =>
+      gmail.users.messages.get(
+        {
+          userId: 'me',
+          id: messageId,
+          format: 'full',
+        },
+        { timeout: 15_000, retry: false },
+      ),
+    );
+  }
+
+  async getMessage(userId: string, accountId: string, messageId: string) {
+    const message = await this.getRawMessage(userId, accountId, messageId);
+    const header = (name: string) =>
+      message.payload?.headers?.find(
+        (item) => item.name?.toLowerCase() === name.toLowerCase(),
+      )?.value ?? null;
     return {
       id: message.id,
       threadId: message.threadId,
@@ -119,53 +94,27 @@ export class GmailReaderService {
       labelIds: message.labelIds ?? [],
       internalDate: message.internalDate,
       sizeEstimate: message.sizeEstimate,
-      subject: getHeader('Subject'),
-      from: getHeader('From'),
-      to: getHeader('To'),
-      date: getHeader('Date'),
+      subject: header('Subject'),
+      from: header('From'),
+      to: header('To'),
+      date: header('Date'),
       payload: message.payload,
     };
   }
 
-  // ====================================================
-  // GMAIL HISTORY API
-  // ====================================================
-
-  async getMailboxProfile(
-    userId: string,
-    accountId: string,
-  ) {
-    const oauth =
-      await this.gmailService.getAuthorizedClient(
-        userId,
-        accountId,
-      );
-
-    const gmail = google.gmail({
-      version: 'v1',
-      auth: oauth,
-    });
-
-    try {
-      const response = await gmail.users.getProfile({
-        userId: 'me',
-      });
-
-      return {
-        emailAddress:
-          response.data.emailAddress ?? null,
-        messagesTotal:
-          response.data.messagesTotal ?? 0,
-        threadsTotal:
-          response.data.threadsTotal ?? 0,
-        historyId:
-          response.data.historyId ?? null,
-      };
-    } catch {
-      throw new BadGatewayException(
-        'Unable to retrieve Gmail mailbox profile',
-      );
-    }
+  async getMailboxProfile(userId: string, accountId: string) {
+    const data = await this.request(userId, accountId, 'profile', (gmail) =>
+      gmail.users.getProfile(
+        { userId: 'me' },
+        { timeout: 15_000, retry: false },
+      ),
+    );
+    return {
+      emailAddress: data.emailAddress ?? null,
+      messagesTotal: data.messagesTotal ?? 0,
+      threadsTotal: data.threadsTotal ?? 0,
+      historyId: data.historyId ?? null,
+    };
   }
 
   async listHistory(
@@ -174,58 +123,32 @@ export class GmailReaderService {
     startHistoryId: string,
     pageToken?: string,
   ) {
-    const oauth =
-      await this.gmailService.getAuthorizedClient(
-        userId,
-        accountId,
-      );
-
-    const gmail = google.gmail({
-      version: 'v1',
-      auth: oauth,
-    });
-
-    try {
-      const response = await gmail.users.history.list({
-        userId: 'me',
-        startHistoryId,
-        pageToken,
-        maxResults: 100,
-        historyTypes: [
-          'messageAdded',
-          'messageDeleted',
-          'labelAdded',
-          'labelRemoved',
-        ],
-      });
-
-      return {
-        history: response.data.history ?? [],
-        nextPageToken:
-          response.data.nextPageToken ?? null,
-        historyId:
-          response.data.historyId ?? null,
-      };
-    } catch (error: unknown) {
-      const status =
-        typeof error === 'object' &&
-        error !== null &&
-        'code' in error
-          ? Number(error.code)
-          : null;
-
-      if (status === 404) {
-        return {
-          history: [],
-          nextPageToken: null,
-          historyId: null,
-          cursorExpired: true as const,
-        };
-      }
-
-      throw new BadGatewayException(
-        'Unable to retrieve Gmail history',
-      );
-    }
+    const data = await this.request(
+      userId,
+      accountId,
+      'history',
+      (gmail) =>
+        gmail.users.history.list(
+          {
+            userId: 'me',
+            startHistoryId,
+            pageToken,
+            maxResults: 100,
+            historyTypes: [
+              'messageAdded',
+              'messageDeleted',
+              'labelAdded',
+              'labelRemoved',
+            ],
+          },
+          { timeout: 15_000, retry: false },
+        ),
+      Boolean(pageToken),
+    );
+    return {
+      history: data.history ?? [],
+      nextPageToken: data.nextPageToken ?? null,
+      historyId: data.historyId ?? null,
+    };
   }
 }

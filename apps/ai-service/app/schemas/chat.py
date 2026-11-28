@@ -12,9 +12,14 @@ class ChatMessage(BaseModel):
     )
 
 
+class MemoryContextItem(BaseModel):
+    reference: str = Field(pattern=r'^memory:[a-f0-9-]{36}$')
+    content: str = Field(min_length=1,max_length=2000)
+
 class ChatRequest(BaseModel):
     conversation_id: str | None = None
     messages: list[ChatMessage] = Field(min_length=1)
+    memory_context: list[MemoryContextItem] = Field(default_factory=list,max_length=5)
 
 
 class ApprovalRequest(BaseModel):

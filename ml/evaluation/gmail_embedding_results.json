@@ -1,0 +1,57 @@
+{
+  "dataset_version": "gmail-synthetic-v1",
+  "cases": 8,
+  "queries": 3,
+  "generated_at": "2026-11-27T14:17:24.384923+00:00",
+  "tfidf_baseline": {
+    "k": 3,
+    "recall_at_k": 0.3333333333333333,
+    "precision_at_k": 0.1111111111111111,
+    "mrr": 0.5
+  },
+  "limitations": "Eight synthetic examples, no representative production estimate. Live mode: at most 7 analysis and 2 embedding requests, no SDK retries.",
+  "live": {
+    "embedding_model": "gemini-embedding-001",
+    "semantic_retrieval": {
+      "k": 3,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.3333333333333333,
+      "mrr": 1.0
+    },
+    "rankings": [
+      [
+        "finance",
+        "primary",
+        "promo",
+        "personal",
+        "spam",
+        "work",
+        "social",
+        "other"
+      ],
+      [
+        "work",
+        "primary",
+        "promo",
+        "personal",
+        "social",
+        "spam",
+        "other",
+        "finance"
+      ],
+      [
+        "personal",
+        "work",
+        "primary",
+        "finance",
+        "other",
+        "social",
+        "promo",
+        "spam"
+      ]
+    ],
+    "latency_seconds": 1.402720699999918,
+    "provider_calls": 2,
+    "classification_status": "Not evaluated; separate generative evaluation encountered provider overload."
+  }
+}

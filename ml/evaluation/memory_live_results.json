@@ -1,0 +1,58 @@
+{
+  "timestamp": "2026-11-28T15:51:24.519Z",
+  "fixture": "memory-controlled-v1",
+  "provider": "real Gemini and PostgreSQL/pgvector",
+  "privateUserData": false,
+  "checks": [
+    {
+      "step": "http_crud_and_deduplication",
+      "passed": true,
+      "memoryCount": 4
+    },
+    {
+      "step": "real_embeddings",
+      "passed": true,
+      "indexed": 4,
+      "providerCalls": 1
+    },
+    {
+      "step": "real_hybrid_retrieval",
+      "case": 1,
+      "expectedRank": 1,
+      "resultCount": 4
+    },
+    {
+      "step": "real_hybrid_retrieval",
+      "case": 2,
+      "expectedRank": 1,
+      "resultCount": 4
+    },
+    {
+      "step": "real_hybrid_retrieval",
+      "case": 3,
+      "expectedRank": 1,
+      "resultCount": 4
+    },
+    {
+      "step": "real_chat_context",
+      "passed": true,
+      "completed": true,
+      "memoryCitationPresent": true
+    },
+    {
+      "step": "deletion_removes_memory_and_vector",
+      "passed": true
+    }
+  ],
+  "retrieval": {
+    "queries": 3,
+    "corpusSize": 4,
+    "top1": 1,
+    "recallAt3": 1,
+    "mrr": 1,
+    "scope": "small controlled fixture; not production quality estimate"
+  },
+  "status": "PASSED",
+  "maximumPlannedProviderCalls": 6,
+  "fixtureCleanedUp": true
+}

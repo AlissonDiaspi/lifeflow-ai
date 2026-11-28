@@ -7,10 +7,18 @@ from google.genai import types
 
 from app.core.config import settings
 from app.services.llm_service import SYSTEM_PROMPT
+from app.agents.gmail_tools import GMAIL_TOOLS
+from app.agents.document_tools import DOCUMENT_TOOLS
+from app.services.gemini_runtime import create_client
+from app.services.memory_context import contextual_system
 
 
 
 TOOL_DECLARATIONS = [
+    *[types.FunctionDeclaration(
+        name=tool.name, description=tool.description,
+        parameters_json_schema=tool.args_schema.model_json_schema(),
+    ) for tool in GMAIL_TOOLS+DOCUMENT_TOOLS],
     types.FunctionDeclaration(
         name="calculator",
         description="Calcula expressões matemáticas simples.",
@@ -60,13 +68,7 @@ TOOL_DECLARATIONS = [
 
 class GeminiAgent:
     def __init__(self):
-        self.client = genai.Client(
-            api_key=settings.GEMINI_API_KEY,
-            http_options=types.HttpOptions(
-                api_version="v1beta",
-                timeout=30000,
-            ),
-        )
+        self.client = create_client()
 
     async def generate(
         self,
@@ -99,7 +101,7 @@ class GeminiAgent:
             model=settings.GEMINI_MODEL,
             contents=contents,
             config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_PROMPT,
+                system_instruction=contextual_system(SYSTEM_PROMPT),
                 temperature=0.3,
                 tools=[
                     types.Tool(

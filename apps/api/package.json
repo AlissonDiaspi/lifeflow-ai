@@ -11,13 +11,16 @@
     "start": "nest start",
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
-    "start:prod": "node dist/main",
+    "start:prod": "node dist/src/main.js",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
     "test": "jest --config jest.config.cjs",
+    "test:integration:gmail": "jest --config test/jest-gmail-integration.cjs --runInBand",
+    "test:integration:memory": "jest --config test/jest-memory-integration.cjs --runInBand",
+    "test:integration:documents": "jest --config test/jest-documents-integration.cjs --runInBand",
     "test:watch": "jest --config jest.config.cjs --watch",
     "test:cov": "jest --config jest.config.cjs --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --config ./test/jest-e2e.json"
+    "test:e2e": "jest --config ./test/jest-e2e.cjs --runInBand"
   },
   "dependencies": {
     "@nestjs/axios": "^12.0.2",
@@ -36,6 +39,8 @@
     "dotenv": "^18.0.10",
     "google-auth-library": "^11.3.4",
     "googleapis": "^190.0.0",
+    "html-to-text": "^10.0.1",
+    "multer": "^2.5.0",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1"
@@ -47,7 +52,9 @@
     "@nestjs/schematics": "^11.0.0",
     "@nestjs/testing": "^11.0.1",
     "@types/express": "^5.0.0",
+    "@types/html-to-text": "^9.0.4",
     "@types/jest": "^30.0.0",
+    "@types/multer": "^2.3.0",
     "@types/node": "^24.0.0",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.0.0",

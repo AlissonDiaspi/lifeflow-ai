@@ -39,5 +39,8 @@ Thumbs.db
 # Logs
 *.log
 
+# Private uploaded documents
+.data/
+
 # Docker
 docker-data/

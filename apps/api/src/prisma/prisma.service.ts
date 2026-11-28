@@ -1,7 +1,7 @@
 import {
   Injectable,
   OnModuleInit,
-  OnModuleDestroy,
+  OnApplicationShutdown,
 } from '@nestjs/common';
 
 import { PrismaClient } from '../../generated/prisma/client';
@@ -10,7 +10,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 @Injectable()
 export class PrismaService
   extends PrismaClient
-  implements OnModuleInit, OnModuleDestroy
+  implements OnModuleInit, OnApplicationShutdown
 {
   constructor() {
     const connectionString = process.env.DATABASE_URL;
@@ -30,7 +30,8 @@ export class PrismaService
     await this.$connect();
   }
 
-  async onModuleDestroy() {
+  // Keep connections alive until workers finish their onModuleDestroy hooks.
+  async onApplicationShutdown() {
     await this.$disconnect();
   }
 }

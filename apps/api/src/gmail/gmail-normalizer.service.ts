@@ -1,7 +1,20 @@
-
 import { Injectable } from '@nestjs/common';
 import { Buffer } from 'node:buffer';
 import type { gmail_v1 } from 'googleapis';
+import { compile } from 'html-to-text';
+
+// Parses strings only: no browser, scripts, remote images or network access.
+const htmlText = compile({
+  wordwrap: false,
+  limits: { maxInputLength: 500000, maxDepth: 100, maxChildNodes: 10000 },
+  selectors: [
+    { selector: 'a', options: { ignoreHref: true } },
+    { selector: 'img', format: 'skip' },
+    { selector: 'script', format: 'skip' },
+    { selector: 'style', format: 'skip' },
+    { selector: 'form', format: 'skip' },
+  ],
+});
 
 type GmailPart = gmail_v1.Schema$MessagePart;
 
@@ -13,8 +26,7 @@ export class GmailNormalizerService {
   ): string | null {
     return (
       headers.find(
-        (header) =>
-          header.name?.toLowerCase() === name.toLowerCase(),
+        (header) => header.name?.toLowerCase() === name.toLowerCase(),
       )?.value ?? null
     );
   }
@@ -45,12 +57,10 @@ export class GmailNormalizerService {
     const headers = part.headers ?? [];
 
     const disposition =
-      this.header(headers, 'Content-Disposition')?.toLowerCase() ??
-      '';
+      this.header(headers, 'Content-Disposition')?.toLowerCase() ?? '';
 
     const attachment =
-      Boolean(filename) ||
-      disposition.startsWith('attachment');
+      Boolean(filename) || disposition.startsWith('attachment');
 
     if (attachment) {
       result.hasAttachments = true;
@@ -139,13 +149,10 @@ export class GmailNormalizerService {
     const internalDate = this.date(message.internalDate);
 
     const dateHeader = this.header(headers, 'Date');
-    const parsedSentDate = dateHeader
-      ? new Date(dateHeader)
-      : null;
+    const parsedSentDate = dateHeader ? new Date(dateHeader) : null;
 
     const sentAt =
-      parsedSentDate &&
-      !Number.isNaN(parsedSentDate.getTime())
+      parsedSentDate && !Number.isNaN(parsedSentDate.getTime())
         ? parsedSentDate
         : null;
 
@@ -161,7 +168,10 @@ export class GmailNormalizerService {
       bccAddresses: this.addresses(this.header(headers, 'Bcc')),
       replyToAddress: this.header(headers, 'Reply-To'),
       snippet: message.snippet ?? null,
-      bodyText: content.plain.join('\n\n') || null,
+      bodyText:
+        content.plain.join('\n\n') ||
+        (content.html.length ? htmlText(content.html.join('\n\n')) : null) ||
+        null,
       bodyHtml: content.html.join('\n\n') || null,
       labelIds,
       gmailHistoryId: message.historyId ?? null,

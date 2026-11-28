@@ -1,0 +1,18 @@
+{
+  "dataset_version": "gmail-synthetic-v1",
+  "cases": 8,
+  "queries": 3,
+  "generated_at": "2026-11-27T14:03:11.510317+00:00",
+  "tfidf_baseline": {
+    "k": 3,
+    "recall_at_k": 0.3333333333333333,
+    "precision_at_k": 0.1111111111111111,
+    "mrr": 0.5
+  },
+  "limitations": "Eight synthetic examples, no representative production estimate. Live mode: at most 7 analysis and 2 embedding requests, no SDK retries.",
+  "live_error_type": "GmailProviderError",
+  "provider_error_type": "ServerError",
+  "provider_status_code": 503,
+  "provider_diagnostic": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+  "live_status": "FAILED; no model-quality claims"
+}

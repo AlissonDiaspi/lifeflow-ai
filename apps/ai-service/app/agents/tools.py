@@ -6,6 +6,8 @@ from datetime import datetime
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from langchain_core.tools import tool
+from app.agents.gmail_tools import GMAIL_TOOLS
+from app.agents.document_tools import DOCUMENT_TOOLS
 
 
 _OPERATORS = {
@@ -106,6 +108,8 @@ def simulate_sensitive_action(description: str) -> str:
 
 
 AGENT_TOOLS = [
+    *GMAIL_TOOLS,
+    *DOCUMENT_TOOLS,
     calculator,
     current_datetime,
     simulate_sensitive_action,

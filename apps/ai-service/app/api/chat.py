@@ -9,6 +9,7 @@ from app.schemas.chat import (
     RecoveryRequest,
 )
 from app.services.chat_service import chat_service
+from app.agents.gmail_tools import gmail_scope
 
 
 async def verify_internal_api_key(
@@ -30,7 +31,7 @@ async def verify_internal_api_key(
 router = APIRouter(
     prefix="/internal/chat",
     tags=["Internal Chat"],
-    dependencies=[Depends(verify_internal_api_key)],
+    dependencies=[Depends(verify_internal_api_key),Depends(gmail_scope)],
 )
 
 
