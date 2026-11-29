@@ -38,8 +38,13 @@ def log_agent_event(
         "component": "agent_core",
         "event": event,
         "execution_id": execution_id,
-        **fields,
+        **{key: value for key, value in fields.items() if key in {
+            'route','specialists','tool_name','tool_names','status','duration_ms','reason','tool_count',
+            'message_count','error_type','timeout_seconds','requested_count','allowed_count','approved',
+        }},
     }
+    from app.services.streaming import publish_progress
+    publish_progress(payload)
 
     logger.info(
         json.dumps(

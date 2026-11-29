@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-11-28T21:55:48.714887+00:00",
+  "evidenceSource": "Actual AI-service structured logs for the successful synthetic productivity homologation",
+  "realProvider": true,
+  "executionId": "85afa94d-ae3d-4573-a452-bef0f8a25624",
+  "events": [
+    {
+      "event": "agent.started",
+      "message_count": 1
+    },
+    {
+      "event": "agent.tool_requested",
+      "tool_names": [
+        "task_create"
+      ],
+      "tool_count": 1,
+      "duration_ms": 3283.63
+    },
+    {
+      "event": "agent.approval_pending",
+      "duration_ms": 3318.41
+    },
+    {
+      "event": "agent.approval_granted",
+      "tool_name": "task_create"
+    },
+    {
+      "event": "agent.tool_executed",
+      "tool_name": "task_create",
+      "status": "success",
+      "duration_ms": 310.1
+    },
+    {
+      "event": "agent.approval_resumed",
+      "approved": true,
+      "status": "completed",
+      "duration_ms": 336.6
+    },
+    {
+      "event": "agent.response_recovered",
+      "duration_ms": 17.1
+    }
+  ],
+  "internalHttpStatuses": [
+    200,
+    200,
+    200
+  ],
+  "providerCallsThisResumption": 1,
+  "recoveryFaultInjection": "Only the synthetic approval status was marked FAILED after confirmed commit; recovery used the real stored checkpoint, with no repeated write or Gemini call.",
+  "fixtureCleanedUp": true,
+  "previousFailedExecution": "productivity_chat_execution_attempt1.json"
+}

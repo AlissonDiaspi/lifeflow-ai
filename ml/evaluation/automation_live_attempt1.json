@@ -1,0 +1,57 @@
+{
+  "timestamp": "2026-11-29T14:38:27.985Z",
+  "testPrefix": "LifeFlow teste fase 8 0fd4df8b",
+  "status": "FAILED",
+  "realGoogleCalendar": true,
+  "realGmailAnalysis": true,
+  "realGemini": false,
+  "maxPlannedGeminiCalls": 0,
+  "emailsRequested": 0,
+  "checks": [
+    {
+      "step": "two_private_scratch_events_confirmed_in_google",
+      "passed": true,
+      "externalCreates": 2,
+      "guests": 0,
+      "sendUpdates": "none"
+    },
+    {
+      "step": "real_background_scheduler_and_digest_delivery",
+      "passed": true,
+      "fixtureFirstDueAdvanced": true,
+      "periodHours": 24,
+      "realImportantMessagesInPeriod": 0,
+      "highlights": 0,
+      "oneScheduledRun": true
+    }
+  ],
+  "usageBefore": 0,
+  "providerDay": "2026-11-29",
+  "fixtureGoogleEvents": [
+    {
+      "eventId": "lf37c11590166f859c719d191ec157a3dd3e680a2222edb71f539b6c3f2b7525c8",
+      "mutationId": "8792c2b3-c3be-4529-98dd-52b1bc41e627"
+    }
+  ],
+  "fixtureCalendarMutationIds": [
+    "998377ad-5221-454e-b261-ef6ecb9ca70b",
+    "8792c2b3-c3be-4529-98dd-52b1bc41e627",
+    "2e9046a8-412a-4bc5-a0d3-c569fec489d4",
+    "120e9746-b21d-4877-845c-d527a2a799ca"
+  ],
+  "fixtureConversationIds": [
+    "ea243e5c-e446-42d5-8865-4fd99e90a788"
+  ],
+  "code": "CALENDAR_UNAVAILABLE",
+  "usageAfter": 0,
+  "geminiCallsThisRun": 0,
+  "messagesBefore": 67,
+  "messagesAfter": 67,
+  "fixtureRulesRemaining": 0,
+  "fixtureConversationsRemaining": 0,
+  "fixtureExternalEventsRemaining": 0,
+  "fixtureTasksRemaining": 0,
+  "fixtureCleanedUp": true,
+  "cleanupErrors": [],
+  "applicationEntryPoint": "Owned application services; agent callback uses real internal authenticated HTTP; no login/session fabricated"
+}

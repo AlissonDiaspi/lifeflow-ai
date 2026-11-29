@@ -4,6 +4,9 @@ import {
   Logger,
   NotFoundException,
   ServiceUnavailableException,
+  Optional,
+  BadRequestException,
+  HttpException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { HttpService } from '@nestjs/axios';
@@ -18,6 +21,18 @@ import type { Prisma } from '../../generated/prisma/client';
 import { MemoryService } from '../memory/memory.service';
 import { shortTermContext } from '../memory/memory-policy';
 import { modelSafeText } from '../gmail/gmail-model-safety';
+import { ProductivityCommands } from '../tasks/productivity-commands.service';
+import { AutomationCommands } from '../automations/automation-commands.service';
+import {
+  ChatExecutions,
+  type ProgressObserver,
+} from './chat-executions.service';
+import { readAgentStream, AgentStreamFailure } from './chat-stream';
+import type { Readable } from 'node:stream';
+import {
+  CalendarCommands,
+  type CalendarPrepared,
+} from '../calendar/calendar-commands.service';
 
 interface PendingApproval {
   interrupt_id: string;
@@ -33,6 +48,8 @@ interface AIChatResponse {
   model: string;
   status: 'completed' | 'pending_approval';
   pending_approval: PendingApproval | null;
+  orchestration?: Record<string, unknown> | null;
+  structured_output?: Record<string, unknown> | null;
 }
 
 @Injectable()
@@ -46,12 +63,25 @@ export class ChatService {
     private readonly gmailDrafts?: GmailDraftsService,
     private readonly gmailTokens?: JwtService,
     private readonly memories?: MemoryService,
+    @Optional() private readonly productivity?: ProductivityCommands,
+    @Optional() private readonly calendar?: CalendarCommands,
+    @Optional() private readonly automations?: AutomationCommands,
+    @Optional() private readonly executions?: ChatExecutions,
   ) {}
+
+  private taskWriter(tool: string) {
+    return this.productivity?.isWrite(tool)
+      ? this.productivity
+      : this.automations?.isWrite(tool)
+        ? this.automations
+        : undefined;
+  }
 
   private async callAI(
     path: string,
     payload: Record<string, unknown>,
     context?: { userId: string; conversationId: string; approvalId?: string },
+    progress?: ProgressObserver,
   ): Promise<AIChatResponse> {
     const baseUrl = this.config
       .getOrThrow<string>('AI_SERVICE_URL')
@@ -60,6 +90,9 @@ export class ChatService {
     const apiKey = this.config.getOrThrow<string>(
       'AI_SERVICE_INTERNAL_API_KEY',
     );
+    const turnId = this.executions?.currentId();
+    if (turnId && path === '/internal/chat/')
+      payload = { ...payload, request_id: turnId };
 
     if (context && this.gmailTokens) {
       payload = {
@@ -74,6 +107,26 @@ export class ChatService {
           { expiresIn: 300, algorithm: 'HS256' },
         ),
       };
+    }
+    if (context && path === '/internal/chat/' && this.productivity) {
+      const settings = await this.productivity.tasks.settings(context.userId);
+      payload = {
+        ...payload,
+        productivity_context: {
+          now: new Date().toISOString(),
+          timezone: settings.timezone,
+        },
+      };
+    }
+    if (progress && path === '/internal/chat/') {
+      const streamed = await firstValueFrom(
+        this.http.post<Readable>(`${baseUrl}/internal/chat/stream`, payload, {
+          headers: { 'x-internal-api-key': apiKey },
+          timeout: 60000,
+          responseType: 'stream',
+        }),
+      );
+      return (await readAgentStream(streamed.data, progress)) as AIChatResponse;
     }
     const response = await firstValueFrom(
       this.http.post<AIChatResponse>(`${baseUrl}${path}`, payload, {
@@ -124,7 +177,11 @@ export class ChatService {
     throw new Error('Unknown AI response status');
   }
 
-  private approvalData(conversationId: string, pending: PendingApproval) {
+  private approvalData(
+    conversationId: string,
+    pending: PendingApproval,
+    operationHash?: string,
+  ) {
     return {
       conversationId,
       interruptId: pending.interrupt_id,
@@ -134,6 +191,7 @@ export class ChatService {
       ) as Prisma.InputJsonValue,
       toolIndex: pending.tool_index,
       status: 'PENDING' as const,
+      ...(operationHash ? { operationHash } : {}),
     };
   }
   private async gmailPreview(userId: string, pending: PendingApproval) {
@@ -155,7 +213,23 @@ export class ChatService {
     };
   }
 
-  async sendMessage(userId: string, dto: SendMessageDto) {
+  sendMessage(userId: string, dto: SendMessageDto, observe?: ProgressObserver) {
+    return this.executions
+      ? this.executions.run(
+          userId,
+          dto,
+          (request, progress) => this.performMessage(userId, request, progress),
+          observe,
+        )
+      : this.performMessage(userId, dto, observe);
+  }
+
+  private async performMessage(
+    userId: string,
+    dto: SendMessageDto,
+    progress?: ProgressObserver,
+    recovered?: AIChatResponse,
+  ) {
     let conversationId = dto.conversationId;
     let createdConversation = false;
 
@@ -205,16 +279,20 @@ export class ChatService {
       : [];
 
     let aiResponse: AIChatResponse;
+    progress?.({ event: 'context.ready' });
     try {
-      aiResponse = await this.callAI(
-        '/internal/chat/',
-        {
-          conversation_id: conversationId,
-          messages,
-          memory_context: memoryContext,
-        },
-        { userId, conversationId },
-      );
+      aiResponse =
+        recovered ??
+        (await this.callAI(
+          '/internal/chat/',
+          {
+            conversation_id: conversationId,
+            messages,
+            memory_context: memoryContext,
+          },
+          { userId, conversationId },
+          progress,
+        ));
       this.validateAIResponse(aiResponse, conversationId);
     } catch (error: unknown) {
       // Never log AxiosError directly: it can contain internal credentials.
@@ -231,61 +309,176 @@ export class ChatService {
           },
         });
       }
-      throw new ServiceUnavailableException(
-        'AI service is temporarily unavailable',
-      );
+      throw new ServiceUnavailableException({
+        message: 'AI service is temporarily unavailable',
+        code:
+          error instanceof AgentStreamFailure
+            ? error.code
+            : 'AI_SERVICE_UNAVAILABLE',
+      });
     }
 
+    let calendarProposal: CalendarPrepared | undefined;
+    let taskProposal:
+      Awaited<ReturnType<ProductivityCommands['prepare']>> | undefined;
+    if (
+      aiResponse.status === 'pending_approval' &&
+      this.taskWriter(aiResponse.pending_approval!.tool_name)
+    ) {
+      const pending = aiResponse.pending_approval!;
+      try {
+        taskProposal = await this.taskWriter(pending.tool_name)!.prepare(
+          userId,
+          pending.tool_name,
+          pending.arguments,
+        );
+      } catch (error) {
+        if (!(
+          error instanceof BadRequestException ||
+          error instanceof ConflictException ||
+          error instanceof NotFoundException
+        ))
+          throw error;
+        // Release the graph interrupt without executing an invalid proposal. Productivity rejection is local, with no LLM call.
+        aiResponse = await this.callAI(
+          '/internal/chat/approvals',
+          {
+            conversation_id: conversationId,
+            interrupt_id: pending.interrupt_id,
+            approved: false,
+          },
+          { userId, conversationId },
+        );
+        this.validateAIResponse(aiResponse, conversationId);
+        if (aiResponse.status !== 'completed')
+          throw new ConflictException(
+            'Invalid task proposal remains unresolved',
+          );
+        aiResponse.reply =
+          'Não foi possível preparar essa alteração: ' +
+          error.message +
+          '. Nenhuma alteração foi executada. Informe os dados corretos ou o ID da tarefa.';
+      }
+    }
+    if (
+      aiResponse.status === 'pending_approval' &&
+      this.calendar?.isWrite(aiResponse.pending_approval!.tool_name)
+    ) {
+      const pending = aiResponse.pending_approval!;
+      try {
+        calendarProposal = await this.calendar.prepare(
+          userId,
+          pending.tool_name,
+          pending.arguments,
+        );
+      } catch (error) {
+        if (!(error instanceof HttpException)) throw error;
+        aiResponse = await this.callAI(
+          '/internal/chat/approvals',
+          {
+            conversation_id: conversationId,
+            interrupt_id: pending.interrupt_id,
+            approved: false,
+          },
+          { userId, conversationId },
+        );
+        this.validateAIResponse(aiResponse, conversationId);
+        if (aiResponse.status !== 'completed')
+          throw new ConflictException(
+            'Invalid Calendar proposal remains unresolved',
+          );
+        aiResponse.reply =
+          'Não foi possível preparar a alteração no calendário: ' +
+          error.message +
+          '. Nenhuma alteração foi executada. Verifique os dados, a conexão e os conflitos.';
+      }
+    }
     if (aiResponse.status === 'pending_approval') {
       const pending = aiResponse.pending_approval!;
       const gmailPreview = await this.gmailPreview(userId, pending);
       const saved = await this.prisma.$transaction(async (tx) => {
+        await this.executions?.assertActive(tx);
         const userMessage = await tx.chatMessage.create({
           data: { conversationId, role: 'USER', content: dto.message },
         });
         const approval = await tx.toolApproval.create({
-          data: this.approvalData(conversationId, pending),
+          data: this.approvalData(
+            conversationId,
+            pending,
+            taskProposal?.operationHash ?? calendarProposal?.operationHash,
+          ),
         });
+        if (calendarProposal)
+          await this.calendar!.attach(
+            tx,
+            userId,
+            approval.id,
+            calendarProposal,
+          );
         await tx.conversation.update({
           where: { id: conversationId },
           data: { updatedAt: new Date() },
         });
-        return { userMessage, approval };
+        const response = {
+          conversationId,
+          status: 'pending_approval',
+          ...(aiResponse.orchestration
+            ? { orchestration: aiResponse.orchestration }
+            : {}),
+          userMessage,
+          assistantMessage: null,
+          pendingApproval: {
+            id: approval.id,
+            toolName: pending.tool_name,
+            arguments: pending.arguments,
+            message: pending.message,
+            status: approval.status,
+            ...(gmailPreview ? { preview: gmailPreview } : {}),
+            ...(taskProposal ? { preview: taskProposal.preview } : {}),
+            ...(calendarProposal ? { preview: calendarProposal.preview } : {}),
+          },
+        };
+        await this.executions?.saveResponse(tx, response);
+        return response;
       });
-
-      return {
-        conversationId,
-        status: 'pending_approval',
-        userMessage: saved.userMessage,
-        assistantMessage: null,
-        pendingApproval: {
-          id: saved.approval.id,
-          toolName: pending.tool_name,
-          arguments: pending.arguments,
-          message: pending.message,
-          status: saved.approval.status,
-          ...(gmailPreview ? { preview: gmailPreview } : {}),
-        },
-      };
+      return saved;
     }
 
-    const savedMessages = await this.prisma.$transaction([
-      this.prisma.chatMessage.create({
-        data: { conversationId, role: 'USER', content: dto.message },
-      }),
-      this.prisma.chatMessage.create({
-        data: {
-          conversationId,
-          role: 'ASSISTANT',
-          content: aiResponse.reply!,
-          model: aiResponse.model,
-        },
-      }),
-      this.prisma.conversation.update({
-        where: { id: conversationId },
-        data: { updatedAt: new Date() },
-      }),
-    ]);
+    const savedMessages = await this.prisma.$transaction(async (tx) => {
+      await this.executions?.assertActive(tx);
+      const records = await Promise.all([
+        tx.chatMessage.create({
+          data: { conversationId, role: 'USER', content: dto.message },
+        }),
+        tx.chatMessage.create({
+          data: {
+            conversationId,
+            role: 'ASSISTANT',
+            content: aiResponse.reply!,
+            model: aiResponse.model,
+          },
+        }),
+        tx.conversation.update({
+          where: { id: conversationId },
+          data: { updatedAt: new Date() },
+        }),
+      ]);
+      await this.executions?.saveResponse(tx, {
+        conversationId,
+        status: 'completed',
+        userMessage: records[0],
+        assistantMessage: records[1],
+        pendingApproval: null,
+        memory: null,
+        ...(aiResponse.orchestration
+          ? { orchestration: aiResponse.orchestration }
+          : {}),
+        ...(aiResponse.structured_output
+          ? { structuredOutput: aiResponse.structured_output }
+          : {}),
+      });
+      return records;
+    });
 
     // Never capture assistant/tool text or let a memory failure replay an already-completed chat.
     let memoryNotice: unknown = null;
@@ -314,7 +507,63 @@ export class ChatService {
       assistantMessage: savedMessages[1],
       pendingApproval: null,
       memory: memoryNotice,
+      ...(aiResponse.orchestration
+        ? { orchestration: aiResponse.orchestration }
+        : {}),
+      ...(aiResponse.structured_output
+        ? { structuredOutput: aiResponse.structured_output }
+        : {}),
     };
+  }
+
+  getExecution(userId: string, id: string) {
+    if (!this.executions)
+      throw new ConflictException('Execution persistence unavailable');
+    return this.executions.get(userId, id);
+  }
+  getExecutionByRequest(userId: string, requestId: string) {
+    if (!this.executions)
+      throw new ConflictException('Execution persistence unavailable');
+    return this.executions.byRequest(userId, requestId);
+  }
+
+  recoverExecution(userId: string, id: string) {
+    if (!this.executions)
+      throw new ConflictException('Execution persistence unavailable');
+    return this.executions.recover(userId, id, async (row) => {
+      const recovered = await this.callAI(
+        '/internal/chat/recover-turn',
+        { conversation_id: row.conversationId, request_id: row.id },
+        { userId, conversationId: row.conversationId! },
+      ).catch(() => {
+        throw new ServiceUnavailableException(
+          'Checkpoint recovery unavailable; no model or tool was replayed',
+        );
+      });
+      this.validateAIResponse(recovered, row.conversationId!);
+      return this.performMessage(
+        userId,
+        { conversationId: row.conversationId!, message: row.inputText! },
+        undefined,
+        recovered,
+      );
+    });
+  }
+
+  abandonExecution(userId: string, id: string) {
+    if (!this.executions)
+      throw new ConflictException('Execution persistence unavailable');
+    return this.executions.abandon(userId, id, (row) =>
+      this.callAI(
+        '/internal/chat/abandon-turn',
+        { conversation_id: row.conversationId, request_id: row.id },
+        { userId, conversationId: row.conversationId! },
+      ).catch(() => {
+        throw new ServiceUnavailableException(
+          'Checkpoint closure unconfirmed; inspect execution before retry',
+        );
+      }),
+    );
   }
 
   async decideApproval(
@@ -343,6 +592,8 @@ export class ChatService {
     ) {
       return this.gmailDrafts!.decideLocal(userId, approval.id, dto.approved);
     }
+    if (approval.interruptId.startsWith('calendar-local:') && this.calendar)
+      return this.calendar.decideLocal(userId, approval.id, dto.approved, true);
 
     let aiResponse: AIChatResponse;
     try {
@@ -370,6 +621,26 @@ export class ChatService {
       );
     }
 
+    const nextTaskProposal =
+      aiResponse.status === 'pending_approval' &&
+      this.taskWriter(aiResponse.pending_approval!.tool_name)
+        ? await this.taskWriter(
+            aiResponse.pending_approval!.tool_name,
+          )!.prepare(
+            userId,
+            aiResponse.pending_approval!.tool_name,
+            aiResponse.pending_approval!.arguments,
+          )
+        : undefined;
+    const nextCalendarProposal =
+      aiResponse.status === 'pending_approval' &&
+      this.calendar?.isWrite(aiResponse.pending_approval!.tool_name)
+        ? await this.calendar.prepare(
+            userId,
+            aiResponse.pending_approval!.tool_name,
+            aiResponse.pending_approval!.arguments,
+          )
+        : undefined;
     const saved = await this.prisma.$transaction(async (tx) => {
       const decided = await tx.toolApproval.update({
         where: { id: approvalId },
@@ -379,6 +650,11 @@ export class ChatService {
           decisionApproved: dto.approved,
         },
       });
+      if (!dto.approved && this.calendar?.isWrite(approval.toolName))
+        await tx.calendarMutation.updateMany({
+          where: { approvalId, userId, status: 'PENDING' },
+          data: { status: 'CANCELLED' },
+        });
 
       let assistantMessage: Awaited<
         ReturnType<typeof tx.chatMessage.create>
@@ -399,8 +675,20 @@ export class ChatService {
       } else {
         const pending = aiResponse.pending_approval!;
         nextApproval = await tx.toolApproval.create({
-          data: this.approvalData(approval.conversationId, pending),
+          data: this.approvalData(
+            approval.conversationId,
+            pending,
+            nextTaskProposal?.operationHash ??
+              nextCalendarProposal?.operationHash,
+          ),
         });
+        if (nextCalendarProposal)
+          await this.calendar!.attach(
+            tx,
+            userId,
+            nextApproval.id,
+            nextCalendarProposal,
+          );
       }
 
       await tx.conversation.update({
@@ -423,6 +711,12 @@ export class ChatService {
               arguments: aiResponse.pending_approval.arguments,
               message: aiResponse.pending_approval.message,
               status: saved.nextApproval.status,
+              ...(nextTaskProposal
+                ? { preview: nextTaskProposal.preview }
+                : {}),
+              ...(nextCalendarProposal
+                ? { preview: nextCalendarProposal.preview }
+                : {}),
             }
           : null,
     };

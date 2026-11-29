@@ -54,6 +54,21 @@ export const ModelName = {
   SystemHealth: 'SystemHealth',
   GeminiDailyUsage: 'GeminiDailyUsage',
   User: 'User',
+  AutomationRule: 'AutomationRule',
+  AutomationEvent: 'AutomationEvent',
+  AutomationRun: 'AutomationRun',
+  AutomationAttempt: 'AutomationAttempt',
+  AutomationNotice: 'AutomationNotice',
+  AutomationUsage: 'AutomationUsage',
+  ChatExecution: 'ChatExecution',
+  TaskCategory: 'TaskCategory',
+  Task: 'Task',
+  TaskSeries: 'TaskSeries',
+  Routine: 'Routine',
+  TaskEvent: 'TaskEvent',
+  TaskNotification: 'TaskNotification',
+  ProductivitySettings: 'ProductivitySettings',
+  TaskCommandReceipt: 'TaskCommandReceipt',
   Document: 'Document',
   DocumentRevision: 'DocumentRevision',
   DocumentChunk: 'DocumentChunk',
@@ -64,6 +79,11 @@ export const ModelName = {
   Conversation: 'Conversation',
   ChatMessage: 'ChatMessage',
   ToolApproval: 'ToolApproval',
+  CalendarAccount: 'CalendarAccount',
+  CalendarOAuthState: 'CalendarOAuthState',
+  CalendarCollection: 'CalendarCollection',
+  CalendarEvent: 'CalendarEvent',
+  CalendarMutation: 'CalendarMutation',
   GmailAccount: 'GmailAccount',
   GmailReplyDraft: 'GmailReplyDraft',
   GmailOAuthState: 'GmailOAuthState',
@@ -122,6 +142,253 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const AutomationRuleScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  trigger: 'trigger',
+  action: 'action',
+  enabled: 'enabled',
+  timezone: 'timezone',
+  frequency: 'frequency',
+  hour: 'hour',
+  minute: 'minute',
+  weekday: 'weekday',
+  accountId: 'accountId',
+  conditions: 'conditions',
+  nextRunAt: 'nextRunAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AutomationRuleScalarFieldEnum = (typeof AutomationRuleScalarFieldEnum)[keyof typeof AutomationRuleScalarFieldEnum]
+
+
+export const AutomationEventScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  kind: 'kind',
+  sourceId: 'sourceId',
+  sourceKey: 'sourceKey',
+  createdAt: 'createdAt',
+  processedAt: 'processedAt'
+} as const
+
+export type AutomationEventScalarFieldEnum = (typeof AutomationEventScalarFieldEnum)[keyof typeof AutomationEventScalarFieldEnum]
+
+
+export const AutomationRunScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  ruleId: 'ruleId',
+  eventId: 'eventId',
+  dedupeKey: 'dedupeKey',
+  status: 'status',
+  attempts: 'attempts',
+  nextRunAt: 'nextRunAt',
+  leaseOwner: 'leaseOwner',
+  leaseUntil: 'leaseUntil',
+  deadlineAt: 'deadlineAt',
+  result: 'result',
+  lastError: 'lastError',
+  approved: 'approved',
+  finishedAt: 'finishedAt',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AutomationRunScalarFieldEnum = (typeof AutomationRunScalarFieldEnum)[keyof typeof AutomationRunScalarFieldEnum]
+
+
+export const AutomationAttemptScalarFieldEnum = {
+  id: 'id',
+  runId: 'runId',
+  number: 'number',
+  status: 'status',
+  steps: 'steps',
+  errorCode: 'errorCode',
+  startedAt: 'startedAt',
+  finishedAt: 'finishedAt'
+} as const
+
+export type AutomationAttemptScalarFieldEnum = (typeof AutomationAttemptScalarFieldEnum)[keyof typeof AutomationAttemptScalarFieldEnum]
+
+
+export const AutomationNoticeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  runId: 'runId',
+  kind: 'kind',
+  payload: 'payload',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type AutomationNoticeScalarFieldEnum = (typeof AutomationNoticeScalarFieldEnum)[keyof typeof AutomationNoticeScalarFieldEnum]
+
+
+export const AutomationUsageScalarFieldEnum = {
+  userId: 'userId',
+  day: 'day',
+  enqueued: 'enqueued',
+  attempts: 'attempts'
+} as const
+
+export type AutomationUsageScalarFieldEnum = (typeof AutomationUsageScalarFieldEnum)[keyof typeof AutomationUsageScalarFieldEnum]
+
+
+export const ChatExecutionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  conversationId: 'conversationId',
+  requestKey: 'requestKey',
+  inputHash: 'inputHash',
+  leaseOwner: 'leaseOwner',
+  inputText: 'inputText',
+  status: 'status',
+  response: 'response',
+  trace: 'trace',
+  errorCode: 'errorCode',
+  deadlineAt: 'deadlineAt',
+  createdAt: 'createdAt',
+  finishedAt: 'finishedAt'
+} as const
+
+export type ChatExecutionScalarFieldEnum = (typeof ChatExecutionScalarFieldEnum)[keyof typeof ChatExecutionScalarFieldEnum]
+
+
+export const TaskCategoryScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  nameKey: 'nameKey',
+  color: 'color'
+} as const
+
+export type TaskCategoryScalarFieldEnum = (typeof TaskCategoryScalarFieldEnum)[keyof typeof TaskCategoryScalarFieldEnum]
+
+
+export const TaskScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  description: 'description',
+  priority: 'priority',
+  status: 'status',
+  categoryId: 'categoryId',
+  parentId: 'parentId',
+  dueAt: 'dueAt',
+  remindAt: 'remindAt',
+  reminderSentAt: 'reminderSentAt',
+  completedAt: 'completedAt',
+  estimateMinutes: 'estimateMinutes',
+  isPrivate: 'isPrivate',
+  version: 'version',
+  sourceKind: 'sourceKind',
+  sourceId: 'sourceId',
+  sourceReference: 'sourceReference',
+  sourceVersion: 'sourceVersion',
+  sourceKey: 'sourceKey',
+  seriesId: 'seriesId',
+  occurrenceAt: 'occurrenceAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
+
+
+export const TaskSeriesScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  routineId: 'routineId',
+  title: 'title',
+  description: 'description',
+  priority: 'priority',
+  categoryId: 'categoryId',
+  estimateMinutes: 'estimateMinutes',
+  isPrivate: 'isPrivate',
+  frequency: 'frequency',
+  interval: 'interval',
+  timezone: 'timezone',
+  weekdays: 'weekdays',
+  startsAt: 'startsAt',
+  until: 'until',
+  nextOccurrenceAt: 'nextOccurrenceAt',
+  reminderMinutesBefore: 'reminderMinutesBefore',
+  isActive: 'isActive',
+  version: 'version',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TaskSeriesScalarFieldEnum = (typeof TaskSeriesScalarFieldEnum)[keyof typeof TaskSeriesScalarFieldEnum]
+
+
+export const RoutineScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  isActive: 'isActive',
+  version: 'version',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RoutineScalarFieldEnum = (typeof RoutineScalarFieldEnum)[keyof typeof RoutineScalarFieldEnum]
+
+
+export const TaskEventScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  taskRef: 'taskRef',
+  action: 'action',
+  changedFields: 'changedFields',
+  origin: 'origin',
+  createdAt: 'createdAt'
+} as const
+
+export type TaskEventScalarFieldEnum = (typeof TaskEventScalarFieldEnum)[keyof typeof TaskEventScalarFieldEnum]
+
+
+export const TaskNotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  taskId: 'taskId',
+  dedupeKey: 'dedupeKey',
+  kind: 'kind',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type TaskNotificationScalarFieldEnum = (typeof TaskNotificationScalarFieldEnum)[keyof typeof TaskNotificationScalarFieldEnum]
+
+
+export const ProductivitySettingsScalarFieldEnum = {
+  userId: 'userId',
+  timezone: 'timezone',
+  workStart: 'workStart',
+  workEnd: 'workEnd',
+  workdays: 'workdays',
+  dailyMinutes: 'dailyMinutes'
+} as const
+
+export type ProductivitySettingsScalarFieldEnum = (typeof ProductivitySettingsScalarFieldEnum)[keyof typeof ProductivitySettingsScalarFieldEnum]
+
+
+export const TaskCommandReceiptScalarFieldEnum = {
+  approvalId: 'approvalId',
+  userId: 'userId',
+  toolName: 'toolName',
+  argumentsHash: 'argumentsHash',
+  result: 'result',
+  createdAt: 'createdAt'
+} as const
+
+export type TaskCommandReceiptScalarFieldEnum = (typeof TaskCommandReceiptScalarFieldEnum)[keyof typeof TaskCommandReceiptScalarFieldEnum]
 
 
 export const DocumentScalarFieldEnum = {
@@ -268,12 +535,108 @@ export const ToolApprovalScalarFieldEnum = {
   toolIndex: 'toolIndex',
   status: 'status',
   decisionApproved: 'decisionApproved',
+  operationHash: 'operationHash',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   decidedAt: 'decidedAt'
 } as const
 
 export type ToolApprovalScalarFieldEnum = (typeof ToolApprovalScalarFieldEnum)[keyof typeof ToolApprovalScalarFieldEnum]
+
+
+export const CalendarAccountScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  googleAccountId: 'googleAccountId',
+  email: 'email',
+  accessTokenEncrypted: 'accessTokenEncrypted',
+  refreshTokenEncrypted: 'refreshTokenEncrypted',
+  tokenExpiresAt: 'tokenExpiresAt',
+  scopes: 'scopes',
+  isActive: 'isActive',
+  authVersion: 'authVersion',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CalendarAccountScalarFieldEnum = (typeof CalendarAccountScalarFieldEnum)[keyof typeof CalendarAccountScalarFieldEnum]
+
+
+export const CalendarOAuthStateScalarFieldEnum = {
+  stateHash: 'stateHash',
+  userId: 'userId',
+  codeVerifierEncrypted: 'codeVerifierEncrypted',
+  expiresAt: 'expiresAt'
+} as const
+
+export type CalendarOAuthStateScalarFieldEnum = (typeof CalendarOAuthStateScalarFieldEnum)[keyof typeof CalendarOAuthStateScalarFieldEnum]
+
+
+export const CalendarCollectionScalarFieldEnum = {
+  id: 'id',
+  accountId: 'accountId',
+  providerCalendarId: 'providerCalendarId',
+  summary: 'summary',
+  timezone: 'timezone',
+  accessRole: 'accessRole',
+  primary: 'primary',
+  enabled: 'enabled',
+  syncRequested: 'syncRequested',
+  syncToken: 'syncToken',
+  pageToken: 'pageToken',
+  generation: 'generation',
+  syncedAt: 'syncedAt',
+  syncStatus: 'syncStatus',
+  retryCount: 'retryCount',
+  nextRunAt: 'nextRunAt',
+  leaseOwner: 'leaseOwner',
+  leaseUntil: 'leaseUntil',
+  lastError: 'lastError',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CalendarCollectionScalarFieldEnum = (typeof CalendarCollectionScalarFieldEnum)[keyof typeof CalendarCollectionScalarFieldEnum]
+
+
+export const CalendarEventScalarFieldEnum = {
+  id: 'id',
+  calendarId: 'calendarId',
+  providerEventId: 'providerEventId',
+  etag: 'etag',
+  status: 'status',
+  summary: 'summary',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  allDay: 'allDay',
+  recurringEventId: 'recurringEventId',
+  data: 'data',
+  generation: 'generation',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CalendarEventScalarFieldEnum = (typeof CalendarEventScalarFieldEnum)[keyof typeof CalendarEventScalarFieldEnum]
+
+
+export const CalendarMutationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  calendarId: 'calendarId',
+  approvalId: 'approvalId',
+  kind: 'kind',
+  body: 'body',
+  argumentsHash: 'argumentsHash',
+  providerEventId: 'providerEventId',
+  expectedEtag: 'expectedEtag',
+  status: 'status',
+  result: 'result',
+  lastError: 'lastError',
+  leaseUntil: 'leaseUntil',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CalendarMutationScalarFieldEnum = (typeof CalendarMutationScalarFieldEnum)[keyof typeof CalendarMutationScalarFieldEnum]
 
 
 export const GmailAccountScalarFieldEnum = {
@@ -502,19 +865,19 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const NullableJsonNullValueInput = {
   DbNull: DbNull,
   JsonNull: JsonNull
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
-
-
-export const JsonNullValueInput = {
-  JsonNull: JsonNull
-} as const
-
-export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -525,14 +888,6 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -540,4 +895,12 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

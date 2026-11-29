@@ -27,7 +27,7 @@ async def test_memory_is_prompt_context_and_not_persisted_in_graph_messages():
     async def process(**kwargs):
         captured.update(kwargs)
         assert 'estudar cedo' in contextual_system('base')
-        return SimpleNamespace(status='completed',reply='Certo.',pending_approval=None)
+        return SimpleNamespace(status='completed',reply='Certo.',pending_approval=None,orchestration=None,structured_output=None)
     req=ChatRequest(conversation_id=str(uuid4()),messages=[{'role':'user','content':'Como estudar?'}],memory_context=[{'reference':'memory:'+str(uuid4()),'content':'Prefiro estudar cedo'}])
     with patch('app.services.chat_service.agent_service.process',side_effect=process):
         await chat_service.process(req)

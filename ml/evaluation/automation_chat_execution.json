@@ -1,0 +1,18 @@
+{
+  "source": "Actual AI service stdout captured during automation-live-homologation.js --chat; no additional model request",
+  "providerDayPacific": "2026-11-29",
+  "executionId": "e1a6e1a6-d14c-47a3-af2c-557f5106079b",
+  "events": [
+    { "timestamp": "2026-11-29T14:47:54.699473+00:00", "event": "agent.started", "message_count": 1 },
+    { "timestamp": "2026-11-29T14:47:57.531924+00:00", "event": "agent.tool_requested", "tool_names": ["automation_create"], "duration_ms": 2790.41 },
+    { "timestamp": "2026-11-29T14:47:57.539042+00:00", "event": "agent.approval_requested", "tool_name": "automation_create" },
+    { "timestamp": "2026-11-29T14:47:58.162306+00:00", "event": "agent.tool_executed", "tool_name": "automation_create", "status": "success", "duration_ms": 500.64 },
+    { "timestamp": "2026-11-29T14:47:58.172636+00:00", "event": "agent.approval_resumed", "execution_id": "4ec8c4a9-1727-4907-8df8-70ce3e44f1d1", "approved": true, "status": "completed", "duration_ms": 544.75 },
+    { "timestamp": "2026-11-29T14:47:58.242379+00:00", "event": "agent.response_recovered", "execution_id": "45649825-69da-4d43-a437-4ffa11abe9ec", "duration_ms": 24.12 }
+  ],
+  "http": [
+    { "method": "POST", "path": "/internal/chat/", "status": 200 },
+    { "method": "POST", "path": "/internal/chat/approvals", "status": 200 },
+    { "method": "POST", "path": "/internal/chat/recover", "status": 200 }
+  ]
+}

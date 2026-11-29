@@ -1,4 +1,3 @@
-
 import {
   IsOptional,
   IsString,
@@ -8,6 +7,7 @@ import {
 } from 'class-validator';
 
 export class SendMessageDto {
+  @IsOptional() @IsUUID() requestId?: string;
   @IsOptional()
   @IsUUID()
   conversationId?: string;

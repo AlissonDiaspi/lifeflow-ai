@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-11-28T21:32:40.177Z",
+  "realProvider": true,
+  "syntheticAccount": true,
+  "maximumPlannedProviderCalls": 1,
+  "emailsSent": 0,
+  "checks": [
+    {
+      "step": "real_gemini_natural_language_proposal",
+      "passed": false,
+      "status": "completed",
+      "tool": null
+    }
+  ],
+  "usageBefore": 19,
+  "status": "FAILED",
+  "failure": "CHECK_FAILED",
+  "fixtureCleanedUp": true,
+  "usageAfter": 20,
+  "providerCallsThisRun": 1,
+  "globalDailyLimit": 20
+}

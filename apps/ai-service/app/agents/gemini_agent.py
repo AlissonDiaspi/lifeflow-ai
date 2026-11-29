@@ -9,16 +9,23 @@ from app.core.config import settings
 from app.services.llm_service import SYSTEM_PROMPT
 from app.agents.gmail_tools import GMAIL_TOOLS
 from app.agents.document_tools import DOCUMENT_TOOLS
+from app.agents.productivity_tools import PRODUCTIVITY_TOOLS,productivity_tool_schema
+from app.agents.productivity_agent import productivity_system
+from app.agents.calendar_tools import CALENDAR_TOOLS,calendar_tool_schema
+from app.agents.calendar_agent import calendar_system
+from app.agents.automation_tools import AUTOMATION_TOOLS, automation_tool_schema, automation_system
 from app.services.gemini_runtime import create_client
 from app.services.memory_context import contextual_system
+from app.agents.supervisor import route_context, supervisor_system
+from app.agents.planning_tools import central_plan, memory_recall
 
 
 
 TOOL_DECLARATIONS = [
     *[types.FunctionDeclaration(
         name=tool.name, description=tool.description,
-        parameters_json_schema=tool.args_schema.model_json_schema(),
-    ) for tool in GMAIL_TOOLS+DOCUMENT_TOOLS],
+        parameters_json_schema=automation_tool_schema(tool) if tool in AUTOMATION_TOOLS else calendar_tool_schema(tool) if tool in CALENDAR_TOOLS else productivity_tool_schema(tool) if tool in PRODUCTIVITY_TOOLS else tool.args_schema.model_json_schema(),
+    ) for tool in GMAIL_TOOLS+DOCUMENT_TOOLS+PRODUCTIVITY_TOOLS+CALENDAR_TOOLS+AUTOMATION_TOOLS+[central_plan, memory_recall]],
     types.FunctionDeclaration(
         name="calculator",
         description="Calcula expressões matemáticas simples.",
@@ -101,11 +108,12 @@ class GeminiAgent:
             model=settings.GEMINI_MODEL,
             contents=contents,
             config=types.GenerateContentConfig(
-                system_instruction=contextual_system(SYSTEM_PROMPT),
+                system_instruction=supervisor_system(automation_system(calendar_system(productivity_system(contextual_system(SYSTEM_PROMPT))))),
                 temperature=0.3,
+                max_output_tokens=4096,
                 tools=[
                     types.Tool(
-                        function_declarations=TOOL_DECLARATIONS
+                        function_declarations=[declaration for declaration in TOOL_DECLARATIONS if not route_context.get() or declaration.name in route_context.get()['tools']]
                     )
                 ],
                 automatic_function_calling=(

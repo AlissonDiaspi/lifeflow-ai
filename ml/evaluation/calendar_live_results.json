@@ -1,0 +1,115 @@
+{
+  "timestamp": "2026-11-28T23:51:51.365Z",
+  "realGoogleCalendar": true,
+  "realGemini": false,
+  "maximumPlannedGeminiCalls": 0,
+  "emailsRequested": 0,
+  "checks": [
+    {
+      "step": "real_calendar_connection_and_suggestions",
+      "passed": true,
+      "calendarCount": 5,
+      "selectedOwnerCalendar": true
+    },
+    {
+      "step": "rest_proposal_is_pending_without_write",
+      "passed": true
+    },
+    {
+      "step": "real_create_no_guests_no_email_reminders",
+      "passed": true
+    },
+    {
+      "step": "real_initial_sync_and_token",
+      "passed": true,
+      "cacheCount": 2
+    },
+    {
+      "step": "real_update_with_etag",
+      "passed": true
+    },
+    {
+      "step": "real_incremental_sync",
+      "passed": true
+    },
+    {
+      "step": "real_conflict_detection",
+      "passed": true
+    },
+    {
+      "step": "real_rejection_preserves_event",
+      "passed": true
+    },
+    {
+      "step": "real_recurring_event_expansion",
+      "passed": true
+    },
+    {
+      "step": "real_instance_cancellation",
+      "passed": true
+    },
+    {
+      "step": "real_all_day_exclusive_end",
+      "passed": true
+    },
+    {
+      "step": "real_gmail_bridge_preview_and_rejection",
+      "passed": true,
+      "messageContentNotRecorded": true
+    },
+    {
+      "step": "real_task_calendar_scheduling",
+      "passed": true
+    },
+    {
+      "step": "real_planner_considers_calendar_and_avoids_duplicate_task",
+      "passed": true
+    },
+    {
+      "step": "real_delete_and_incremental_tombstones",
+      "passed": true
+    },
+    {
+      "step": "no_gemini_consumed",
+      "passed": true
+    }
+  ],
+  "usageBefore": 2,
+  "status": "PASSED",
+  "fixtureCleanedUp": true,
+  "cleanupErrors": [],
+  "fixtureEventsRemaining": 0,
+  "runId": "a19e12ce-d6e1-4f7d-adf7-a0df687dee14",
+  "testPrefix": "LifeFlow teste fase 7 a19e12ce",
+  "mutationIds": [
+    "6cc95a67-c80a-43d5-89f7-4ad5e02d873c",
+    "c9cf8bce-54b9-481d-8ff1-ab7521f44b95",
+    "138c0613-954f-4e40-8b98-f732538809bb",
+    "0160b3e7-3b28-4306-871f-081176b5be46",
+    "72fc6461-6cb1-447a-a220-3ef933051783",
+    "64bdc983-0943-4ad7-84f2-d40313be7078",
+    "6c73a4b3-9010-4c66-8a0a-e6aca85c032d",
+    "2b844bb8-c87d-4b9a-a832-0256d990647a",
+    "31e91ddc-ba69-45be-9818-8eaff542c1b9",
+    "ab5a2a36-5cd7-4491-b27f-997885d2d9d9",
+    "67a307a7-f7ef-48c9-b0b7-5855fdb96afc",
+    "e9f597bf-6cce-4d65-b2b2-eca71c787f1a"
+  ],
+  "fixtureConversationIds": [
+    "e197c096-83fe-44e6-b2ff-a1e72b6a154d",
+    "ef7accf7-cd99-42ce-a6c1-3350f2e6b323",
+    "c0c99ce0-79f7-4be2-9b98-1e4aeb389f7b",
+    "06ae1b5e-c2fd-42ff-9c31-cd88557241f1",
+    "4632c8f1-e913-4d8b-bddf-2fafec377ec5",
+    "bab1baf4-c00a-4ab0-92a0-3f8e52df569e",
+    "b1714689-80ee-470a-8686-9a06f0e26d14",
+    "b2ba21f4-80cf-4256-9726-266b5ea39576",
+    "4a36631f-c7ac-49e7-85a5-b7e3d6b0c2e6",
+    "ce37ae82-56a4-4c3d-838c-2da53d0f4e0f",
+    "84a42462-05a9-4342-9554-bc4d153c1810",
+    "62cdafd3-0f62-4ca9-959d-8e5e6ff06958"
+  ],
+  "usageAfter": 2,
+  "geminiCallsThisRun": 0,
+  "monetaryCostUsd": null
+}

@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { HttpModule } from '@nestjs/axios';
+import { CalendarModule } from '../calendar/calendar.module';
 import { GmailSearchService } from './gmail-search.service';
 import { GmailSearchController } from './gmail-search.controller';
 import { GmailMailboxService } from './gmail-mailbox.service';
@@ -27,7 +28,7 @@ import { GmailSyncEngine } from './gmail-sync-engine.service';
 import { GmailSyncWorker } from './gmail-sync-worker.service';
 
 @Module({
-  imports: [AuthModule, PrismaModule, HttpModule],
+  imports: [AuthModule, PrismaModule, HttpModule, CalendarModule],
   controllers: [
     GmailController,
     GmailIntelligenceController,

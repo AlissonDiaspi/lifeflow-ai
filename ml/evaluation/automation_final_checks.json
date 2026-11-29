@@ -1,0 +1,64 @@
+{
+  "timestamp": "2026-11-29T14:59:18.977Z",
+  "status": "PASSED",
+  "evidence": [
+    {
+      "file": "automation_chat_live_results.json",
+      "status": "PASSED",
+      "cleaned": true,
+      "geminiCalls": 1
+    },
+    {
+      "file": "automation_live_attempt1.json",
+      "status": "FAILED",
+      "cleaned": true,
+      "geminiCalls": 0
+    },
+    {
+      "file": "automation_live_before_approval_refinement.json",
+      "status": "PASSED",
+      "cleaned": true,
+      "geminiCalls": 0
+    },
+    {
+      "file": "automation_live_results.json",
+      "status": "PASSED",
+      "cleaned": true,
+      "geminiCalls": 0
+    }
+  ],
+  "prefixesChecked": 4,
+  "activeExternalFixtures": 0,
+  "fixtureCheckpointRows": 0,
+  "fixtureRules": 0,
+  "fixtureConversations": 0,
+  "localFixtureEvents": 0,
+  "uncertainMutations": 0,
+  "activeRuns": 0,
+  "preservedGmailMessages": 67,
+  "dailyGeminiReservations": 1,
+  "automationUsage": {
+    "day": "2026-11-29",
+    "enqueued": 20,
+    "attempts": 18
+  },
+  "apiHealth": 200,
+  "aiHealth": 200,
+  "migrations": 23,
+  "localTests": {
+    "apiUnit": 135,
+    "gmail": 105,
+    "memory": 12,
+    "documents": 23,
+    "tasks": 34,
+    "calendar": 36,
+    "automations": 40,
+    "generalE2E": 2,
+    "python": 137,
+    "skippedOptional": 1,
+    "totalPassed": 524
+  },
+  "emailsSentByPhase8": 0,
+  "phase9Started": false,
+  "geminiCallsByAudit": 0
+}

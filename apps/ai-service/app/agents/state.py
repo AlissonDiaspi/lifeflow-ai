@@ -1,5 +1,5 @@
 
-from typing import Any, TypedDict
+from typing import Any, TypedDict, NotRequired
 
 
 class AgentState(TypedDict):
@@ -9,3 +9,6 @@ class AgentState(TypedDict):
     tool_results: list[dict[str, Any]]
     approved_tools: list[int]
     final_response: str
+    routing: NotRequired[dict[str, Any]]
+    structured_output: NotRequired[dict[str, Any] | None]
+    turn_id: NotRequired[str | None]

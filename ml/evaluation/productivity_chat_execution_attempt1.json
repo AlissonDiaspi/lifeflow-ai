@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-11-28T21:32:43.150185+00:00",
+  "evidenceSource": "Actual AI-service structured runtime logs for the synthetic productivity homologation",
+  "executionId": "b402b03d-a725-4a1c-9b5f-c735190d75a9",
+  "realProvider": true,
+  "events": [
+    {"event": "agent.started", "message_count": 1},
+    {"event": "agent.direct_response", "duration_ms": 2744.75},
+    {"event": "agent.completed", "duration_ms": 2795.44}
+  ],
+  "httpStatus": 200,
+  "toolProposalGenerated": false,
+  "taskMutationExecuted": false,
+  "providerCallsThisRun": 1,
+  "dailyUsageAfter": 20,
+  "followUp": "Productivity instructions clarified after this run. The revised prompt has not been validated with the real provider because today's quota is exhausted. No simulated result replaces that pending case."
+}

@@ -14,6 +14,10 @@ import { ChatModule } from './chat/chat.module';
 import { GmailModule } from './gmail/gmail.module';
 import { MemoryModule } from './memory/memory.module';
 import { DocumentsModule } from './documents/documents.module';
+import { TasksModule } from './tasks/tasks.module';
+import { CalendarModule } from './calendar/calendar.module';
+import { AutomationsModule } from './automations/automations.module';
+import { AssistantModule } from './assistant/assistant.module';
 
 @Module({
   imports: [
@@ -42,6 +46,10 @@ import { DocumentsModule } from './documents/documents.module';
     GmailModule,
     MemoryModule,
     DocumentsModule,
+    TasksModule,
+    CalendarModule,
+    AutomationsModule,
+    AssistantModule,
   ],
 
   controllers: [AppController],

@@ -37,17 +37,309 @@ model User {
   name         String
   isActive     Boolean @default(true)
 
-  sessions       Session[]
-  conversations  Conversation[]
-  gmailAccounts  GmailAccount[]
-  memories       PersonalMemory[]
-  memorySettings MemorySettings?
-  documents      Document[]
+  sessions             Session[]
+  conversations        Conversation[]
+  gmailAccounts        GmailAccount[]
+  memories             PersonalMemory[]
+  memorySettings       MemorySettings?
+  documents            Document[]
+  tasks                Task[]
+  taskCategories       TaskCategory[]
+  taskSeries           TaskSeries[]
+  routines             Routine[]
+  taskEvents           TaskEvent[]
+  taskNotifications    TaskNotification[]
+  productivitySettings ProductivitySettings?
+  taskReceipts         TaskCommandReceipt[]
+  calendarAccounts     CalendarAccount[]
+  calendarMutations    CalendarMutation[]
+  automationRules      AutomationRule[]
+  automationRuns       AutomationRun[]
+  automationEvents     AutomationEvent[]
+  automationNotices    AutomationNotice[]
+  automationUsage      AutomationUsage[]
+  chatExecutions       ChatExecution[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([createdAt])
+}
+
+model AutomationRule {
+  id         String          @id @default(uuid())
+  userId     String
+  name       String
+  trigger    String
+  action     String
+  enabled    Boolean         @default(true)
+  timezone   String          @default("America/Bahia")
+  frequency  String?
+  hour       Int             @default(8)
+  minute     Int             @default(0)
+  weekday    Int             @default(0)
+  accountId  String?
+  conditions Json
+  nextRunAt  DateTime?
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  runs       AutomationRun[]
+
+  @@index([enabled, nextRunAt])
+  @@index([userId, trigger, enabled])
+}
+
+model AutomationEvent {
+  id          String          @id @default(uuid())
+  userId      String
+  kind        String
+  sourceId    String
+  sourceKey   String          @unique
+  createdAt   DateTime        @default(now())
+  processedAt DateTime?
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  runs        AutomationRun[]
+
+  @@index([processedAt, createdAt])
+}
+
+model AutomationRun {
+  id         String              @id @default(uuid())
+  userId     String
+  ruleId     String
+  eventId    String?
+  dedupeKey  String
+  status     String              @default("QUEUED")
+  attempts   Int                 @default(0)
+  nextRunAt  DateTime            @default(now())
+  leaseOwner String?
+  leaseUntil DateTime?
+  deadlineAt DateTime?
+  result     Json?
+  lastError  String?
+  approved   Boolean?
+  finishedAt DateTime?
+  expiresAt  DateTime?
+  createdAt  DateTime            @default(now())
+  updatedAt  DateTime            @updatedAt
+  user       User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rule       AutomationRule      @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+  event      AutomationEvent?    @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  history    AutomationAttempt[]
+  notice     AutomationNotice?
+
+  @@unique([ruleId, dedupeKey])
+  @@index([status, nextRunAt])
+  @@index([userId, createdAt])
+}
+
+model AutomationAttempt {
+  id         String        @id @default(uuid())
+  runId      String
+  number     Int
+  status     String
+  steps      Int           @default(0)
+  errorCode  String?
+  startedAt  DateTime      @default(now())
+  finishedAt DateTime?
+  run        AutomationRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@unique([runId, number])
+}
+
+model AutomationNotice {
+  id        String        @id @default(uuid())
+  userId    String
+  runId     String        @unique
+  kind      String
+  payload   Json
+  readAt    DateTime?
+  createdAt DateTime      @default(now())
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  run       AutomationRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+}
+
+model AutomationUsage {
+  userId   String
+  day      String
+  enqueued Int    @default(0)
+  attempts Int    @default(0)
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, day])
+}
+
+model ChatExecution {
+  id             String        @id @default(uuid())
+  userId         String
+  conversationId String?
+  requestKey     String
+  inputHash      String
+  leaseOwner     String        @default(uuid())
+  inputText      String?       @db.Text
+  status         String        @default("RUNNING")
+  response       Json?
+  trace          Json
+  errorCode      String?
+  deadlineAt     DateTime
+  createdAt      DateTime      @default(now())
+  finishedAt     DateTime?
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  conversation   Conversation? @relation(fields: [conversationId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, requestKey])
+  @@index([status, deadlineAt])
+  @@index([userId, createdAt])
+}
+
+model TaskCategory {
+  id      String       @id @default(uuid())
+  userId  String
+  name    String
+  nameKey String
+  color   String?
+  user    User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks   Task[]
+  series  TaskSeries[]
+
+  @@unique([userId, nameKey])
+}
+
+model Task {
+  id              String             @id @default(uuid())
+  userId          String
+  title           String
+  description     String?            @db.Text
+  priority        String             @default("MEDIUM")
+  status          String             @default("TODO")
+  categoryId      String?
+  parentId        String?
+  dueAt           DateTime?
+  remindAt        DateTime?
+  reminderSentAt  DateTime?
+  completedAt     DateTime?
+  estimateMinutes Int                @default(30)
+  isPrivate       Boolean            @default(false)
+  version         Int                @default(1)
+  sourceKind      String?
+  sourceId        String?
+  sourceReference String?
+  sourceVersion   String?
+  sourceKey       String?
+  seriesId        String?
+  occurrenceAt    DateTime?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  user            User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category        TaskCategory?      @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  parent          Task?              @relation("TaskTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children        Task[]             @relation("TaskTree")
+  series          TaskSeries?        @relation(fields: [seriesId], references: [id], onDelete: SetNull)
+  notifications   TaskNotification[]
+
+  @@unique([userId, sourceKey])
+  @@unique([seriesId, occurrenceAt])
+  @@index([userId, status, dueAt])
+  @@index([remindAt, reminderSentAt])
+}
+
+model TaskSeries {
+  id                    String        @id @default(uuid())
+  userId                String
+  routineId             String?
+  title                 String
+  description           String?       @db.Text
+  priority              String        @default("MEDIUM")
+  categoryId            String?
+  estimateMinutes       Int           @default(30)
+  isPrivate             Boolean       @default(false)
+  frequency             String
+  interval              Int           @default(1)
+  timezone              String        @default("America/Bahia")
+  weekdays              Int[]         @default([])
+  startsAt              DateTime
+  until                 DateTime?
+  nextOccurrenceAt      DateTime?
+  reminderMinutesBefore Int?
+  isActive              Boolean       @default(true)
+  version               Int           @default(1)
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  user                  User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  routine               Routine?      @relation(fields: [routineId], references: [id], onDelete: Cascade)
+  category              TaskCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  tasks                 Task[]
+
+  @@index([isActive, nextOccurrenceAt])
+  @@index([userId, routineId])
+}
+
+model Routine {
+  id        String       @id @default(uuid())
+  userId    String
+  name      String
+  isActive  Boolean      @default(true)
+  version   Int          @default(1)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  series    TaskSeries[]
+
+  @@index([userId, isActive])
+}
+
+model TaskEvent {
+  id            String   @id @default(uuid())
+  userId        String
+  taskRef       String
+  action        String
+  changedFields String[] @default([])
+  origin        String
+  createdAt     DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, taskRef])
+}
+
+model TaskNotification {
+  id        String    @id @default(uuid())
+  userId    String
+  taskId    String
+  dedupeKey String    @unique
+  kind      String    @default("TASK_REMINDER")
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  task      Task      @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+}
+
+model ProductivitySettings {
+  userId       String @id
+  timezone     String @default("America/Bahia")
+  workStart    String @default("09:00")
+  workEnd      String @default("17:00")
+  workdays     Int[]  @default([1, 2, 3, 4, 5])
+  dailyMinutes Int    @default(240)
+  user         User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model TaskCommandReceipt {
+  approvalId    String       @id
+  userId        String
+  toolName      String
+  argumentsHash String
+  result        Json
+  createdAt     DateTime     @default(now())
+  approval      ToolApproval @relation(fields: [approvalId], references: [id], onDelete: Cascade)
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
 }
 
 model Document {
@@ -182,11 +474,12 @@ enum MessageRole {
 }
 
 model Conversation {
-  id        String   @id @default(uuid())
-  userId    String
-  title     String   @default("Nova conversa")
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  executions ChatExecution[]
+  id         String          @id @default(uuid())
+  userId     String
+  title      String          @default("Nova conversa")
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
 
   user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   messages  ChatMessage[]
@@ -228,8 +521,11 @@ model ToolApproval {
   arguments      Json
   toolIndex      Int
 
-  status           ApprovalStatus @default(PENDING)
+  status           ApprovalStatus      @default(PENDING)
   decisionApproved Boolean?
+  operationHash    String?
+  taskReceipt      TaskCommandReceipt?
+  calendarMutation CalendarMutation?
 
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
@@ -238,6 +534,107 @@ model ToolApproval {
   conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 
   @@index([conversationId, status])
+}
+
+model CalendarAccount {
+  id                    String               @id @default(uuid())
+  userId                String
+  googleAccountId       String
+  email                 String
+  accessTokenEncrypted  String               @db.Text
+  refreshTokenEncrypted String               @db.Text
+  tokenExpiresAt        DateTime?
+  scopes                String[]             @default([])
+  isActive              Boolean              @default(true)
+  authVersion           Int                  @default(1)
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
+  user                  User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  calendars             CalendarCollection[]
+
+  @@unique([userId, googleAccountId])
+}
+
+model CalendarOAuthState {
+  stateHash             String   @id
+  userId                String
+  codeVerifierEncrypted String   @db.Text
+  expiresAt             DateTime
+
+  @@index([expiresAt])
+}
+
+model CalendarCollection {
+  id                 String             @id @default(uuid())
+  accountId          String
+  providerCalendarId String
+  summary            String
+  timezone           String             @default("UTC")
+  accessRole         String
+  primary            Boolean            @default(false)
+  enabled            Boolean            @default(false)
+  syncRequested      Boolean            @default(false)
+  syncToken          String?            @db.Text
+  pageToken          String?            @db.Text
+  generation         String?
+  syncedAt           DateTime?
+  syncStatus         String             @default("NOT_STARTED")
+  retryCount         Int                @default(0)
+  nextRunAt          DateTime?
+  leaseOwner         String?
+  leaseUntil         DateTime?
+  lastError          String?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  account            CalendarAccount    @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  events             CalendarEvent[]
+  mutations          CalendarMutation[]
+
+  @@unique([accountId, providerCalendarId])
+  @@index([syncRequested, nextRunAt])
+}
+
+model CalendarEvent {
+  id               String             @id @default(uuid())
+  calendarId       String
+  providerEventId  String
+  etag             String?
+  status           String
+  summary          String?
+  startsAt         DateTime?
+  endsAt           DateTime?
+  allDay           Boolean            @default(false)
+  recurringEventId String?
+  data             Json
+  generation       String?
+  updatedAt        DateTime           @updatedAt
+  calendar         CalendarCollection @relation(fields: [calendarId], references: [id], onDelete: Cascade)
+
+  @@unique([calendarId, providerEventId])
+  @@index([calendarId, startsAt])
+}
+
+model CalendarMutation {
+  id              String             @id @default(uuid())
+  userId          String
+  calendarId      String
+  approvalId      String             @unique
+  kind            String
+  body            Json
+  argumentsHash   String
+  providerEventId String
+  expectedEtag    String?
+  status          String             @default("PENDING")
+  result          Json?
+  lastError       String?
+  leaseUntil      DateTime?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  user            User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  calendar        CalendarCollection @relation(fields: [calendarId], references: [id], onDelete: Cascade)
+  approval        ToolApproval       @relation(fields: [approvalId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
 }
 
 // ======================================================

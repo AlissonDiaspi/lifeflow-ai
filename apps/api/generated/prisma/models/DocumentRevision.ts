@@ -629,10 +629,6 @@ export type DocumentRevisionUncheckedUpdateManyWithoutDocumentNestedInput = {
   deleteMany?: Prisma.DocumentRevisionScalarWhereInput | Prisma.DocumentRevisionScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type DocumentRevisionCreateNestedOneWithoutChunksInput = {
   create?: Prisma.XOR<Prisma.DocumentRevisionCreateWithoutChunksInput, Prisma.DocumentRevisionUncheckedCreateWithoutChunksInput>
   connectOrCreate?: Prisma.DocumentRevisionCreateOrConnectWithoutChunksInput

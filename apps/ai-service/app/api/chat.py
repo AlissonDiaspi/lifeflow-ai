@@ -1,8 +1,10 @@
 
 from fastapi import APIRouter, Depends, Header, HTTPException, status
+import asyncio
 
 from app.core.config import settings
 from app.schemas.chat import (
+    TurnRecoveryRequest,
     ApprovalRequest,
     ChatRequest,
     ChatResponse,
@@ -10,6 +12,9 @@ from app.schemas.chat import (
 )
 from app.services.chat_service import chat_service
 from app.agents.gmail_tools import gmail_scope
+from app.agents.gmail_tools import gmail_capability
+from app.services.streaming import chat_events
+from fastapi.responses import StreamingResponse
 
 
 async def verify_internal_api_key(
@@ -44,6 +49,32 @@ async def process_chat(request: ChatRequest):
             status_code=status.HTTP_409_CONFLICT,
             detail=str(exc),
         ) from exc
+
+@router.post('/stream')
+async def stream_chat(request: ChatRequest):
+    return StreamingResponse(chat_events(request, gmail_capability.get()), media_type='text/event-stream', headers={'Cache-Control': 'no-cache', 'X-Accel-Buffering': 'no'})
+
+@router.post('/recover-turn', response_model=ChatResponse)
+async def recover_turn(request: TurnRecoveryRequest):
+    from app.services.agent_service import agent_service
+    try:
+        result = await asyncio.wait_for(agent_service.recover_turn(request.conversation_id, request.request_id), timeout=40)
+        return chat_service._build_response(request.conversation_id, result)
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except TimeoutError:
+        raise HTTPException(status_code=503, detail='Checkpoint recovery timeout') from None
+
+@router.post('/abandon-turn')
+async def abandon_turn(request: TurnRecoveryRequest):
+    from app.services.agent_service import agent_service
+    try:
+        await asyncio.wait_for(agent_service.abandon_turn(request.conversation_id, request.request_id), timeout=40)
+        return {'status': 'abandoned', 'providerCalls': 0}
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except TimeoutError:
+        raise HTTPException(status_code=503, detail='Checkpoint closure timeout') from None
 
 
 @router.post("/approvals", response_model=ChatResponse)

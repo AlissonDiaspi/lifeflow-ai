@@ -63,6 +63,7 @@ class LLMService:
             config=types.GenerateContentConfig(
                 system_instruction=contextual_system(SYSTEM_PROMPT),
                 temperature=0.3,
+                max_output_tokens=4096,
             ),
         )
 

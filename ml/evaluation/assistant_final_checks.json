@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-11-29T17:11:58.979Z",
+  "status": "PASSED",
+  "realGoogleFixtureChecks": 4,
+  "activeExternalFixtures": 0,
+  "fixtureCounts": {
+    "tasks": 0,
+    "memories": 0,
+    "executions": 0,
+    "conversations": 0,
+    "mutations": 0,
+    "cachedEvents": 0
+  },
+  "fixtureCheckpointRows": 0,
+  "preservedGmailMessages": 67,
+  "providerDayPacific": "2026-11-29",
+  "dailyGeminiReservations": 2,
+  "phase9GeminiCalls": 1,
+  "geminiCallsByAudit": 0,
+  "apiHealth": 200,
+  "aiHealth": 200,
+  "protectedExecutionLookupWithoutToken": 401,
+  "migrations": 25,
+  "integrationEvidence": {
+    "suites": 7,
+    "passed": 277,
+    "failed": 0
+  },
+  "localTests": {
+    "apiUnit": 135,
+    "gmail": 105,
+    "memory": 12,
+    "documents": 23,
+    "tasks": 34,
+    "calendar": 36,
+    "automations": 40,
+    "assistant": 27,
+    "generalE2E": 2,
+    "python": 162,
+    "optionalSkipped": 1,
+    "totalPassed": 576
+  },
+  "emailsRequestedByPhase9": 0,
+  "phase10Started": false
+}

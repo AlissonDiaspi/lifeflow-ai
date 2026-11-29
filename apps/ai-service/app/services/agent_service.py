@@ -25,6 +25,8 @@ class AgentResult:
     status: str
     reply: str | None = None
     pending_approval: dict[str, Any] | None = None
+    orchestration: dict[str, Any] | None = None
+    structured_output: dict[str, Any] | None = None
 
 
 class AgentService:
@@ -55,6 +57,7 @@ class AgentService:
 
             return AgentResult(
                 status="pending_approval",
+                orchestration=result.get('routing'),
                 pending_approval={
                     "interrupt_id": current.id,
                     "tool_name": approval["tool_name"],
@@ -74,6 +77,8 @@ class AgentService:
         return AgentResult(
             status="completed",
             reply=reply,
+            orchestration=result.get('routing'),
+            structured_output=result.get('structured_output'),
         )
 
     @staticmethod
@@ -170,7 +175,7 @@ class AgentService:
         found = False
 
         async for historical_snapshot in graph.aget_state_history(
-            config
+            config, limit=200
         ):
             for task in historical_snapshot.tasks:
                 for current in task.interrupts:
@@ -209,6 +214,7 @@ class AgentService:
         self,
         messages: list[ChatMessage],
         conversation_id: str | None = None,
+        request_id: str | None = None,
     ) -> AgentResult:
         execution_id = new_execution_id()
         started_at = monotonic_ms()
@@ -221,6 +227,7 @@ class AgentService:
         )
 
         initial_state = {
+            'turn_id': request_id,
             "execution_id": execution_id,
             "messages": [
                 {
@@ -297,6 +304,38 @@ class AgentService:
                 error_type=type(exc).__name__,
             )
             raise
+
+    async def recover_turn(self, conversation_id: str, request_id: str) -> AgentResult:
+        async with checkpoint_manager() as checkpointer:
+            graph = build_agent_graph(checkpointer); config = self._config(conversation_id)
+            snapshot = await graph.aget_state(config)
+            if snapshot.values.get('turn_id') != request_id:
+                raise ValueError('Checkpoint does not belong to this execution')
+            pending = self._get_pending_interrupt(snapshot)
+            if pending is not None:
+                return self._parse_result({**snapshot.values, '__interrupt__': [pending]})
+            if not snapshot.next:
+                return self._parse_result(snapshot.values)
+            calls = snapshot.values.get('tool_calls', [])
+            if snapshot.next == ('respond',) and len(calls) == 1 and calls[0].get('name') in ('central_plan', 'memory_recall'):
+                from app.agents.graph import respond_node
+                result = await respond_node(snapshot.values)
+                await graph.aupdate_state(config, result, as_node='respond')
+                return self._parse_result({**snapshot.values, **result})
+            raise ValueError('Execution cannot be recovered without replaying work; no model or tool was called')
+
+    async def abandon_turn(self, conversation_id: str, request_id: str):
+        from app.agents.tool_permissions import requires_tool_approval
+        async with checkpoint_manager() as checkpointer:
+            graph = build_agent_graph(checkpointer); config = self._config(conversation_id)
+            snapshot = await graph.aget_state(config)
+            if not snapshot.next: return
+            if snapshot.values.get('turn_id') != request_id: raise ValueError('A different turn is active')
+            calls = snapshot.values.get('tool_calls', [])
+            for index in snapshot.values.get('approved_tools', []):
+                if type(index) is not int or not 0 <= index < len(calls) or requires_tool_approval(calls[index]['name']):
+                    raise ValueError('Approved write requires receipt reconciliation, not abandonment')
+            await graph.aupdate_state(config, {'tool_calls': [], 'tool_results': [], 'approved_tools': [], 'structured_output': None, 'final_response': 'Execução encerrada explicitamente pelo usuário.'}, as_node='respond')
 
     async def resume(
         self,
@@ -436,6 +475,8 @@ class AgentService:
                     parsed = AgentResult(
                         status="completed",
                         reply=reply,
+                        orchestration=snapshot.values.get('routing'),
+                        structured_output=snapshot.values.get('structured_output'),
                     )
                 else:
                     result = await asyncio.wait_for(

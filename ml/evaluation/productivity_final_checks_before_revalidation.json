@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-11-28T21:48:20.012136+00:00",
+  "localTestsPassed": 398,
+  "optionalTestsSkipped": 1,
+  "realGeminiHomologation": "PENDING_AFTER_DIRECT_TEXT_RESPONSE",
+  "providerCallsThisPhase": 1,
+  "globalLimit": 20,
+  "pacificDay": "2026-11-28",
+  "audit": {
+    "temporaryProductivityUsers": 0,
+    "temporaryRealSourceTasks": 0,
+    "remainingTestSchemas": 0,
+    "realGmailMessages": 67,
+    "geminiCallsToday": 20,
+    "appliedMigrations": 21,
+    "apiHealthHttpStatus": 200,
+    "aiHealthHttpStatus": 200
+  },
+  "phase7Started": false
+}

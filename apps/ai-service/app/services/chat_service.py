@@ -13,6 +13,7 @@ from app.services.agent_service import (
     agent_service,
 )
 from app.services.memory_context import memory_context
+from app.agents.productivity_agent import productivity_context
 
 
 class ChatService:
@@ -27,6 +28,8 @@ class ChatService:
             model=settings.GEMINI_MODEL,
             status=result.status,
             pending_approval=result.pending_approval,
+            orchestration=result.orchestration,
+            structured_output=result.structured_output,
         )
 
     async def process(
@@ -47,13 +50,16 @@ class ChatService:
             )
 
         token=memory_context.set(tuple(item.model_dump() for item in request.memory_context))
+        productivity_token=productivity_context.set(request.productivity_context.model_dump(mode='json') if request.productivity_context else None)
         try:
             result = await agent_service.process(
                 messages=request.messages,
                 conversation_id=conversation_id,
+                request_id=request.request_id,
             )
         finally:
             memory_context.reset(token)
+            productivity_context.reset(productivity_token)
 
         return self._build_response(
             conversation_id,

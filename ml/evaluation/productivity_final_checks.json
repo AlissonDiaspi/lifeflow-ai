@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-11-28T22:03:32.550165+00:00",
+  "localTestsPassedPreviously": 398,
+  "optionalTestsSkipped": 1,
+  "realGeminiHomologation": "PASSED",
+  "providerCallsThisResumption": 1,
+  "providerCallsInPhase6": 2,
+  "providerReportedUsageBefore": 1,
+  "providerActualUsageAfter": "Not independently queried",
+  "reconciledCounterAfter": 2,
+  "historicalLocalReservationsBeforeReconciliation": 20,
+  "knownLocalReservationsIncludingThisResumption": 21,
+  "globalConfiguredLimit": 20,
+  "pacificDay": "2026-11-28",
+  "audit": {
+    "temporaryProductivityUsers": 0,
+    "remainingTestSchemas": 0,
+    "realGmailMessages": 67,
+    "reconciledLocalCounter": 2,
+    "preservedReservationsSnapshot": 20,
+    "appliedMigrations": 21,
+    "apiHealthHttpStatus": 200,
+    "aiHealthHttpStatus": 200
+  },
+  "phase6Complete": true,
+  "phase7Started": false,
+  "emailsSent": 0
+}

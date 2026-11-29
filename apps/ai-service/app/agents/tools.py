@@ -8,6 +8,10 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from langchain_core.tools import tool
 from app.agents.gmail_tools import GMAIL_TOOLS
 from app.agents.document_tools import DOCUMENT_TOOLS
+from app.agents.productivity_tools import PRODUCTIVITY_TOOLS
+from app.agents.calendar_tools import CALENDAR_TOOLS
+from app.agents.automation_tools import AUTOMATION_TOOLS
+from app.agents.planning_tools import central_plan, memory_recall
 
 
 _OPERATORS = {
@@ -110,6 +114,11 @@ def simulate_sensitive_action(description: str) -> str:
 AGENT_TOOLS = [
     *GMAIL_TOOLS,
     *DOCUMENT_TOOLS,
+    *PRODUCTIVITY_TOOLS,
+    *CALENDAR_TOOLS,
+    *AUTOMATION_TOOLS,
+    central_plan,
+    memory_recall,
     calculator,
     current_datetime,
     simulate_sensitive_action,

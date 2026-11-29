@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-11-28T21:28:55.417Z",
+  "realProvider": false,
+  "syntheticAccount": true,
+  "maximumPlannedProviderCalls": 0,
+  "emailsSent": 0,
+  "checks": [
+    {
+      "step": "partial_settings_preserve_timezone",
+      "passed": true
+    }
+  ],
+  "usageBefore": 19,
+  "status": "FAILED",
+  "failure": "HTTP_429",
+  "fixtureCleanedUp": true,
+  "usageAfter": 19,
+  "providerCallsThisRun": 0,
+  "globalDailyLimit": 20
+}

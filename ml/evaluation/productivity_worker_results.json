@@ -1,0 +1,62 @@
+{
+  "timestamp": "2026-11-28T21:31:41.799Z",
+  "realProvider": false,
+  "syntheticAccount": true,
+  "maximumPlannedProviderCalls": 0,
+  "emailsSent": 0,
+  "checks": [
+    {
+      "step": "partial_settings_preserve_timezone",
+      "passed": true
+    },
+    {
+      "step": "real_background_reminder",
+      "passed": true
+    },
+    {
+      "step": "notification_read",
+      "passed": true
+    },
+    {
+      "step": "real_crud_hierarchy_and_history",
+      "passed": true
+    },
+    {
+      "step": "real_background_occurrence_generation",
+      "passed": true,
+      "generated": 7
+    },
+    {
+      "step": "weekly_planner_calendar_truth",
+      "passed": true
+    },
+    {
+      "step": "real_memory_source_privacy",
+      "passed": true
+    },
+    {
+      "step": "real_document_local_extraction",
+      "passed": true
+    },
+    {
+      "step": "real_document_to_task",
+      "passed": true
+    },
+    {
+      "step": "cached_real_gmail_to_task",
+      "passed": true,
+      "source": "Previously synchronized real Gmail message; no new Gmail API request",
+      "createdTemporaryTask": true
+    },
+    {
+      "step": "no_gemini_consumed",
+      "passed": true
+    }
+  ],
+  "usageBefore": 19,
+  "status": "PASSED",
+  "fixtureCleanedUp": true,
+  "usageAfter": 19,
+  "providerCallsThisRun": 0,
+  "globalDailyLimit": 20
+}

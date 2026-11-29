@@ -204,6 +204,22 @@ export type UserWhereInput = {
   memories?: Prisma.PersonalMemoryListRelationFilter
   memorySettings?: Prisma.XOR<Prisma.MemorySettingsNullableScalarRelationFilter, Prisma.MemorySettingsWhereInput> | null
   documents?: Prisma.DocumentListRelationFilter
+  tasks?: Prisma.TaskListRelationFilter
+  taskCategories?: Prisma.TaskCategoryListRelationFilter
+  taskSeries?: Prisma.TaskSeriesListRelationFilter
+  routines?: Prisma.RoutineListRelationFilter
+  taskEvents?: Prisma.TaskEventListRelationFilter
+  taskNotifications?: Prisma.TaskNotificationListRelationFilter
+  productivitySettings?: Prisma.XOR<Prisma.ProductivitySettingsNullableScalarRelationFilter, Prisma.ProductivitySettingsWhereInput> | null
+  taskReceipts?: Prisma.TaskCommandReceiptListRelationFilter
+  calendarAccounts?: Prisma.CalendarAccountListRelationFilter
+  calendarMutations?: Prisma.CalendarMutationListRelationFilter
+  automationRules?: Prisma.AutomationRuleListRelationFilter
+  automationRuns?: Prisma.AutomationRunListRelationFilter
+  automationEvents?: Prisma.AutomationEventListRelationFilter
+  automationNotices?: Prisma.AutomationNoticeListRelationFilter
+  automationUsage?: Prisma.AutomationUsageListRelationFilter
+  chatExecutions?: Prisma.ChatExecutionListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -220,6 +236,22 @@ export type UserOrderByWithRelationInput = {
   memories?: Prisma.PersonalMemoryOrderByRelationAggregateInput
   memorySettings?: Prisma.MemorySettingsOrderByWithRelationInput
   documents?: Prisma.DocumentOrderByRelationAggregateInput
+  tasks?: Prisma.TaskOrderByRelationAggregateInput
+  taskCategories?: Prisma.TaskCategoryOrderByRelationAggregateInput
+  taskSeries?: Prisma.TaskSeriesOrderByRelationAggregateInput
+  routines?: Prisma.RoutineOrderByRelationAggregateInput
+  taskEvents?: Prisma.TaskEventOrderByRelationAggregateInput
+  taskNotifications?: Prisma.TaskNotificationOrderByRelationAggregateInput
+  productivitySettings?: Prisma.ProductivitySettingsOrderByWithRelationInput
+  taskReceipts?: Prisma.TaskCommandReceiptOrderByRelationAggregateInput
+  calendarAccounts?: Prisma.CalendarAccountOrderByRelationAggregateInput
+  calendarMutations?: Prisma.CalendarMutationOrderByRelationAggregateInput
+  automationRules?: Prisma.AutomationRuleOrderByRelationAggregateInput
+  automationRuns?: Prisma.AutomationRunOrderByRelationAggregateInput
+  automationEvents?: Prisma.AutomationEventOrderByRelationAggregateInput
+  automationNotices?: Prisma.AutomationNoticeOrderByRelationAggregateInput
+  automationUsage?: Prisma.AutomationUsageOrderByRelationAggregateInput
+  chatExecutions?: Prisma.ChatExecutionOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -239,6 +271,22 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   memories?: Prisma.PersonalMemoryListRelationFilter
   memorySettings?: Prisma.XOR<Prisma.MemorySettingsNullableScalarRelationFilter, Prisma.MemorySettingsWhereInput> | null
   documents?: Prisma.DocumentListRelationFilter
+  tasks?: Prisma.TaskListRelationFilter
+  taskCategories?: Prisma.TaskCategoryListRelationFilter
+  taskSeries?: Prisma.TaskSeriesListRelationFilter
+  routines?: Prisma.RoutineListRelationFilter
+  taskEvents?: Prisma.TaskEventListRelationFilter
+  taskNotifications?: Prisma.TaskNotificationListRelationFilter
+  productivitySettings?: Prisma.XOR<Prisma.ProductivitySettingsNullableScalarRelationFilter, Prisma.ProductivitySettingsWhereInput> | null
+  taskReceipts?: Prisma.TaskCommandReceiptListRelationFilter
+  calendarAccounts?: Prisma.CalendarAccountListRelationFilter
+  calendarMutations?: Prisma.CalendarMutationListRelationFilter
+  automationRules?: Prisma.AutomationRuleListRelationFilter
+  automationRuns?: Prisma.AutomationRunListRelationFilter
+  automationEvents?: Prisma.AutomationEventListRelationFilter
+  automationNotices?: Prisma.AutomationNoticeListRelationFilter
+  automationUsage?: Prisma.AutomationUsageListRelationFilter
+  chatExecutions?: Prisma.ChatExecutionListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -281,6 +329,22 @@ export type UserCreateInput = {
   memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
   memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
   documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -297,6 +361,22 @@ export type UserUncheckedCreateInput = {
   memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
   memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -313,6 +393,22 @@ export type UserUpdateInput = {
   memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
   memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -329,6 +425,22 @@ export type UserUncheckedUpdateInput = {
   memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
   memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -398,6 +510,202 @@ export type UserScalarRelationFilter = {
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type UserCreateNestedOneWithoutAutomationRulesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAutomationRulesInput, Prisma.UserUncheckedCreateWithoutAutomationRulesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAutomationRulesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAutomationRulesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAutomationRulesInput, Prisma.UserUncheckedCreateWithoutAutomationRulesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAutomationRulesInput
+  upsert?: Prisma.UserUpsertWithoutAutomationRulesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAutomationRulesInput, Prisma.UserUpdateWithoutAutomationRulesInput>, Prisma.UserUncheckedUpdateWithoutAutomationRulesInput>
+}
+
+export type UserCreateNestedOneWithoutAutomationEventsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAutomationEventsInput, Prisma.UserUncheckedCreateWithoutAutomationEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAutomationEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAutomationEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAutomationEventsInput, Prisma.UserUncheckedCreateWithoutAutomationEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAutomationEventsInput
+  upsert?: Prisma.UserUpsertWithoutAutomationEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAutomationEventsInput, Prisma.UserUpdateWithoutAutomationEventsInput>, Prisma.UserUncheckedUpdateWithoutAutomationEventsInput>
+}
+
+export type UserCreateNestedOneWithoutAutomationRunsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAutomationRunsInput, Prisma.UserUncheckedCreateWithoutAutomationRunsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAutomationRunsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAutomationRunsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAutomationRunsInput, Prisma.UserUncheckedCreateWithoutAutomationRunsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAutomationRunsInput
+  upsert?: Prisma.UserUpsertWithoutAutomationRunsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAutomationRunsInput, Prisma.UserUpdateWithoutAutomationRunsInput>, Prisma.UserUncheckedUpdateWithoutAutomationRunsInput>
+}
+
+export type UserCreateNestedOneWithoutAutomationNoticesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAutomationNoticesInput, Prisma.UserUncheckedCreateWithoutAutomationNoticesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAutomationNoticesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAutomationNoticesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAutomationNoticesInput, Prisma.UserUncheckedCreateWithoutAutomationNoticesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAutomationNoticesInput
+  upsert?: Prisma.UserUpsertWithoutAutomationNoticesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAutomationNoticesInput, Prisma.UserUpdateWithoutAutomationNoticesInput>, Prisma.UserUncheckedUpdateWithoutAutomationNoticesInput>
+}
+
+export type UserCreateNestedOneWithoutAutomationUsageInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAutomationUsageInput, Prisma.UserUncheckedCreateWithoutAutomationUsageInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAutomationUsageInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAutomationUsageNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAutomationUsageInput, Prisma.UserUncheckedCreateWithoutAutomationUsageInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAutomationUsageInput
+  upsert?: Prisma.UserUpsertWithoutAutomationUsageInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAutomationUsageInput, Prisma.UserUpdateWithoutAutomationUsageInput>, Prisma.UserUncheckedUpdateWithoutAutomationUsageInput>
+}
+
+export type UserCreateNestedOneWithoutChatExecutionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChatExecutionsInput, Prisma.UserUncheckedCreateWithoutChatExecutionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChatExecutionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutChatExecutionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChatExecutionsInput, Prisma.UserUncheckedCreateWithoutChatExecutionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChatExecutionsInput
+  upsert?: Prisma.UserUpsertWithoutChatExecutionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChatExecutionsInput, Prisma.UserUpdateWithoutChatExecutionsInput>, Prisma.UserUncheckedUpdateWithoutChatExecutionsInput>
+}
+
+export type UserCreateNestedOneWithoutTaskCategoriesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskCategoriesInput, Prisma.UserUncheckedCreateWithoutTaskCategoriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskCategoriesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTaskCategoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskCategoriesInput, Prisma.UserUncheckedCreateWithoutTaskCategoriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskCategoriesInput
+  upsert?: Prisma.UserUpsertWithoutTaskCategoriesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTaskCategoriesInput, Prisma.UserUpdateWithoutTaskCategoriesInput>, Prisma.UserUncheckedUpdateWithoutTaskCategoriesInput>
+}
+
+export type UserCreateNestedOneWithoutTasksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTasksInput, Prisma.UserUncheckedCreateWithoutTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTasksInput, Prisma.UserUncheckedCreateWithoutTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTasksInput
+  upsert?: Prisma.UserUpsertWithoutTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTasksInput, Prisma.UserUpdateWithoutTasksInput>, Prisma.UserUncheckedUpdateWithoutTasksInput>
+}
+
+export type UserCreateNestedOneWithoutTaskSeriesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskSeriesInput, Prisma.UserUncheckedCreateWithoutTaskSeriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskSeriesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTaskSeriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskSeriesInput, Prisma.UserUncheckedCreateWithoutTaskSeriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskSeriesInput
+  upsert?: Prisma.UserUpsertWithoutTaskSeriesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTaskSeriesInput, Prisma.UserUpdateWithoutTaskSeriesInput>, Prisma.UserUncheckedUpdateWithoutTaskSeriesInput>
+}
+
+export type UserCreateNestedOneWithoutRoutinesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRoutinesInput, Prisma.UserUncheckedCreateWithoutRoutinesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRoutinesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRoutinesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRoutinesInput, Prisma.UserUncheckedCreateWithoutRoutinesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRoutinesInput
+  upsert?: Prisma.UserUpsertWithoutRoutinesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRoutinesInput, Prisma.UserUpdateWithoutRoutinesInput>, Prisma.UserUncheckedUpdateWithoutRoutinesInput>
+}
+
+export type UserCreateNestedOneWithoutTaskEventsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskEventsInput, Prisma.UserUncheckedCreateWithoutTaskEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTaskEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskEventsInput, Prisma.UserUncheckedCreateWithoutTaskEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskEventsInput
+  upsert?: Prisma.UserUpsertWithoutTaskEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTaskEventsInput, Prisma.UserUpdateWithoutTaskEventsInput>, Prisma.UserUncheckedUpdateWithoutTaskEventsInput>
+}
+
+export type UserCreateNestedOneWithoutTaskNotificationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskNotificationsInput, Prisma.UserUncheckedCreateWithoutTaskNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTaskNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskNotificationsInput, Prisma.UserUncheckedCreateWithoutTaskNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskNotificationsInput
+  upsert?: Prisma.UserUpsertWithoutTaskNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTaskNotificationsInput, Prisma.UserUpdateWithoutTaskNotificationsInput>, Prisma.UserUncheckedUpdateWithoutTaskNotificationsInput>
+}
+
+export type UserCreateNestedOneWithoutProductivitySettingsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductivitySettingsInput, Prisma.UserUncheckedCreateWithoutProductivitySettingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductivitySettingsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutProductivitySettingsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductivitySettingsInput, Prisma.UserUncheckedCreateWithoutProductivitySettingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductivitySettingsInput
+  upsert?: Prisma.UserUpsertWithoutProductivitySettingsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProductivitySettingsInput, Prisma.UserUpdateWithoutProductivitySettingsInput>, Prisma.UserUncheckedUpdateWithoutProductivitySettingsInput>
+}
+
+export type UserCreateNestedOneWithoutTaskReceiptsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskReceiptsInput, Prisma.UserUncheckedCreateWithoutTaskReceiptsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskReceiptsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTaskReceiptsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskReceiptsInput, Prisma.UserUncheckedCreateWithoutTaskReceiptsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskReceiptsInput
+  upsert?: Prisma.UserUpsertWithoutTaskReceiptsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTaskReceiptsInput, Prisma.UserUpdateWithoutTaskReceiptsInput>, Prisma.UserUncheckedUpdateWithoutTaskReceiptsInput>
 }
 
 export type UserCreateNestedOneWithoutDocumentsInput = {
@@ -470,6 +778,34 @@ export type UserUpdateOneRequiredWithoutConversationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutConversationsInput, Prisma.UserUpdateWithoutConversationsInput>, Prisma.UserUncheckedUpdateWithoutConversationsInput>
 }
 
+export type UserCreateNestedOneWithoutCalendarAccountsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCalendarAccountsInput, Prisma.UserUncheckedCreateWithoutCalendarAccountsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCalendarAccountsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCalendarAccountsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCalendarAccountsInput, Prisma.UserUncheckedCreateWithoutCalendarAccountsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCalendarAccountsInput
+  upsert?: Prisma.UserUpsertWithoutCalendarAccountsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCalendarAccountsInput, Prisma.UserUpdateWithoutCalendarAccountsInput>, Prisma.UserUncheckedUpdateWithoutCalendarAccountsInput>
+}
+
+export type UserCreateNestedOneWithoutCalendarMutationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCalendarMutationsInput, Prisma.UserUncheckedCreateWithoutCalendarMutationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCalendarMutationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCalendarMutationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCalendarMutationsInput, Prisma.UserUncheckedCreateWithoutCalendarMutationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCalendarMutationsInput
+  upsert?: Prisma.UserUpsertWithoutCalendarMutationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCalendarMutationsInput, Prisma.UserUpdateWithoutCalendarMutationsInput>, Prisma.UserUncheckedUpdateWithoutCalendarMutationsInput>
+}
+
 export type UserCreateNestedOneWithoutGmailAccountsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutGmailAccountsInput, Prisma.UserUncheckedCreateWithoutGmailAccountsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutGmailAccountsInput
@@ -482,6 +818,1966 @@ export type UserUpdateOneRequiredWithoutGmailAccountsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutGmailAccountsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutGmailAccountsInput, Prisma.UserUpdateWithoutGmailAccountsInput>, Prisma.UserUncheckedUpdateWithoutGmailAccountsInput>
+}
+
+export type UserCreateWithoutAutomationRulesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAutomationRulesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAutomationRulesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAutomationRulesInput, Prisma.UserUncheckedCreateWithoutAutomationRulesInput>
+}
+
+export type UserUpsertWithoutAutomationRulesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAutomationRulesInput, Prisma.UserUncheckedUpdateWithoutAutomationRulesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAutomationRulesInput, Prisma.UserUncheckedCreateWithoutAutomationRulesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAutomationRulesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAutomationRulesInput, Prisma.UserUncheckedUpdateWithoutAutomationRulesInput>
+}
+
+export type UserUpdateWithoutAutomationRulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAutomationRulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutAutomationEventsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAutomationEventsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAutomationEventsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAutomationEventsInput, Prisma.UserUncheckedCreateWithoutAutomationEventsInput>
+}
+
+export type UserUpsertWithoutAutomationEventsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAutomationEventsInput, Prisma.UserUncheckedUpdateWithoutAutomationEventsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAutomationEventsInput, Prisma.UserUncheckedCreateWithoutAutomationEventsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAutomationEventsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAutomationEventsInput, Prisma.UserUncheckedUpdateWithoutAutomationEventsInput>
+}
+
+export type UserUpdateWithoutAutomationEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAutomationEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutAutomationRunsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAutomationRunsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAutomationRunsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAutomationRunsInput, Prisma.UserUncheckedCreateWithoutAutomationRunsInput>
+}
+
+export type UserUpsertWithoutAutomationRunsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAutomationRunsInput, Prisma.UserUncheckedUpdateWithoutAutomationRunsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAutomationRunsInput, Prisma.UserUncheckedCreateWithoutAutomationRunsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAutomationRunsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAutomationRunsInput, Prisma.UserUncheckedUpdateWithoutAutomationRunsInput>
+}
+
+export type UserUpdateWithoutAutomationRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAutomationRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutAutomationNoticesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAutomationNoticesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAutomationNoticesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAutomationNoticesInput, Prisma.UserUncheckedCreateWithoutAutomationNoticesInput>
+}
+
+export type UserUpsertWithoutAutomationNoticesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAutomationNoticesInput, Prisma.UserUncheckedUpdateWithoutAutomationNoticesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAutomationNoticesInput, Prisma.UserUncheckedCreateWithoutAutomationNoticesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAutomationNoticesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAutomationNoticesInput, Prisma.UserUncheckedUpdateWithoutAutomationNoticesInput>
+}
+
+export type UserUpdateWithoutAutomationNoticesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAutomationNoticesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutAutomationUsageInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAutomationUsageInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAutomationUsageInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAutomationUsageInput, Prisma.UserUncheckedCreateWithoutAutomationUsageInput>
+}
+
+export type UserUpsertWithoutAutomationUsageInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAutomationUsageInput, Prisma.UserUncheckedUpdateWithoutAutomationUsageInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAutomationUsageInput, Prisma.UserUncheckedCreateWithoutAutomationUsageInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAutomationUsageInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAutomationUsageInput, Prisma.UserUncheckedUpdateWithoutAutomationUsageInput>
+}
+
+export type UserUpdateWithoutAutomationUsageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAutomationUsageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutChatExecutionsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutChatExecutionsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutChatExecutionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutChatExecutionsInput, Prisma.UserUncheckedCreateWithoutChatExecutionsInput>
+}
+
+export type UserUpsertWithoutChatExecutionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutChatExecutionsInput, Prisma.UserUncheckedUpdateWithoutChatExecutionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutChatExecutionsInput, Prisma.UserUncheckedCreateWithoutChatExecutionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutChatExecutionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutChatExecutionsInput, Prisma.UserUncheckedUpdateWithoutChatExecutionsInput>
+}
+
+export type UserUpdateWithoutChatExecutionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutChatExecutionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutTaskCategoriesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutTaskCategoriesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutTaskCategoriesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskCategoriesInput, Prisma.UserUncheckedCreateWithoutTaskCategoriesInput>
+}
+
+export type UserUpsertWithoutTaskCategoriesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTaskCategoriesInput, Prisma.UserUncheckedUpdateWithoutTaskCategoriesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskCategoriesInput, Prisma.UserUncheckedCreateWithoutTaskCategoriesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTaskCategoriesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTaskCategoriesInput, Prisma.UserUncheckedUpdateWithoutTaskCategoriesInput>
+}
+
+export type UserUpdateWithoutTaskCategoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTaskCategoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutTasksInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutTasksInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutTasksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTasksInput, Prisma.UserUncheckedCreateWithoutTasksInput>
+}
+
+export type UserUpsertWithoutTasksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTasksInput, Prisma.UserUncheckedUpdateWithoutTasksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTasksInput, Prisma.UserUncheckedCreateWithoutTasksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTasksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTasksInput, Prisma.UserUncheckedUpdateWithoutTasksInput>
+}
+
+export type UserUpdateWithoutTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutTaskSeriesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutTaskSeriesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutTaskSeriesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskSeriesInput, Prisma.UserUncheckedCreateWithoutTaskSeriesInput>
+}
+
+export type UserUpsertWithoutTaskSeriesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTaskSeriesInput, Prisma.UserUncheckedUpdateWithoutTaskSeriesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskSeriesInput, Prisma.UserUncheckedCreateWithoutTaskSeriesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTaskSeriesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTaskSeriesInput, Prisma.UserUncheckedUpdateWithoutTaskSeriesInput>
+}
+
+export type UserUpdateWithoutTaskSeriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTaskSeriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutRoutinesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutRoutinesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutRoutinesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRoutinesInput, Prisma.UserUncheckedCreateWithoutRoutinesInput>
+}
+
+export type UserUpsertWithoutRoutinesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRoutinesInput, Prisma.UserUncheckedUpdateWithoutRoutinesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRoutinesInput, Prisma.UserUncheckedCreateWithoutRoutinesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRoutinesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRoutinesInput, Prisma.UserUncheckedUpdateWithoutRoutinesInput>
+}
+
+export type UserUpdateWithoutRoutinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRoutinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutTaskEventsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutTaskEventsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutTaskEventsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskEventsInput, Prisma.UserUncheckedCreateWithoutTaskEventsInput>
+}
+
+export type UserUpsertWithoutTaskEventsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTaskEventsInput, Prisma.UserUncheckedUpdateWithoutTaskEventsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskEventsInput, Prisma.UserUncheckedCreateWithoutTaskEventsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTaskEventsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTaskEventsInput, Prisma.UserUncheckedUpdateWithoutTaskEventsInput>
+}
+
+export type UserUpdateWithoutTaskEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTaskEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutTaskNotificationsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutTaskNotificationsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutTaskNotificationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskNotificationsInput, Prisma.UserUncheckedCreateWithoutTaskNotificationsInput>
+}
+
+export type UserUpsertWithoutTaskNotificationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTaskNotificationsInput, Prisma.UserUncheckedUpdateWithoutTaskNotificationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskNotificationsInput, Prisma.UserUncheckedCreateWithoutTaskNotificationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTaskNotificationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTaskNotificationsInput, Prisma.UserUncheckedUpdateWithoutTaskNotificationsInput>
+}
+
+export type UserUpdateWithoutTaskNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTaskNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutProductivitySettingsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutProductivitySettingsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutProductivitySettingsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductivitySettingsInput, Prisma.UserUncheckedCreateWithoutProductivitySettingsInput>
+}
+
+export type UserUpsertWithoutProductivitySettingsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutProductivitySettingsInput, Prisma.UserUncheckedUpdateWithoutProductivitySettingsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductivitySettingsInput, Prisma.UserUncheckedCreateWithoutProductivitySettingsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutProductivitySettingsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutProductivitySettingsInput, Prisma.UserUncheckedUpdateWithoutProductivitySettingsInput>
+}
+
+export type UserUpdateWithoutProductivitySettingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutProductivitySettingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutTaskReceiptsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutTaskReceiptsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutTaskReceiptsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskReceiptsInput, Prisma.UserUncheckedCreateWithoutTaskReceiptsInput>
+}
+
+export type UserUpsertWithoutTaskReceiptsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTaskReceiptsInput, Prisma.UserUncheckedUpdateWithoutTaskReceiptsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskReceiptsInput, Prisma.UserUncheckedCreateWithoutTaskReceiptsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTaskReceiptsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTaskReceiptsInput, Prisma.UserUncheckedUpdateWithoutTaskReceiptsInput>
+}
+
+export type UserUpdateWithoutTaskReceiptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTaskReceiptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutDocumentsInput = {
@@ -497,6 +2793,22 @@ export type UserCreateWithoutDocumentsInput = {
   gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
   memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
   memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDocumentsInput = {
@@ -512,6 +2824,22 @@ export type UserUncheckedCreateWithoutDocumentsInput = {
   gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
   memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
   memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDocumentsInput = {
@@ -543,6 +2871,22 @@ export type UserUpdateWithoutDocumentsInput = {
   gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
   memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
   memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDocumentsInput = {
@@ -558,6 +2902,22 @@ export type UserUncheckedUpdateWithoutDocumentsInput = {
   gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
   memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
   memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMemorySettingsInput = {
@@ -573,6 +2933,22 @@ export type UserCreateWithoutMemorySettingsInput = {
   gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
   memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
   documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMemorySettingsInput = {
@@ -588,6 +2964,22 @@ export type UserUncheckedCreateWithoutMemorySettingsInput = {
   gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
   memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMemorySettingsInput = {
@@ -619,6 +3011,22 @@ export type UserUpdateWithoutMemorySettingsInput = {
   gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
   memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMemorySettingsInput = {
@@ -634,6 +3042,22 @@ export type UserUncheckedUpdateWithoutMemorySettingsInput = {
   gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
   memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMemoriesInput = {
@@ -649,6 +3073,22 @@ export type UserCreateWithoutMemoriesInput = {
   gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
   memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
   documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMemoriesInput = {
@@ -664,6 +3104,22 @@ export type UserUncheckedCreateWithoutMemoriesInput = {
   gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
   memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMemoriesInput = {
@@ -695,6 +3151,22 @@ export type UserUpdateWithoutMemoriesInput = {
   gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
   memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMemoriesInput = {
@@ -710,6 +3182,22 @@ export type UserUncheckedUpdateWithoutMemoriesInput = {
   gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
   memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -725,6 +3213,22 @@ export type UserCreateWithoutSessionsInput = {
   memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
   memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
   documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -740,6 +3244,22 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
   memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -771,6 +3291,22 @@ export type UserUpdateWithoutSessionsInput = {
   memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
   memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -786,6 +3322,22 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
   memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutConversationsInput = {
@@ -801,6 +3353,22 @@ export type UserCreateWithoutConversationsInput = {
   memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
   memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
   documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutConversationsInput = {
@@ -816,6 +3384,22 @@ export type UserUncheckedCreateWithoutConversationsInput = {
   memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
   memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutConversationsInput = {
@@ -847,6 +3431,22 @@ export type UserUpdateWithoutConversationsInput = {
   memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
   memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationsInput = {
@@ -862,6 +3462,302 @@ export type UserUncheckedUpdateWithoutConversationsInput = {
   memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
   memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCalendarAccountsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCalendarAccountsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCalendarAccountsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCalendarAccountsInput, Prisma.UserUncheckedCreateWithoutCalendarAccountsInput>
+}
+
+export type UserUpsertWithoutCalendarAccountsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCalendarAccountsInput, Prisma.UserUncheckedUpdateWithoutCalendarAccountsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCalendarAccountsInput, Prisma.UserUncheckedCreateWithoutCalendarAccountsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCalendarAccountsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCalendarAccountsInput, Prisma.UserUncheckedUpdateWithoutCalendarAccountsInput>
+}
+
+export type UserUpdateWithoutCalendarAccountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCalendarAccountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCalendarMutationsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCalendarMutationsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCalendarMutationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCalendarMutationsInput, Prisma.UserUncheckedCreateWithoutCalendarMutationsInput>
+}
+
+export type UserUpsertWithoutCalendarMutationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCalendarMutationsInput, Prisma.UserUncheckedUpdateWithoutCalendarMutationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCalendarMutationsInput, Prisma.UserUncheckedCreateWithoutCalendarMutationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCalendarMutationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCalendarMutationsInput, Prisma.UserUncheckedUpdateWithoutCalendarMutationsInput>
+}
+
+export type UserUpdateWithoutCalendarMutationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCalendarMutationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutGmailAccountsInput = {
@@ -877,6 +3773,22 @@ export type UserCreateWithoutGmailAccountsInput = {
   memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
   memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
   documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGmailAccountsInput = {
@@ -892,6 +3804,22 @@ export type UserUncheckedCreateWithoutGmailAccountsInput = {
   memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
   memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGmailAccountsInput = {
@@ -923,6 +3851,22 @@ export type UserUpdateWithoutGmailAccountsInput = {
   memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
   memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGmailAccountsInput = {
@@ -938,6 +3882,22 @@ export type UserUncheckedUpdateWithoutGmailAccountsInput = {
   memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
   memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -951,6 +3911,21 @@ export type UserCountOutputType = {
   gmailAccounts: number
   memories: number
   documents: number
+  tasks: number
+  taskCategories: number
+  taskSeries: number
+  routines: number
+  taskEvents: number
+  taskNotifications: number
+  taskReceipts: number
+  calendarAccounts: number
+  calendarMutations: number
+  automationRules: number
+  automationRuns: number
+  automationEvents: number
+  automationNotices: number
+  automationUsage: number
+  chatExecutions: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -959,6 +3934,21 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   gmailAccounts?: boolean | UserCountOutputTypeCountGmailAccountsArgs
   memories?: boolean | UserCountOutputTypeCountMemoriesArgs
   documents?: boolean | UserCountOutputTypeCountDocumentsArgs
+  tasks?: boolean | UserCountOutputTypeCountTasksArgs
+  taskCategories?: boolean | UserCountOutputTypeCountTaskCategoriesArgs
+  taskSeries?: boolean | UserCountOutputTypeCountTaskSeriesArgs
+  routines?: boolean | UserCountOutputTypeCountRoutinesArgs
+  taskEvents?: boolean | UserCountOutputTypeCountTaskEventsArgs
+  taskNotifications?: boolean | UserCountOutputTypeCountTaskNotificationsArgs
+  taskReceipts?: boolean | UserCountOutputTypeCountTaskReceiptsArgs
+  calendarAccounts?: boolean | UserCountOutputTypeCountCalendarAccountsArgs
+  calendarMutations?: boolean | UserCountOutputTypeCountCalendarMutationsArgs
+  automationRules?: boolean | UserCountOutputTypeCountAutomationRulesArgs
+  automationRuns?: boolean | UserCountOutputTypeCountAutomationRunsArgs
+  automationEvents?: boolean | UserCountOutputTypeCountAutomationEventsArgs
+  automationNotices?: boolean | UserCountOutputTypeCountAutomationNoticesArgs
+  automationUsage?: boolean | UserCountOutputTypeCountAutomationUsageArgs
+  chatExecutions?: boolean | UserCountOutputTypeCountChatExecutionsArgs
 }
 
 /**
@@ -1006,6 +3996,111 @@ export type UserCountOutputTypeCountDocumentsArgs<ExtArgs extends runtime.Types.
   where?: Prisma.DocumentWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTaskCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskCategoryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTaskSeriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskSeriesWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRoutinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RoutineWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTaskEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskEventWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTaskNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskNotificationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTaskReceiptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskCommandReceiptWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCalendarAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CalendarAccountWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCalendarMutationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CalendarMutationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAutomationRulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AutomationRuleWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAutomationRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AutomationRunWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAutomationEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AutomationEventWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAutomationNoticesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AutomationNoticeWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAutomationUsageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AutomationUsageWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountChatExecutionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChatExecutionWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1021,6 +4116,22 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   memories?: boolean | Prisma.User$memoriesArgs<ExtArgs>
   memorySettings?: boolean | Prisma.User$memorySettingsArgs<ExtArgs>
   documents?: boolean | Prisma.User$documentsArgs<ExtArgs>
+  tasks?: boolean | Prisma.User$tasksArgs<ExtArgs>
+  taskCategories?: boolean | Prisma.User$taskCategoriesArgs<ExtArgs>
+  taskSeries?: boolean | Prisma.User$taskSeriesArgs<ExtArgs>
+  routines?: boolean | Prisma.User$routinesArgs<ExtArgs>
+  taskEvents?: boolean | Prisma.User$taskEventsArgs<ExtArgs>
+  taskNotifications?: boolean | Prisma.User$taskNotificationsArgs<ExtArgs>
+  productivitySettings?: boolean | Prisma.User$productivitySettingsArgs<ExtArgs>
+  taskReceipts?: boolean | Prisma.User$taskReceiptsArgs<ExtArgs>
+  calendarAccounts?: boolean | Prisma.User$calendarAccountsArgs<ExtArgs>
+  calendarMutations?: boolean | Prisma.User$calendarMutationsArgs<ExtArgs>
+  automationRules?: boolean | Prisma.User$automationRulesArgs<ExtArgs>
+  automationRuns?: boolean | Prisma.User$automationRunsArgs<ExtArgs>
+  automationEvents?: boolean | Prisma.User$automationEventsArgs<ExtArgs>
+  automationNotices?: boolean | Prisma.User$automationNoticesArgs<ExtArgs>
+  automationUsage?: boolean | Prisma.User$automationUsageArgs<ExtArgs>
+  chatExecutions?: boolean | Prisma.User$chatExecutionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1062,6 +4173,22 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   memories?: boolean | Prisma.User$memoriesArgs<ExtArgs>
   memorySettings?: boolean | Prisma.User$memorySettingsArgs<ExtArgs>
   documents?: boolean | Prisma.User$documentsArgs<ExtArgs>
+  tasks?: boolean | Prisma.User$tasksArgs<ExtArgs>
+  taskCategories?: boolean | Prisma.User$taskCategoriesArgs<ExtArgs>
+  taskSeries?: boolean | Prisma.User$taskSeriesArgs<ExtArgs>
+  routines?: boolean | Prisma.User$routinesArgs<ExtArgs>
+  taskEvents?: boolean | Prisma.User$taskEventsArgs<ExtArgs>
+  taskNotifications?: boolean | Prisma.User$taskNotificationsArgs<ExtArgs>
+  productivitySettings?: boolean | Prisma.User$productivitySettingsArgs<ExtArgs>
+  taskReceipts?: boolean | Prisma.User$taskReceiptsArgs<ExtArgs>
+  calendarAccounts?: boolean | Prisma.User$calendarAccountsArgs<ExtArgs>
+  calendarMutations?: boolean | Prisma.User$calendarMutationsArgs<ExtArgs>
+  automationRules?: boolean | Prisma.User$automationRulesArgs<ExtArgs>
+  automationRuns?: boolean | Prisma.User$automationRunsArgs<ExtArgs>
+  automationEvents?: boolean | Prisma.User$automationEventsArgs<ExtArgs>
+  automationNotices?: boolean | Prisma.User$automationNoticesArgs<ExtArgs>
+  automationUsage?: boolean | Prisma.User$automationUsageArgs<ExtArgs>
+  chatExecutions?: boolean | Prisma.User$chatExecutionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1076,6 +4203,22 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     memories: Prisma.$PersonalMemoryPayload<ExtArgs>[]
     memorySettings: Prisma.$MemorySettingsPayload<ExtArgs> | null
     documents: Prisma.$DocumentPayload<ExtArgs>[]
+    tasks: Prisma.$TaskPayload<ExtArgs>[]
+    taskCategories: Prisma.$TaskCategoryPayload<ExtArgs>[]
+    taskSeries: Prisma.$TaskSeriesPayload<ExtArgs>[]
+    routines: Prisma.$RoutinePayload<ExtArgs>[]
+    taskEvents: Prisma.$TaskEventPayload<ExtArgs>[]
+    taskNotifications: Prisma.$TaskNotificationPayload<ExtArgs>[]
+    productivitySettings: Prisma.$ProductivitySettingsPayload<ExtArgs> | null
+    taskReceipts: Prisma.$TaskCommandReceiptPayload<ExtArgs>[]
+    calendarAccounts: Prisma.$CalendarAccountPayload<ExtArgs>[]
+    calendarMutations: Prisma.$CalendarMutationPayload<ExtArgs>[]
+    automationRules: Prisma.$AutomationRulePayload<ExtArgs>[]
+    automationRuns: Prisma.$AutomationRunPayload<ExtArgs>[]
+    automationEvents: Prisma.$AutomationEventPayload<ExtArgs>[]
+    automationNotices: Prisma.$AutomationNoticePayload<ExtArgs>[]
+    automationUsage: Prisma.$AutomationUsagePayload<ExtArgs>[]
+    chatExecutions: Prisma.$ChatExecutionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1485,6 +4628,22 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   memories<T extends Prisma.User$memoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$memoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PersonalMemoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   memorySettings<T extends Prisma.User$memorySettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$memorySettingsArgs<ExtArgs>>): Prisma.Prisma__MemorySettingsClient<runtime.Types.Result.GetResult<Prisma.$MemorySettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   documents<T extends Prisma.User$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tasks<T extends Prisma.User$tasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  taskCategories<T extends Prisma.User$taskCategoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$taskCategoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  taskSeries<T extends Prisma.User$taskSeriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$taskSeriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskSeriesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  routines<T extends Prisma.User$routinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$routinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoutinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  taskEvents<T extends Prisma.User$taskEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$taskEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  taskNotifications<T extends Prisma.User$taskNotificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$taskNotificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskNotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  productivitySettings<T extends Prisma.User$productivitySettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$productivitySettingsArgs<ExtArgs>>): Prisma.Prisma__ProductivitySettingsClient<runtime.Types.Result.GetResult<Prisma.$ProductivitySettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  taskReceipts<T extends Prisma.User$taskReceiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$taskReceiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskCommandReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  calendarAccounts<T extends Prisma.User$calendarAccountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$calendarAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CalendarAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  calendarMutations<T extends Prisma.User$calendarMutationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$calendarMutationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CalendarMutationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  automationRules<T extends Prisma.User$automationRulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$automationRulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  automationRuns<T extends Prisma.User$automationRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$automationRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  automationEvents<T extends Prisma.User$automationEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$automationEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  automationNotices<T extends Prisma.User$automationNoticesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$automationNoticesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationNoticePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  automationUsage<T extends Prisma.User$automationUsageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$automationUsageArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  chatExecutions<T extends Prisma.User$chatExecutionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$chatExecutionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatExecutionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2050,6 +5209,385 @@ export type User$documentsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.DocumentScalarFieldEnum | Prisma.DocumentScalarFieldEnum[]
+}
+
+/**
+ * User.tasks
+ */
+export type User$tasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Task
+   */
+  select?: Prisma.TaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Task
+   */
+  omit?: Prisma.TaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskInclude<ExtArgs> | null
+  where?: Prisma.TaskWhereInput
+  orderBy?: Prisma.TaskOrderByWithRelationInput | Prisma.TaskOrderByWithRelationInput[]
+  cursor?: Prisma.TaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskScalarFieldEnum | Prisma.TaskScalarFieldEnum[]
+}
+
+/**
+ * User.taskCategories
+ */
+export type User$taskCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TaskCategory
+   */
+  select?: Prisma.TaskCategorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TaskCategory
+   */
+  omit?: Prisma.TaskCategoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskCategoryInclude<ExtArgs> | null
+  where?: Prisma.TaskCategoryWhereInput
+  orderBy?: Prisma.TaskCategoryOrderByWithRelationInput | Prisma.TaskCategoryOrderByWithRelationInput[]
+  cursor?: Prisma.TaskCategoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskCategoryScalarFieldEnum | Prisma.TaskCategoryScalarFieldEnum[]
+}
+
+/**
+ * User.taskSeries
+ */
+export type User$taskSeriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TaskSeries
+   */
+  select?: Prisma.TaskSeriesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TaskSeries
+   */
+  omit?: Prisma.TaskSeriesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskSeriesInclude<ExtArgs> | null
+  where?: Prisma.TaskSeriesWhereInput
+  orderBy?: Prisma.TaskSeriesOrderByWithRelationInput | Prisma.TaskSeriesOrderByWithRelationInput[]
+  cursor?: Prisma.TaskSeriesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskSeriesScalarFieldEnum | Prisma.TaskSeriesScalarFieldEnum[]
+}
+
+/**
+ * User.routines
+ */
+export type User$routinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Routine
+   */
+  select?: Prisma.RoutineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Routine
+   */
+  omit?: Prisma.RoutineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoutineInclude<ExtArgs> | null
+  where?: Prisma.RoutineWhereInput
+  orderBy?: Prisma.RoutineOrderByWithRelationInput | Prisma.RoutineOrderByWithRelationInput[]
+  cursor?: Prisma.RoutineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RoutineScalarFieldEnum | Prisma.RoutineScalarFieldEnum[]
+}
+
+/**
+ * User.taskEvents
+ */
+export type User$taskEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TaskEvent
+   */
+  select?: Prisma.TaskEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TaskEvent
+   */
+  omit?: Prisma.TaskEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskEventInclude<ExtArgs> | null
+  where?: Prisma.TaskEventWhereInput
+  orderBy?: Prisma.TaskEventOrderByWithRelationInput | Prisma.TaskEventOrderByWithRelationInput[]
+  cursor?: Prisma.TaskEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskEventScalarFieldEnum | Prisma.TaskEventScalarFieldEnum[]
+}
+
+/**
+ * User.taskNotifications
+ */
+export type User$taskNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TaskNotification
+   */
+  select?: Prisma.TaskNotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TaskNotification
+   */
+  omit?: Prisma.TaskNotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskNotificationInclude<ExtArgs> | null
+  where?: Prisma.TaskNotificationWhereInput
+  orderBy?: Prisma.TaskNotificationOrderByWithRelationInput | Prisma.TaskNotificationOrderByWithRelationInput[]
+  cursor?: Prisma.TaskNotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskNotificationScalarFieldEnum | Prisma.TaskNotificationScalarFieldEnum[]
+}
+
+/**
+ * User.productivitySettings
+ */
+export type User$productivitySettingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductivitySettings
+   */
+  select?: Prisma.ProductivitySettingsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductivitySettings
+   */
+  omit?: Prisma.ProductivitySettingsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductivitySettingsInclude<ExtArgs> | null
+  where?: Prisma.ProductivitySettingsWhereInput
+}
+
+/**
+ * User.taskReceipts
+ */
+export type User$taskReceiptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TaskCommandReceipt
+   */
+  select?: Prisma.TaskCommandReceiptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TaskCommandReceipt
+   */
+  omit?: Prisma.TaskCommandReceiptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskCommandReceiptInclude<ExtArgs> | null
+  where?: Prisma.TaskCommandReceiptWhereInput
+  orderBy?: Prisma.TaskCommandReceiptOrderByWithRelationInput | Prisma.TaskCommandReceiptOrderByWithRelationInput[]
+  cursor?: Prisma.TaskCommandReceiptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskCommandReceiptScalarFieldEnum | Prisma.TaskCommandReceiptScalarFieldEnum[]
+}
+
+/**
+ * User.calendarAccounts
+ */
+export type User$calendarAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CalendarAccount
+   */
+  select?: Prisma.CalendarAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CalendarAccount
+   */
+  omit?: Prisma.CalendarAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CalendarAccountInclude<ExtArgs> | null
+  where?: Prisma.CalendarAccountWhereInput
+  orderBy?: Prisma.CalendarAccountOrderByWithRelationInput | Prisma.CalendarAccountOrderByWithRelationInput[]
+  cursor?: Prisma.CalendarAccountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CalendarAccountScalarFieldEnum | Prisma.CalendarAccountScalarFieldEnum[]
+}
+
+/**
+ * User.calendarMutations
+ */
+export type User$calendarMutationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CalendarMutation
+   */
+  select?: Prisma.CalendarMutationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CalendarMutation
+   */
+  omit?: Prisma.CalendarMutationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CalendarMutationInclude<ExtArgs> | null
+  where?: Prisma.CalendarMutationWhereInput
+  orderBy?: Prisma.CalendarMutationOrderByWithRelationInput | Prisma.CalendarMutationOrderByWithRelationInput[]
+  cursor?: Prisma.CalendarMutationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CalendarMutationScalarFieldEnum | Prisma.CalendarMutationScalarFieldEnum[]
+}
+
+/**
+ * User.automationRules
+ */
+export type User$automationRulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AutomationRule
+   */
+  select?: Prisma.AutomationRuleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AutomationRule
+   */
+  omit?: Prisma.AutomationRuleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AutomationRuleInclude<ExtArgs> | null
+  where?: Prisma.AutomationRuleWhereInput
+  orderBy?: Prisma.AutomationRuleOrderByWithRelationInput | Prisma.AutomationRuleOrderByWithRelationInput[]
+  cursor?: Prisma.AutomationRuleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AutomationRuleScalarFieldEnum | Prisma.AutomationRuleScalarFieldEnum[]
+}
+
+/**
+ * User.automationRuns
+ */
+export type User$automationRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AutomationRun
+   */
+  select?: Prisma.AutomationRunSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AutomationRun
+   */
+  omit?: Prisma.AutomationRunOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AutomationRunInclude<ExtArgs> | null
+  where?: Prisma.AutomationRunWhereInput
+  orderBy?: Prisma.AutomationRunOrderByWithRelationInput | Prisma.AutomationRunOrderByWithRelationInput[]
+  cursor?: Prisma.AutomationRunWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AutomationRunScalarFieldEnum | Prisma.AutomationRunScalarFieldEnum[]
+}
+
+/**
+ * User.automationEvents
+ */
+export type User$automationEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AutomationEvent
+   */
+  select?: Prisma.AutomationEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AutomationEvent
+   */
+  omit?: Prisma.AutomationEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AutomationEventInclude<ExtArgs> | null
+  where?: Prisma.AutomationEventWhereInput
+  orderBy?: Prisma.AutomationEventOrderByWithRelationInput | Prisma.AutomationEventOrderByWithRelationInput[]
+  cursor?: Prisma.AutomationEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AutomationEventScalarFieldEnum | Prisma.AutomationEventScalarFieldEnum[]
+}
+
+/**
+ * User.automationNotices
+ */
+export type User$automationNoticesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AutomationNotice
+   */
+  select?: Prisma.AutomationNoticeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AutomationNotice
+   */
+  omit?: Prisma.AutomationNoticeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AutomationNoticeInclude<ExtArgs> | null
+  where?: Prisma.AutomationNoticeWhereInput
+  orderBy?: Prisma.AutomationNoticeOrderByWithRelationInput | Prisma.AutomationNoticeOrderByWithRelationInput[]
+  cursor?: Prisma.AutomationNoticeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AutomationNoticeScalarFieldEnum | Prisma.AutomationNoticeScalarFieldEnum[]
+}
+
+/**
+ * User.automationUsage
+ */
+export type User$automationUsageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AutomationUsage
+   */
+  select?: Prisma.AutomationUsageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AutomationUsage
+   */
+  omit?: Prisma.AutomationUsageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AutomationUsageInclude<ExtArgs> | null
+  where?: Prisma.AutomationUsageWhereInput
+  orderBy?: Prisma.AutomationUsageOrderByWithRelationInput | Prisma.AutomationUsageOrderByWithRelationInput[]
+  cursor?: Prisma.AutomationUsageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AutomationUsageScalarFieldEnum | Prisma.AutomationUsageScalarFieldEnum[]
+}
+
+/**
+ * User.chatExecutions
+ */
+export type User$chatExecutionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChatExecution
+   */
+  select?: Prisma.ChatExecutionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChatExecution
+   */
+  omit?: Prisma.ChatExecutionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChatExecutionInclude<ExtArgs> | null
+  where?: Prisma.ChatExecutionWhereInput
+  orderBy?: Prisma.ChatExecutionOrderByWithRelationInput | Prisma.ChatExecutionOrderByWithRelationInput[]
+  cursor?: Prisma.ChatExecutionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChatExecutionScalarFieldEnum | Prisma.ChatExecutionScalarFieldEnum[]
 }
 
 /**

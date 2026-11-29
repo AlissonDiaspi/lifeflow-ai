@@ -182,6 +182,7 @@ export type ConversationWhereInput = {
   title?: Prisma.StringFilter<"Conversation"> | string
   createdAt?: Prisma.DateTimeFilter<"Conversation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Conversation"> | Date | string
+  executions?: Prisma.ChatExecutionListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   messages?: Prisma.ChatMessageListRelationFilter
   approvals?: Prisma.ToolApprovalListRelationFilter
@@ -193,6 +194,7 @@ export type ConversationOrderByWithRelationInput = {
   title?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  executions?: Prisma.ChatExecutionOrderByRelationAggregateInput
   user?: Prisma.UserOrderByWithRelationInput
   messages?: Prisma.ChatMessageOrderByRelationAggregateInput
   approvals?: Prisma.ToolApprovalOrderByRelationAggregateInput
@@ -207,6 +209,7 @@ export type ConversationWhereUniqueInput = Prisma.AtLeast<{
   title?: Prisma.StringFilter<"Conversation"> | string
   createdAt?: Prisma.DateTimeFilter<"Conversation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Conversation"> | Date | string
+  executions?: Prisma.ChatExecutionListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   messages?: Prisma.ChatMessageListRelationFilter
   approvals?: Prisma.ToolApprovalListRelationFilter
@@ -239,6 +242,7 @@ export type ConversationCreateInput = {
   title?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  executions?: Prisma.ChatExecutionCreateNestedManyWithoutConversationInput
   user: Prisma.UserCreateNestedOneWithoutConversationsInput
   messages?: Prisma.ChatMessageCreateNestedManyWithoutConversationInput
   approvals?: Prisma.ToolApprovalCreateNestedManyWithoutConversationInput
@@ -250,6 +254,7 @@ export type ConversationUncheckedCreateInput = {
   title?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  executions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutConversationInput
   messages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutConversationInput
   approvals?: Prisma.ToolApprovalUncheckedCreateNestedManyWithoutConversationInput
 }
@@ -259,6 +264,7 @@ export type ConversationUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  executions?: Prisma.ChatExecutionUpdateManyWithoutConversationNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutConversationsNestedInput
   messages?: Prisma.ChatMessageUpdateManyWithoutConversationNestedInput
   approvals?: Prisma.ToolApprovalUpdateManyWithoutConversationNestedInput
@@ -270,6 +276,7 @@ export type ConversationUncheckedUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  executions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutConversationNestedInput
   messages?: Prisma.ChatMessageUncheckedUpdateManyWithoutConversationNestedInput
   approvals?: Prisma.ToolApprovalUncheckedUpdateManyWithoutConversationNestedInput
 }
@@ -305,6 +312,11 @@ export type ConversationListRelationFilter = {
 
 export type ConversationOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ConversationNullableScalarRelationFilter = {
+  is?: Prisma.ConversationWhereInput | null
+  isNot?: Prisma.ConversationWhereInput | null
 }
 
 export type ConversationCountOrderByAggregateInput = {
@@ -378,6 +390,22 @@ export type ConversationUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.ConversationScalarWhereInput | Prisma.ConversationScalarWhereInput[]
 }
 
+export type ConversationCreateNestedOneWithoutExecutionsInput = {
+  create?: Prisma.XOR<Prisma.ConversationCreateWithoutExecutionsInput, Prisma.ConversationUncheckedCreateWithoutExecutionsInput>
+  connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutExecutionsInput
+  connect?: Prisma.ConversationWhereUniqueInput
+}
+
+export type ConversationUpdateOneWithoutExecutionsNestedInput = {
+  create?: Prisma.XOR<Prisma.ConversationCreateWithoutExecutionsInput, Prisma.ConversationUncheckedCreateWithoutExecutionsInput>
+  connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutExecutionsInput
+  upsert?: Prisma.ConversationUpsertWithoutExecutionsInput
+  disconnect?: Prisma.ConversationWhereInput | boolean
+  delete?: Prisma.ConversationWhereInput | boolean
+  connect?: Prisma.ConversationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ConversationUpdateToOneWithWhereWithoutExecutionsInput, Prisma.ConversationUpdateWithoutExecutionsInput>, Prisma.ConversationUncheckedUpdateWithoutExecutionsInput>
+}
+
 export type ConversationCreateNestedOneWithoutMessagesInput = {
   create?: Prisma.XOR<Prisma.ConversationCreateWithoutMessagesInput, Prisma.ConversationUncheckedCreateWithoutMessagesInput>
   connectOrCreate?: Prisma.ConversationCreateOrConnectWithoutMessagesInput
@@ -411,6 +439,7 @@ export type ConversationCreateWithoutUserInput = {
   title?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  executions?: Prisma.ChatExecutionCreateNestedManyWithoutConversationInput
   messages?: Prisma.ChatMessageCreateNestedManyWithoutConversationInput
   approvals?: Prisma.ToolApprovalCreateNestedManyWithoutConversationInput
 }
@@ -420,6 +449,7 @@ export type ConversationUncheckedCreateWithoutUserInput = {
   title?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  executions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutConversationInput
   messages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutConversationInput
   approvals?: Prisma.ToolApprovalUncheckedCreateNestedManyWithoutConversationInput
 }
@@ -461,11 +491,68 @@ export type ConversationScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Conversation"> | Date | string
 }
 
+export type ConversationCreateWithoutExecutionsInput = {
+  id?: string
+  title?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutConversationsInput
+  messages?: Prisma.ChatMessageCreateNestedManyWithoutConversationInput
+  approvals?: Prisma.ToolApprovalCreateNestedManyWithoutConversationInput
+}
+
+export type ConversationUncheckedCreateWithoutExecutionsInput = {
+  id?: string
+  userId: string
+  title?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  messages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutConversationInput
+  approvals?: Prisma.ToolApprovalUncheckedCreateNestedManyWithoutConversationInput
+}
+
+export type ConversationCreateOrConnectWithoutExecutionsInput = {
+  where: Prisma.ConversationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ConversationCreateWithoutExecutionsInput, Prisma.ConversationUncheckedCreateWithoutExecutionsInput>
+}
+
+export type ConversationUpsertWithoutExecutionsInput = {
+  update: Prisma.XOR<Prisma.ConversationUpdateWithoutExecutionsInput, Prisma.ConversationUncheckedUpdateWithoutExecutionsInput>
+  create: Prisma.XOR<Prisma.ConversationCreateWithoutExecutionsInput, Prisma.ConversationUncheckedCreateWithoutExecutionsInput>
+  where?: Prisma.ConversationWhereInput
+}
+
+export type ConversationUpdateToOneWithWhereWithoutExecutionsInput = {
+  where?: Prisma.ConversationWhereInput
+  data: Prisma.XOR<Prisma.ConversationUpdateWithoutExecutionsInput, Prisma.ConversationUncheckedUpdateWithoutExecutionsInput>
+}
+
+export type ConversationUpdateWithoutExecutionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutConversationsNestedInput
+  messages?: Prisma.ChatMessageUpdateManyWithoutConversationNestedInput
+  approvals?: Prisma.ToolApprovalUpdateManyWithoutConversationNestedInput
+}
+
+export type ConversationUncheckedUpdateWithoutExecutionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  messages?: Prisma.ChatMessageUncheckedUpdateManyWithoutConversationNestedInput
+  approvals?: Prisma.ToolApprovalUncheckedUpdateManyWithoutConversationNestedInput
+}
+
 export type ConversationCreateWithoutMessagesInput = {
   id?: string
   title?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  executions?: Prisma.ChatExecutionCreateNestedManyWithoutConversationInput
   user: Prisma.UserCreateNestedOneWithoutConversationsInput
   approvals?: Prisma.ToolApprovalCreateNestedManyWithoutConversationInput
 }
@@ -476,6 +563,7 @@ export type ConversationUncheckedCreateWithoutMessagesInput = {
   title?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  executions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutConversationInput
   approvals?: Prisma.ToolApprovalUncheckedCreateNestedManyWithoutConversationInput
 }
 
@@ -500,6 +588,7 @@ export type ConversationUpdateWithoutMessagesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  executions?: Prisma.ChatExecutionUpdateManyWithoutConversationNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutConversationsNestedInput
   approvals?: Prisma.ToolApprovalUpdateManyWithoutConversationNestedInput
 }
@@ -510,6 +599,7 @@ export type ConversationUncheckedUpdateWithoutMessagesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  executions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutConversationNestedInput
   approvals?: Prisma.ToolApprovalUncheckedUpdateManyWithoutConversationNestedInput
 }
 
@@ -518,6 +608,7 @@ export type ConversationCreateWithoutApprovalsInput = {
   title?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  executions?: Prisma.ChatExecutionCreateNestedManyWithoutConversationInput
   user: Prisma.UserCreateNestedOneWithoutConversationsInput
   messages?: Prisma.ChatMessageCreateNestedManyWithoutConversationInput
 }
@@ -528,6 +619,7 @@ export type ConversationUncheckedCreateWithoutApprovalsInput = {
   title?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  executions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutConversationInput
   messages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutConversationInput
 }
 
@@ -552,6 +644,7 @@ export type ConversationUpdateWithoutApprovalsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  executions?: Prisma.ChatExecutionUpdateManyWithoutConversationNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutConversationsNestedInput
   messages?: Prisma.ChatMessageUpdateManyWithoutConversationNestedInput
 }
@@ -562,6 +655,7 @@ export type ConversationUncheckedUpdateWithoutApprovalsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  executions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutConversationNestedInput
   messages?: Prisma.ChatMessageUncheckedUpdateManyWithoutConversationNestedInput
 }
 
@@ -577,6 +671,7 @@ export type ConversationUpdateWithoutUserInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  executions?: Prisma.ChatExecutionUpdateManyWithoutConversationNestedInput
   messages?: Prisma.ChatMessageUpdateManyWithoutConversationNestedInput
   approvals?: Prisma.ToolApprovalUpdateManyWithoutConversationNestedInput
 }
@@ -586,6 +681,7 @@ export type ConversationUncheckedUpdateWithoutUserInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  executions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutConversationNestedInput
   messages?: Prisma.ChatMessageUncheckedUpdateManyWithoutConversationNestedInput
   approvals?: Prisma.ToolApprovalUncheckedUpdateManyWithoutConversationNestedInput
 }
@@ -603,11 +699,13 @@ export type ConversationUncheckedUpdateManyWithoutUserInput = {
  */
 
 export type ConversationCountOutputType = {
+  executions: number
   messages: number
   approvals: number
 }
 
 export type ConversationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  executions?: boolean | ConversationCountOutputTypeCountExecutionsArgs
   messages?: boolean | ConversationCountOutputTypeCountMessagesArgs
   approvals?: boolean | ConversationCountOutputTypeCountApprovalsArgs
 }
@@ -620,6 +718,13 @@ export type ConversationCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types
    * Select specific fields to fetch from the ConversationCountOutputType
    */
   select?: Prisma.ConversationCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ConversationCountOutputType without action
+ */
+export type ConversationCountOutputTypeCountExecutionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChatExecutionWhereInput
 }
 
 /**
@@ -643,6 +748,7 @@ export type ConversationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   title?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  executions?: boolean | Prisma.Conversation$executionsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   messages?: boolean | Prisma.Conversation$messagesArgs<ExtArgs>
   approvals?: boolean | Prisma.Conversation$approvalsArgs<ExtArgs>
@@ -677,6 +783,7 @@ export type ConversationSelectScalar = {
 
 export type ConversationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "title" | "createdAt" | "updatedAt", ExtArgs["result"]["conversation"]>
 export type ConversationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  executions?: boolean | Prisma.Conversation$executionsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   messages?: boolean | Prisma.Conversation$messagesArgs<ExtArgs>
   approvals?: boolean | Prisma.Conversation$approvalsArgs<ExtArgs>
@@ -692,6 +799,7 @@ export type ConversationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types
 export type $ConversationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Conversation"
   objects: {
+    executions: Prisma.$ChatExecutionPayload<ExtArgs>[]
     user: Prisma.$UserPayload<ExtArgs>
     messages: Prisma.$ChatMessagePayload<ExtArgs>[]
     approvals: Prisma.$ToolApprovalPayload<ExtArgs>[]
@@ -1096,6 +1204,7 @@ readonly fields: ConversationFieldRefs;
  */
 export interface Prisma__ConversationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  executions<T extends Prisma.Conversation$executionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Conversation$executionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatExecutionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   messages<T extends Prisma.Conversation$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Conversation$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   approvals<T extends Prisma.Conversation$approvalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Conversation$approvalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ToolApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1531,6 +1640,30 @@ export type ConversationDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many Conversations to delete.
    */
   limit?: number
+}
+
+/**
+ * Conversation.executions
+ */
+export type Conversation$executionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChatExecution
+   */
+  select?: Prisma.ChatExecutionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChatExecution
+   */
+  omit?: Prisma.ChatExecutionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChatExecutionInclude<ExtArgs> | null
+  where?: Prisma.ChatExecutionWhereInput
+  orderBy?: Prisma.ChatExecutionOrderByWithRelationInput | Prisma.ChatExecutionOrderByWithRelationInput[]
+  cursor?: Prisma.ChatExecutionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChatExecutionScalarFieldEnum | Prisma.ChatExecutionScalarFieldEnum[]
 }
 
 /**

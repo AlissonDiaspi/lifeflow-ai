@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-11-29T14:47:54.509Z",
+  "testPrefix": "LifeFlow teste fase 8 8a33a5d9",
+  "status": "PASSED",
+  "realGoogleCalendar": false,
+  "realGmailAnalysis": false,
+  "realGemini": true,
+  "maxPlannedGeminiCalls": 1,
+  "emailsRequested": 0,
+  "checks": [
+    {
+      "step": "real_gemini_proposes_rule_without_creating_it",
+      "passed": true,
+      "tool": "automation_create"
+    },
+    {
+      "step": "approved_rule_and_local_receipt",
+      "passed": true
+    },
+    {
+      "step": "same_approval_reuses_atomic_receipt",
+      "passed": true
+    },
+    {
+      "step": "real_checkpoint_recovery_no_new_rule",
+      "passed": true,
+      "controlledFailure": "Only fixture approval status changed after committed receipt; no provider outage simulated"
+    },
+    {
+      "step": "one_gemini_request_for_complete_chat_flow",
+      "passed": true,
+      "geminiCalls": 1
+    }
+  ],
+  "usageBefore": 0,
+  "providerDay": "2026-11-29",
+  "usageAfter": 1,
+  "geminiCallsThisRun": 1,
+  "messagesBefore": 67,
+  "messagesAfter": 67,
+  "fixtureRulesRemaining": 0,
+  "fixtureConversationsRemaining": 0,
+  "fixtureExternalEventsRemaining": 0,
+  "fixtureTasksRemaining": 0,
+  "fixtureCleanedUp": true,
+  "cleanupErrors": [],
+  "applicationEntryPoint": "Owned application services; agent callback uses real internal authenticated HTTP; no login/session fabricated",
+  "fixtureConversationIds": [
+    "dcb70f0b-6e53-4870-aa2f-fb0eacf73dd6"
+  ],
+  "checkpointCleanupVerifiedAt": "2026-11-29T14:58:56.804Z",
+  "fixtureCheckpointRowsRemaining": 0
+}

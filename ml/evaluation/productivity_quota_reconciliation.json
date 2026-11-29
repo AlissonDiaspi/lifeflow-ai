@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-11-28T21:55:42.130881+00:00",
+  "pacificDay": "2026-11-28",
+  "source": "User-provided AI Studio screenshot and explicit confirmation: same project and today, 1/20 RPD; authorize only one attempt",
+  "independentProviderUsageQuery": false,
+  "localReservationsBefore": 20,
+  "providerReportedUsage": 1,
+  "reconciledLocalBaseline": 1,
+  "preservedSnapshotScope": "reconciliation-audit:9cf1d4e8-01e5-430d-b595-1cc58244c32b",
+  "originalUpdatedAt": "2026-11-28T21:32:40.453000",
+  "maximumAdditionalCallsAuthorized": 1,
+  "temporaryRuntimeLimit": 2,
+  "automaticRetry": false,
+  "reason": "Local counter includes all reserved operations and failures; provider display is per model. Exact cause of the discrepancy is not established. Original history is preserved, not erased."
+}

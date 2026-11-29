@@ -1,0 +1,67 @@
+{
+  "timestamp": "2026-11-29T00:00:15.335Z",
+  "realGoogleCalendar": true,
+  "realGemini": true,
+  "maximumPlannedGeminiCalls": 1,
+  "emailsRequested": 0,
+  "checks": [
+    {
+      "step": "real_calendar_connection_and_suggestions",
+      "passed": true,
+      "calendarCount": 5,
+      "selectedOwnerCalendar": true
+    },
+    {
+      "step": "real_gemini_calendar_proposal",
+      "passed": true,
+      "status": "pending_approval",
+      "tool": "calendar_from_task"
+    },
+    {
+      "step": "calendar_preview_without_external_write",
+      "passed": true
+    },
+    {
+      "step": "real_calendar_tool_commit_after_approval",
+      "passed": true
+    },
+    {
+      "step": "real_task_event_time_and_privacy",
+      "passed": true
+    },
+    {
+      "step": "calendar_approved_replay_uses_same_receipt",
+      "passed": true
+    },
+    {
+      "step": "real_calendar_checkpoint_response_recovery",
+      "passed": true
+    },
+    {
+      "step": "one_gemini_request_for_entire_chat_flow",
+      "passed": true,
+      "callsUsed": 1
+    }
+  ],
+  "usageBefore": 2,
+  "syntheticAssistantReply": null,
+  "recoveryFaultInjection": "Only this test approval was marked FAILED after confirmed commit. Real checkpoint response is recovered without repeating the Calendar write.",
+  "status": "PASSED",
+  "fixtureCleanedUp": true,
+  "cleanupErrors": [],
+  "fixtureEventsRemaining": 0,
+  "runId": "37209d4a-a6d6-43b3-af01-75647e4115dd",
+  "testPrefix": "LifeFlow teste fase 7 37209d4a",
+  "mutationIds": [
+    "a89ff611-8d32-4124-9b61-4147eb18f14c",
+    "3837fcee-48c4-4b4f-bb26-06931b131913"
+  ],
+  "fixtureConversationIds": [
+    "f204802e-4dea-4102-8f57-3dba5efc7f89",
+    "c4b526a5-6aa5-4ee7-8d32-dbc7c8e0a61a"
+  ],
+  "temporarySessionRemoved": true,
+  "usageAfter": 3,
+  "geminiCallsThisRun": 1,
+  "monetaryCostUsd": null
+}

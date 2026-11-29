@@ -17,12 +17,17 @@
     "test:integration:gmail": "jest --config test/jest-gmail-integration.cjs --runInBand",
     "test:integration:memory": "jest --config test/jest-memory-integration.cjs --runInBand",
     "test:integration:documents": "jest --config test/jest-documents-integration.cjs --runInBand",
+    "test:integration:tasks": "jest --config test/jest-tasks-integration.cjs --runInBand",
+    "test:integration:calendar": "jest --config test/jest-calendar-integration.cjs --runInBand",
+    "test:integration:automations": "jest --config test/jest-automations-integration.cjs --runInBand",
+    "test:integration:assistant": "jest --config test/jest-assistant-integration.cjs --runInBand",
     "test:watch": "jest --config jest.config.cjs --watch",
     "test:cov": "jest --config jest.config.cjs --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.cjs --runInBand"
   },
   "dependencies": {
+    "@js-temporal/polyfill": "^0.5.1",
     "@nestjs/axios": "^12.0.2",
     "@nestjs/common": "^11.0.1",
     "@nestjs/config": "^12.1.1",

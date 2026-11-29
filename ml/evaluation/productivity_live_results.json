@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-11-28T21:55:44.692Z",
+  "realProvider": true,
+  "syntheticAccount": true,
+  "maximumPlannedProviderCalls": 1,
+  "emailsSent": 0,
+  "checks": [
+    {
+      "step": "real_gemini_natural_language_proposal",
+      "passed": true,
+      "status": "pending_approval",
+      "tool": "task_create"
+    },
+    {
+      "step": "preview_without_mutation",
+      "passed": true
+    },
+    {
+      "step": "approved_real_tool_execution",
+      "passed": true
+    },
+    {
+      "step": "relative_dates_resolved_in_bahia",
+      "passed": true,
+      "timezone": "America/Bahia",
+      "expectedDueAt": "2026-11-29T13:00:00.000Z",
+      "actualDueAt": "2026-11-29T13:00:00.000Z",
+      "expectedRemindAt": "2026-11-29T12:00:00.000Z",
+      "actualRemindAt": "2026-11-29T12:00:00.000Z"
+    },
+    {
+      "step": "receipt_without_second_gemini_request",
+      "passed": true,
+      "callsUsed": 1
+    },
+    {
+      "step": "durable_approved_replay_is_idempotent",
+      "passed": true
+    },
+    {
+      "step": "real_checkpoint_response_recovery",
+      "passed": true
+    }
+  ],
+  "usageBefore": 1,
+  "syntheticAssistantReply": null,
+  "recoveryFaultInjection": "Only this synthetic approval was marked FAILED after a confirmed commit; recovery reads the real LangGraph checkpoint without replaying the mutation.",
+  "status": "PASSED",
+  "fixtureCleanedUp": true,
+  "usageAfter": 2,
+  "providerCallsThisRun": 1,
+  "globalDailyLimit": 20
+}

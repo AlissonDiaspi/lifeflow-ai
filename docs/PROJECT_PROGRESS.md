@@ -1,15 +1,111 @@
 # LifeFlow AI — progresso verificado
 
-Atualizado em 28/11/2026. Fonte: código, migrações, testes executados e autorização da conversa.
+Atualizado em 29/11/2026. Fonte: código, migrações, testes executados e autorização da conversa.
 Nenhum commit, push ou deploy foi realizado.
 
 ## Etapa atual e autorização
 
-**Fases 3 e 4 concluídas conforme seus relatórios. Fase 5 — documentos inteligentes e RAG implementada e validada.**
+**Fases 3 a 9 concluídas conforme seus relatórios. Assistente central homologado com roteamento, SSE interno real, planejamento das quatro fontes, checkpoint e aprovação posterior; uma única chamada Gemini na fase 9.**
 
-O usuário autorizou inicialmente 3.2.5, depois toda a fase 3, e em 28/11 autorizou concluir sua homologação e começar a fase 4 com autonomia para implementar, instalar bibliotecas e testar. Posteriormente autorizou explicitamente a fase 5. O limite de 20 requisições Gemini/dia e a restrição de não enviar e-mails reais foram preservados. Não foram iniciados tarefas, Calendar, frontend ou deploy.
+O usuário autorizou inicialmente 3.2.5, depois toda a fase 3, e em 28/11 autorizou concluir sua homologação e começar a fase 4 com autonomia para implementar, instalar bibliotecas e testar. Posteriormente autorizou explicitamente as fases 5, 6, 7 e, em 29/11, as fases 8 e 9. O limite de 20 requisições Gemini/dia e a restrição de não enviar e-mails reais foram preservados. Frontend, deploy e a fase 10 não foram iniciados.
 
-## Entrega atual — fase 5
+## Entrega atual — fase 9
+
+Decisão sobre os agentes, API, schemas, limites, streaming, recuperação e teste manual: [ASSISTANT.md](ASSISTANT.md).
+
+- Supervisor local no LangGraph, perfis e ferramentas por domínio, executor Gemini compartilhado e rejeição antes da execução para ferramenta fora do perfil. Não foram multiplicadas chamadas de modelo por especialidade. Planejamento diário central agrega Calendar real, tarefas, prazos Gmail previamente analisados e preferências locais; sugere sem escrever e reaproveita o snapshot da agenda.
+- Saídas `central-plan-v1` validadas, fontes/limitações explícitas, falhas parciais sem presumir horários livres, contexto e resultados delimitados. Streaming SSE de progresso real e resposta após commit, sem simular tokens. Trace e logs de metadados, sem prompts/argumentos/credenciais.
+- `requestId` idempotente, resposta atômica com as mensagens, uma execução por conversa e duas por usuário, prazo/lease/fencing, consulta por ID ou chave do cliente e recuperação de checkpoint vinculada ao mesmo pedido sem repetir modelo/ferramentas. Abandono explícito de leitura falha não descarta escrita aprovada nem substitui reconciliação. Aprovações e recibos dos domínios foram preservados; no máximo uma escrita sensível por mensagem, inclusive Gmail.
+- [Homologação real](../ml/evaluation/assistant_live_results.json): modelo selecionou `central_plan`; SSE interno e callback autenticado; quatro fontes, um conflito e duas tarefas temporárias alocadas em horários sem sobreposição. Prazo veio da amostra Gmail real; tarefas e preferência eram fixtures nos serviços reais. Mesmo `requestId` não gerou novo pedido. Falha deliberada somente no estado local da conversa artificial depois do processamento permitiu recuperar o checkpoint PostgreSQL real sem repetir modelo/ferramentas; não se simulou provedor nem indisponibilidade externa.
+- Aplicação separada do plano: proposta pendente sem evento Google antes da aprovação, rejeição sem gravação, aprovação positiva e recibo idempotente. Três eventos privados temporários removidos, sem convidados ou e-mails. Tarefas, preferência, conversas, execuções e checkpoints artificiais removidos; 67 mensagens preservadas. [Auditoria final](../ml/evaluation/assistant_final_checks.json).
+- **Uma requisição Gemini na fase 9**, contador local de 29/11 Pacific de 1 para 2 sob teto temporário de 2, restaurado para 20 após o teste. Sem reconciliação/exclusão de reservas ou chamadas Gemini na auditoria. O contador local não mede usos externos ao LifeFlow.
+- Duas migrações aditivas: `20261129010000_assistant_executions` e `20261129020000_assistant_execution_fencing`; **25 migrações aplicadas**. Sem biblioteca nova, mudança de `.env`, reset, commit, push ou deploy.
+
+| Verificação atual | Resultado |
+| --- | --- |
+| API unitária, 17 suítes | 135 aprovados |
+| Integração Gmail / memória / documentos | 105 / 12 / 23 aprovados |
+| Integração produtividade / Calendar / automações | 34 / 36 / 40 aprovados |
+| Integração assistente, PostgreSQL/HTTP/SSE | 27 aprovados |
+| E2E geral | 2 aprovados |
+| Python e orçamento PostgreSQL | 162 aprovados, 1 opcional ignorado |
+
+**576 testes locais aprovados**, além da homologação real. [Regressão integrada](../ml/evaluation/assistant_integration_tests.json): sete suítes, 277 aprovados. Os testes de falhas/concorrência controladas estão separados do uso real dos provedores. Limites: roteamento heurístico com fallback geral, plano central diário, Gmail local analisado, aplicação em operação separada e disponibilidade sujeita a mudanças; sem carga, operação de vários dias, frontend ou deploy. Nenhuma nova etapa no roteiro; fase 10 aguarda autorização.
+
+## Entrega anterior — fase 8
+
+API, exemplos, limites, operação e teste manual: [AUTOMATIONS.md](AUTOMATIONS.md).
+
+- Regras diárias/semanais com fuso, fila PostgreSQL durável, eventos internos transacionais e condições fechadas. Ações de resumo de e-mails, plano semanal, aviso de conflitos e sugestão de tarefa com aprovação humana própria. Avisos no LifeFlow, sem envio externo.
+- Histórico por execução/tentativa, estados, leases/fencing, limite global e por usuário, idempotência, backoff/retry finito, cancelamento, pausa/retomada, expiração de propostas, retenção e quotas duráveis. Máximo de três tentativas, 45s de leitura e 16 passos lógicos; zero Gemini por rotina.
+- Ferramentas do chat com prévia, hash, aprovação, recibo atômico e recuperação sem segunda chamada do modelo. Versão da fonte e condições são conferidas novamente antes da tarefa; aprovar a regra não aprova seus futuros efeitos.
+- [Homologação real de workers](../ml/evaluation/automation_live_results.json) aprovada: agendamento em background, plano com Calendar real, conflito positivo de eventos privados temporários, evento interno Calendar, reavaliação explícita de prazo Gmail real, decisões positiva/negativa, repetição idempotente e cancelamento. O período do resumo tinha zero e-mails importantes; nenhum destaque foi inventado. Não se alegou observar a chegada de e-mail novo. Zero Gemini nessa rodada.
+- [Tentativa inicial preservada](../ml/evaluation/automation_live_attempt1.json): consulta Calendar indisponível no processo da API iniciado em ambiente de rede restrito, com limpeza concluída. Após reinício da API com acesso ao Google, a validação passou. Falhas tipadas são preservadas para distinguir retry e permissão; nenhuma falha foi atribuída ao Gemini sem evidência.
+- [Chat Gemini real](../ml/evaluation/automation_chat_live_results.json) aprovado com **uma requisição** em toda a fase 8: proposta, aprovação, recibo e recuperação de checkpoint sem duplicação. Falha de recuperação injetada somente no status da aprovação artificial após commit, sem simular o provedor. Contador local de 29/11 Pacific de 0 para 1, sob teto temporário de 1; nenhuma reconciliação ou exclusão de histórico de reservas.
+- Migração aditiva `20261129000000_automations`; 23 migrações aplicadas, nenhuma biblioteca nova. Eventos, tarefa, regras e conversas temporários removidos; 67 mensagens reais preservadas. [Auditoria final](../ml/evaluation/automation_final_checks.json). Sem alteração de `.env`, reset, commit, push ou deploy.
+
+| Verificação atual | Resultado |
+| --- | --- |
+| API unitária, 17 suítes | 135 aprovados |
+| Integração Gmail / memória / documentos | 105 / 12 / 23 aprovados |
+| Integração produtividade / Calendar | 34 / 36 aprovados |
+| Integração automações | 40 aprovados |
+| E2E geral | 2 aprovados |
+| Python e orçamento PostgreSQL | 137 aprovados, 1 opcional ignorado |
+
+**524 testes locais aprovados**, além das homologações reais. As falhas e os mecanismos de recuperação controlados estão separados da validação dos provedores reais. Limites: quatro ações fechadas, avisos internos, Gmail previamente sincronizado/analisado, mudanças externas Calendar observadas no sync ou na consulta agendada; sem webhook, carga ou operação de vários dias. Nenhuma nova etapa no roadmap; fase 9 aguarda autorização.
+
+## Entrega anterior — fase 7
+
+API, limites, arquivos, operação e teste manual: [CALENDAR.md](CALENDAR.md).
+
+- OAuth Calendar separado do Gmail, PKCE/state consumível, tokens criptografados, escopos mínimos, refresh, desconexão local protegida e callback reutilizado por namespace. O usuário conectou a conta e ativou Calendar API após erro real `CALENDAR_API_DISABLED`; [primeira falha](../ml/evaluation/calendar_connection_attempt1.json) e [validação posterior](../ml/evaluation/calendar_connection_results.json) preservadas.
+- Cinco calendários consultados; principal selecionado. Consulta ao vivo, cache de mestres/exceções, sincronização inicial/incremental, tokens/páginas duráveis, leases/fencing, recuperação 410, retries limitados, perda de permissão e cancelamentos.
+- Propostas e aprovação para toda escrita, outbox com ID Google determinístico, ETag/If-Match, recibos, repetição sem nova escrita e reconciliação conservadora de resultado incerto. Sem convidados, convites ou lembretes por e-mail; eventos novos privados e popup apenas.
+- Conflitos e sugestões reais, eventos recorrentes, instâncias/séries com escopo explícito, dia inteiro/fuso, integração de tarefas/Gmail e planner que respeita agenda e evita duplicar tarefa já agendada.
+- [Homologação real REST/worker](../ml/evaluation/calendar_live_results.json) aprovada com zero Gemini. [Chat real](../ml/evaluation/calendar_chat_live_results.json) aprovado com **uma chamada Gemini**: proposta `calendar_from_task`, aprovação, gravação/conferência no Google, recibo idempotente e recuperação do checkpoint. [Logs reais](../ml/evaluation/calendar_chat_execution.json). A falha de recuperação foi injetada apenas no status da aprovação de teste após commit; não se simulou Gemini ou alegou falha externa.
+- Todos os eventos/tarefas/conversas temporários removidos. Sessão de teste revogada e arquivo de tokens apagado; conta Calendar permanece conectada. Nenhuma solicitação de envio de e-mail. Cota local reconciliada da fase 6 passou de **2 para 3**; teto temporário de 3 limitou a homologação a uma chamada e foi restaurado para 20. Sem nova reconciliação ou apagamento do histórico de reservas.
+- Migração aditiva `20261128040000_google_calendar` aplicada; 22 migrações atuais. Nenhuma biblioteca nova, reset, mudança de `.env`, commit, push ou deploy.
+- [Auditoria final real](../ml/evaluation/calendar_final_checks.json): zero eventos de teste ativos no Google e zero fixtures ou escritas incertas locais; 67 mensagens Gmail preservadas, contador local em 3 e serviços saudáveis. Sem chamada Gemini durante a auditoria.
+
+| Verificação atual | Resultado |
+| --- | --- |
+| API unitária, 16 suítes | 128 aprovados |
+| Integração Gmail | 105 aprovados |
+| Integração memória | 12 aprovados |
+| Integração documentos | 23 aprovados |
+| Integração produtividade | 34 aprovados |
+| Integração Calendar | 36 aprovados |
+| E2E geral | 2 aprovados |
+| Python e orçamento PostgreSQL | 124 aprovados, 1 opcional ignorado |
+
+**464 testes locais aprovados**, além das homologações reais. Limites: amostra pequena, calendário principal na gravação real, sem convidados, séries verificam conflito apenas na primeira ocorrência, sem reserva atômica de disponibilidade, sem polling global ou automações da fase 8. Verificação pública OAuth, carga, frontend e deploy não executados. Leia [CALENDAR.md](CALENDAR.md) antes de repetir avaliadores que gravam eventos ou usam Gemini.
+
+## Entrega anterior — fase 6
+
+Relatório completo, API, limites e validação: [TASKS.md](TASKS.md).
+
+- Tarefas com CRUD, prioridades, categorias, status, subtarefas, prazos e versões; regras diárias/semanais/mensais, rotinas, lembretes internos, planejamento diário/semanal determinístico e histórico mínimo.
+- Fontes Gmail/documentos/memórias/conversas com ownership, proveniência, deduplicação, privacidade e validação da versão atual. Calendário explicitamente indisponível até a fase 7.
+- Ferramentas do agente, contexto de relógio/fuso autenticado, prévias e aprovação vinculadas por hash; mutações e recibos atômicos e idempotentes; renderização local sem segunda chamada Gemini.
+- [Homologação da API/worker reais](../ml/evaluation/productivity_worker_results.json) aprovada, zero Gemini. A tentativa inicial de polling encontrou HTTP 429 local; o limite indevido de autenticação nas novas rotas foi corrigido, mantendo o limite geral. [Falha inicial preservada](../ml/evaluation/productivity_worker_attempt1.json).
+- A [primeira tentativa Gemini](../ml/evaluation/productivity_live_attempt1.json), que retornou texto sem ferramenta, foi preservada. Após esclarecer o prompt, a [revalidação real](../ml/evaluation/productivity_live_results.json) **passou**: proposta, prévia sem escrita, aprovação, criação com datas relativas corretas em Bahia, recibo idempotente e recuperação do checkpoint PostgreSQL. [Logs reais](../ml/evaluation/productivity_chat_execution.json). A recuperação incluiu falha deliberada apenas no estado da aprovação artificial após commit, sem simular Gemini ou alegar falha externa.
+- **Uma chamada nesta retomada; duas chamadas ao todo na fase 6.** O usuário confirmou painel do mesmo projeto com consumo de hoje em 1/20 e autorizou uma tentativa. A [reconciliação](../ml/evaluation/productivity_quota_reconciliation.json) preservou as 20 reservas anteriores e usou baseline informado de 1 sob teto temporário de 2, terminando em 2. Não se apagou histórico nem se confirmou um reset pelo provedor; a diferença entre painel e reservas não tem causa comprovada. Fixtures e tarefa temporária ligada ao Gmail removidas; mensagens reais preservadas. Zero e-mails enviados.
+- Migração aditiva `20261128030000_productivity` aplicada; 21 migrações atuais. Biblioteca Temporal adicionada ao projeto. Sem reset, mudança de `.env`, commit, push ou deploy.
+
+| Verificação atual | Resultado |
+| --- | --- |
+| API unitária, 15 suítes | 123 aprovados |
+| Integração Gmail | 105 aprovados |
+| Integração memória | 12 aprovados |
+| Integração documentos | 23 aprovados |
+| Integração produtividade | 34 aprovados |
+| E2E geral | 2 aprovados |
+| FastAPI e orçamento PostgreSQL | 99 aprovados, 1 ignorado |
+
+**398 testes locais aprovados naquela entrega**, além de sua homologação real. A fase 7 foi autorizada e concluída posteriormente, conforme a seção atual.
+
+## Entrega anterior — fase 5
 
 Relatório completo, API, arquivos, decisões e validação manual: [DOCUMENTS.md](DOCUMENTS.md).
 
@@ -32,7 +128,7 @@ Relatório completo, API, arquivos, decisões e validação manual: [DOCUMENTS.m
 | E2E geral | 2 aprovados |
 | FastAPI, parsers e orçamento PostgreSQL | 71 aprovados, 1 ignorado |
 
-**Total atual: 330 aprovados, zero reprovados e um ignorado.** TypeScript, build, lint da fase 5 e Prisma foram verificados. As pendências de lint global preexistentes continuam registradas na seção histórica. Limites: armazenamento local, ausência de OCR, amostra de avaliação pequena, análise generativa parcial declarada e nenhum teste de carga. A fase 6 não foi iniciada.
+**Total daquela entrega: 330 aprovados, zero reprovados e um ignorado.** TypeScript, build, lint da fase 5 e Prisma foram verificados. As pendências de lint global preexistentes continuam registradas na seção histórica. Limites: armazenamento local, ausência de OCR, amostra de avaliação pequena, análise generativa parcial declarada e nenhum teste de carga. A fase 6 foi iniciada posteriormente conforme a seção atual.
 
 **Evidências atuais:** [homologação Gmail real](GMAIL_REAL_HOMOLOGATION.md), [fase 4 e validação manual](MEMORY.md), [relatório Gmail](../ml/evaluation/phase3_real_homologation.json), [avaliação real de memória](../ml/evaluation/memory_live_results.json). Os resultados históricos abaixo estão identificados como a rodada inicial de 27/11; não substituem esta homologação.
 
@@ -184,12 +280,12 @@ Auditoria final: 20 mensagens e 16 threads reais permanecem no banco; zero jobs 
 
 ## Próxima etapa do roadmap
 
-**Etapa 6: tarefas, produtividade e rotinas.** Não iniciada. A fase 5 está descrita em [DOCUMENTS.md](DOCUMENTS.md).
+A **etapa 7 está concluída**, incluindo homologação Calendar/Gemini real. A próxima etapa é **8: automações e agentes proativos**, ainda não iniciada e dependente de autorização. Não foi criado um novo estágio para a homologação.
 
-| Etapa futura | Escopo |
+| Etapa | Escopo |
 | --- | --- |
-| 6 | Tarefas, produtividade e rotinas |
-| 7 | Google Calendar |
+| 6 | Tarefas, produtividade e rotinas — concluída, incluindo homologação real |
+| 7 | Google Calendar — concluída, incluindo homologação real |
 | 8 | Automações e agentes proativos |
 | 9 | Consolidação da orquestração e assistente central |
 | 10 | ML/NLP e avaliação ampliada |

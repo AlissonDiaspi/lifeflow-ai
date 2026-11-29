@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-11-29T00:00:20.842808+00:00",
+  "evidenceSource": "Actual AI-service structured logs during the successful Calendar and Gemini homologation",
+  "executionId": "c480bbba-6989-4462-b387-ce829e6538a2",
+  "realProvider": true,
+  "events": [
+    {"event":"agent.started","message_count":1},
+    {"event":"agent.tool_requested","tool_names":["calendar_from_task"],"tool_count":1,"duration_ms":2821.07},
+    {"event":"agent.approval_pending","duration_ms":2874.14},
+    {"event":"agent.approval_granted","tool_name":"calendar_from_task"},
+    {"event":"agent.tool_executed","tool_name":"calendar_from_task","status":"success","duration_ms":945.38},
+    {"event":"agent.approval_resumed","approved":true,"status":"completed","duration_ms":973.61},
+    {"event":"agent.response_recovered","duration_ms":16.69}
+  ],
+  "internalHttpStatuses":[200,200,200],
+  "geminiCalls":1,
+  "realGoogleCalendarWriteConfirmed":true,
+  "recoveryFaultInjection":"Only the test approval status was marked FAILED after a confirmed Calendar commit. Recovery read the actual stored checkpoint without replaying the write or calling Gemini.",
+  "fixtureCleanedUp":true,
+  "temporarySessionRemoved":true
+}

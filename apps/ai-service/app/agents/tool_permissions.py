@@ -1,6 +1,9 @@
 
 from dataclasses import dataclass
 from enum import Enum
+from app.agents.productivity_agent import PRODUCTIVITY_READS,PRODUCTIVITY_WRITES
+from app.agents.calendar_agent import CALENDAR_READS,CALENDAR_WRITES
+from app.agents.automation_tools import AUTOMATION_READS, AUTOMATION_WRITES
 
 
 class ToolPermission(str, Enum):
@@ -16,6 +19,14 @@ class ToolPolicy:
 
 
 TOOL_POLICIES = {
+    'central_plan': ToolPolicy(permission=ToolPermission.READ, requires_approval=False),
+    'memory_recall': ToolPolicy(permission=ToolPermission.READ, requires_approval=False),
+    **{name:ToolPolicy(permission=ToolPermission.READ,requires_approval=False) for name in AUTOMATION_READS},
+    **{name:ToolPolicy(permission=ToolPermission.WRITE,requires_approval=True) for name in AUTOMATION_WRITES},
+    **{name:ToolPolicy(permission=ToolPermission.READ,requires_approval=False) for name in CALENDAR_READS},
+    **{name:ToolPolicy(permission=ToolPermission.WRITE,requires_approval=True) for name in CALENDAR_WRITES},
+    **{name:ToolPolicy(permission=ToolPermission.READ,requires_approval=False) for name in PRODUCTIVITY_READS},
+    **{name:ToolPolicy(permission=ToolPermission.WRITE,requires_approval=True) for name in PRODUCTIVITY_WRITES},
     **{name:ToolPolicy(permission=ToolPermission.READ,requires_approval=False) for name in ['document_list','document_search','document_read']},
     **{name: ToolPolicy(permission=ToolPermission.READ, requires_approval=False) for name in [
         "gmail_accounts","gmail_search","gmail_read","gmail_thread","gmail_pending","gmail_priorities","gmail_draft_reply","gmail_drafts",

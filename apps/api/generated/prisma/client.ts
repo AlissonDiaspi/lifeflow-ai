@@ -55,6 +55,81 @@ export type GeminiDailyUsage = Prisma.GeminiDailyUsageModel
  */
 export type User = Prisma.UserModel
 /**
+ * Model AutomationRule
+ *
+ */
+export type AutomationRule = Prisma.AutomationRuleModel
+/**
+ * Model AutomationEvent
+ *
+ */
+export type AutomationEvent = Prisma.AutomationEventModel
+/**
+ * Model AutomationRun
+ *
+ */
+export type AutomationRun = Prisma.AutomationRunModel
+/**
+ * Model AutomationAttempt
+ *
+ */
+export type AutomationAttempt = Prisma.AutomationAttemptModel
+/**
+ * Model AutomationNotice
+ *
+ */
+export type AutomationNotice = Prisma.AutomationNoticeModel
+/**
+ * Model AutomationUsage
+ *
+ */
+export type AutomationUsage = Prisma.AutomationUsageModel
+/**
+ * Model ChatExecution
+ *
+ */
+export type ChatExecution = Prisma.ChatExecutionModel
+/**
+ * Model TaskCategory
+ *
+ */
+export type TaskCategory = Prisma.TaskCategoryModel
+/**
+ * Model Task
+ *
+ */
+export type Task = Prisma.TaskModel
+/**
+ * Model TaskSeries
+ *
+ */
+export type TaskSeries = Prisma.TaskSeriesModel
+/**
+ * Model Routine
+ *
+ */
+export type Routine = Prisma.RoutineModel
+/**
+ * Model TaskEvent
+ *
+ */
+export type TaskEvent = Prisma.TaskEventModel
+/**
+ * Model TaskNotification
+ *
+ */
+export type TaskNotification = Prisma.TaskNotificationModel
+/**
+ * Model ProductivitySettings
+ *
+ */
+export type ProductivitySettings = Prisma.ProductivitySettingsModel
+/**
+ * Model TaskCommandReceipt
+ *
+ */
+export type TaskCommandReceipt = Prisma.TaskCommandReceiptModel
+/**
  * Model Document
  *
  */
@@ -104,6 +179,31 @@ export type ChatMessage = Prisma.ChatMessageModel
  *
  */
 export type ToolApproval = Prisma.ToolApprovalModel
+/**
+ * Model CalendarAccount
+ *
+ */
+export type CalendarAccount = Prisma.CalendarAccountModel
+/**
+ * Model CalendarOAuthState
+ *
+ */
+export type CalendarOAuthState = Prisma.CalendarOAuthStateModel
+/**
+ * Model CalendarCollection
+ *
+ */
+export type CalendarCollection = Prisma.CalendarCollectionModel
+/**
+ * Model CalendarEvent
+ *
+ */
+export type CalendarEvent = Prisma.CalendarEventModel
+/**
+ * Model CalendarMutation
+ *
+ */
+export type CalendarMutation = Prisma.CalendarMutationModel
 /**
  * Model GmailAccount
  *

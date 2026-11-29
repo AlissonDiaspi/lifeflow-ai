@@ -11,27 +11,51 @@ from app.agents.tool_permissions import (
     get_tool_policy,
     requires_tool_approval,
 )
-from app.agents.tools import TOOLS_BY_NAME
+from app.agents.tools import TOOLS_BY_NAME, AGENT_TOOLS
 from app.core.observability import (
     log_agent_event,
     monotonic_ms,
 )
 from app.schemas.chat import ChatMessage
 from app.services.llm_service import llm_service
+from app.agents.productivity_agent import PRODUCTIVITY_WRITES,uses_receipt,receipt_response
+from app.agents.calendar_agent import CALENDAR_WRITES,CALENDAR_READS,uses_calendar_receipt,calendar_receipt
+from app.agents.automation_tools import AUTOMATION_WRITES, uses_automation_receipt, automation_receipt
+from app.agents.supervisor import dispatch, route_context
+from app.agents.planning_tools import planning_receipt
 
 
 MAX_TOOL_CALLS = 3
 TOOL_TIMEOUT_SECONDS = 10
 
 
+def supervisor_node(state: AgentState):
+    routing = dispatch(state['messages'], {t.name for t in AGENT_TOOLS})
+    log_agent_event('agent.routed', state['execution_id'], route=routing['route'], specialists=routing['specialists'], tool_count=len(routing['tools']), reason=routing['reason'])
+    return {'routing': routing, 'structured_output': None}
+
 async def reason_node(state: AgentState):
     started_at = monotonic_ms()
-    result = await gemini_agent.generate(state["messages"])
+    token = route_context.set(state.get('routing'))
+    try:
+        result = await gemini_agent.generate(state["messages"])
+    finally:
+        route_context.reset(token)
 
     duration = round(monotonic_ms() - started_at, 2)
 
     if result["type"] == "tool_calls":
         calls = result["calls"]
+        if any(not isinstance(c.get('args'), dict) or len(json.dumps(c['args'], ensure_ascii=False)) > 16000 for c in calls):
+            return {'tool_calls': [], 'tool_results': [], 'approved_tools': [], 'final_response': 'Argumentos de ferramenta excedem os limites. Nenhuma ação foi executada.'}
+        if any(c.get('name') not in state.get('routing', {}).get('tools', list(TOOLS_BY_NAME)) for c in calls):
+            return {'tool_calls': [], 'tool_results': [], 'approved_tools': [], 'final_response': 'A ferramenta solicitada não pertence à especialidade selecionada. Especifique a operação e a fonte desejadas. Nenhuma ação foi executada.'}
+        if any(c.get('name') == 'central_plan' for c in calls) and len(calls) != 1:
+            return {'tool_calls': [], 'tool_results': [], 'approved_tools': [], 'final_response': 'Solicite o planejamento separadamente de alterações. Nenhuma ação foi executada.'}
+
+        # A capability identifies exactly one persisted approval. Never partially execute a multi-write proposal.
+        if sum(requires_tool_approval(c['name']) for c in calls)>1:
+            return {'tool_calls':[],'tool_results':[],'approved_tools':[],'final_response':'Envie uma alteração por mensagem para revisar e aprovar cada operação. Nenhuma ação foi executada.'}
 
         log_agent_event(
             event="agent.tool_requested",
@@ -180,9 +204,12 @@ async def execute_tools_node(state: AgentState):
         try:
             result = await asyncio.wait_for(
                 selected_tool.ainvoke(args),
-                timeout=TOOL_TIMEOUT_SECONDS,
+                timeout=25 if name in CALENDAR_WRITES|CALENDAR_READS or name == 'central_plan' else TOOL_TIMEOUT_SECONDS,
             )
             status = "success"
+            if len(str(result)) > 64000:
+                result = 'Resultado excede o limite; refine a consulta.'
+                status = 'result_limit'
 
         except TimeoutError:
             result = "Tempo limite da ferramenta excedido."
@@ -214,24 +241,41 @@ async def execute_tools_node(state: AgentState):
 
 async def respond_node(state: AgentState):
     started_at = monotonic_ms()
+    planned = planning_receipt(state['tool_results'])
+    if planned is not None:
+        structured = None
+        if state['tool_results'][0].get('status') == 'success':
+            try:
+                structured = json.loads(state['tool_results'][0]['result'])
+                if state['tool_results'][0]['name'] == 'central_plan':
+                    from app.schemas.planning import PlanningEnvelope
+                    structured = PlanningEnvelope.model_validate(structured).model_dump(mode='json')
+            except (ValueError, TypeError, KeyError):
+                structured = None
+                planned = 'Resposta estruturada inválida. Nenhuma alteração foi confirmada.'
+        return {'final_response': planned, 'structured_output': structured}
+    if uses_automation_receipt(state['tool_results']):
+        return {'final_response':automation_receipt(state['tool_results'])}
+    if uses_calendar_receipt(state['tool_results']):
+        return {'final_response':calendar_receipt(state['tool_results'])}
+    if uses_receipt(state['tool_results']):
+        return {'final_response':receipt_response(state['tool_results'])}
 
-    messages = [
-        ChatMessage(
-            role=message["role"],
-            content=message["content"],
-        )
-        for message in state["messages"]
-    ]
+    bounded_results = [{**result, 'result':str(result.get('result',''))[:4000], 'truncated':len(str(result.get('result',''))) > 4000} for result in state['tool_results']]
+    tool_context = json.dumps(bounded_results, ensure_ascii=False)
+    while len(tool_context) > 16000:
+        for result in bounded_results:
+            result['result'] = result['result'][:len(result['result'])//2]
+            result['truncated'] = True
+        tool_context = json.dumps(bounded_results, ensure_ascii=False)
+    messages = []
 
     messages.append(
         ChatMessage(
             role="user",
             content=(
                 "Resultados das ferramentas:\n"
-                + json.dumps(
-                    state["tool_results"],
-                    ensure_ascii=False,
-                )
+                + tool_context
                 + "\nResponda à solicitação original "
                   "usando esses resultados. "
                   "Não execute outras ferramentas. "
@@ -242,6 +286,14 @@ async def respond_node(state: AgentState):
             ),
         )
     )
+    tool_message = messages.pop()
+    remaining = 40000-len(tool_message.content)
+    for message in reversed(state['messages'][-19:]):
+        if remaining <= 0: break
+        content = message['content'][-remaining:]
+        messages.append(ChatMessage(role=message['role'], content=content))
+        remaining -= len(content)
+    messages.reverse(); messages.append(tool_message)
 
     reply = await llm_service.generate(messages)
 
@@ -266,13 +318,15 @@ def route_after_reason(state: AgentState):
 
 
 builder = StateGraph(AgentState)
+builder.add_node('supervisor', supervisor_node)
 
 builder.add_node("reason", reason_node)
 builder.add_node("approval_gate", approval_gate_node)
 builder.add_node("execute_tools", execute_tools_node)
 builder.add_node("respond", respond_node)
 
-builder.set_entry_point("reason")
+builder.set_entry_point('supervisor')
+builder.add_edge('supervisor', 'reason')
 
 builder.add_conditional_edges(
     "reason",

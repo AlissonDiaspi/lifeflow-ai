@@ -42,6 +42,7 @@ export type ToolApprovalMinAggregateOutputType = {
   toolIndex: number | null
   status: $Enums.ApprovalStatus | null
   decisionApproved: boolean | null
+  operationHash: string | null
   createdAt: Date | null
   updatedAt: Date | null
   decidedAt: Date | null
@@ -55,6 +56,7 @@ export type ToolApprovalMaxAggregateOutputType = {
   toolIndex: number | null
   status: $Enums.ApprovalStatus | null
   decisionApproved: boolean | null
+  operationHash: string | null
   createdAt: Date | null
   updatedAt: Date | null
   decidedAt: Date | null
@@ -69,6 +71,7 @@ export type ToolApprovalCountAggregateOutputType = {
   toolIndex: number
   status: number
   decisionApproved: number
+  operationHash: number
   createdAt: number
   updatedAt: number
   decidedAt: number
@@ -92,6 +95,7 @@ export type ToolApprovalMinAggregateInputType = {
   toolIndex?: true
   status?: true
   decisionApproved?: true
+  operationHash?: true
   createdAt?: true
   updatedAt?: true
   decidedAt?: true
@@ -105,6 +109,7 @@ export type ToolApprovalMaxAggregateInputType = {
   toolIndex?: true
   status?: true
   decisionApproved?: true
+  operationHash?: true
   createdAt?: true
   updatedAt?: true
   decidedAt?: true
@@ -119,6 +124,7 @@ export type ToolApprovalCountAggregateInputType = {
   toolIndex?: true
   status?: true
   decisionApproved?: true
+  operationHash?: true
   createdAt?: true
   updatedAt?: true
   decidedAt?: true
@@ -220,6 +226,7 @@ export type ToolApprovalGroupByOutputType = {
   toolIndex: number
   status: $Enums.ApprovalStatus
   decisionApproved: boolean | null
+  operationHash: string | null
   createdAt: Date
   updatedAt: Date
   decidedAt: Date | null
@@ -257,9 +264,12 @@ export type ToolApprovalWhereInput = {
   toolIndex?: Prisma.IntFilter<"ToolApproval"> | number
   status?: Prisma.EnumApprovalStatusFilter<"ToolApproval"> | $Enums.ApprovalStatus
   decisionApproved?: Prisma.BoolNullableFilter<"ToolApproval"> | boolean | null
+  operationHash?: Prisma.StringNullableFilter<"ToolApproval"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ToolApproval"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ToolApproval"> | Date | string
   decidedAt?: Prisma.DateTimeNullableFilter<"ToolApproval"> | Date | string | null
+  taskReceipt?: Prisma.XOR<Prisma.TaskCommandReceiptNullableScalarRelationFilter, Prisma.TaskCommandReceiptWhereInput> | null
+  calendarMutation?: Prisma.XOR<Prisma.CalendarMutationNullableScalarRelationFilter, Prisma.CalendarMutationWhereInput> | null
   conversation?: Prisma.XOR<Prisma.ConversationScalarRelationFilter, Prisma.ConversationWhereInput>
 }
 
@@ -272,9 +282,12 @@ export type ToolApprovalOrderByWithRelationInput = {
   toolIndex?: Prisma.SortOrder
   status?: Prisma.SortOrder
   decisionApproved?: Prisma.SortOrderInput | Prisma.SortOrder
+  operationHash?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   decidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  taskReceipt?: Prisma.TaskCommandReceiptOrderByWithRelationInput
+  calendarMutation?: Prisma.CalendarMutationOrderByWithRelationInput
   conversation?: Prisma.ConversationOrderByWithRelationInput
 }
 
@@ -290,9 +303,12 @@ export type ToolApprovalWhereUniqueInput = Prisma.AtLeast<{
   toolIndex?: Prisma.IntFilter<"ToolApproval"> | number
   status?: Prisma.EnumApprovalStatusFilter<"ToolApproval"> | $Enums.ApprovalStatus
   decisionApproved?: Prisma.BoolNullableFilter<"ToolApproval"> | boolean | null
+  operationHash?: Prisma.StringNullableFilter<"ToolApproval"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ToolApproval"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ToolApproval"> | Date | string
   decidedAt?: Prisma.DateTimeNullableFilter<"ToolApproval"> | Date | string | null
+  taskReceipt?: Prisma.XOR<Prisma.TaskCommandReceiptNullableScalarRelationFilter, Prisma.TaskCommandReceiptWhereInput> | null
+  calendarMutation?: Prisma.XOR<Prisma.CalendarMutationNullableScalarRelationFilter, Prisma.CalendarMutationWhereInput> | null
   conversation?: Prisma.XOR<Prisma.ConversationScalarRelationFilter, Prisma.ConversationWhereInput>
 }, "id" | "interruptId">
 
@@ -305,6 +321,7 @@ export type ToolApprovalOrderByWithAggregationInput = {
   toolIndex?: Prisma.SortOrder
   status?: Prisma.SortOrder
   decisionApproved?: Prisma.SortOrderInput | Prisma.SortOrder
+  operationHash?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   decidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -327,6 +344,7 @@ export type ToolApprovalScalarWhereWithAggregatesInput = {
   toolIndex?: Prisma.IntWithAggregatesFilter<"ToolApproval"> | number
   status?: Prisma.EnumApprovalStatusWithAggregatesFilter<"ToolApproval"> | $Enums.ApprovalStatus
   decisionApproved?: Prisma.BoolNullableWithAggregatesFilter<"ToolApproval"> | boolean | null
+  operationHash?: Prisma.StringNullableWithAggregatesFilter<"ToolApproval"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ToolApproval"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ToolApproval"> | Date | string
   decidedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ToolApproval"> | Date | string | null
@@ -340,9 +358,12 @@ export type ToolApprovalCreateInput = {
   toolIndex: number
   status?: $Enums.ApprovalStatus
   decisionApproved?: boolean | null
+  operationHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   decidedAt?: Date | string | null
+  taskReceipt?: Prisma.TaskCommandReceiptCreateNestedOneWithoutApprovalInput
+  calendarMutation?: Prisma.CalendarMutationCreateNestedOneWithoutApprovalInput
   conversation: Prisma.ConversationCreateNestedOneWithoutApprovalsInput
 }
 
@@ -355,9 +376,12 @@ export type ToolApprovalUncheckedCreateInput = {
   toolIndex: number
   status?: $Enums.ApprovalStatus
   decisionApproved?: boolean | null
+  operationHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   decidedAt?: Date | string | null
+  taskReceipt?: Prisma.TaskCommandReceiptUncheckedCreateNestedOneWithoutApprovalInput
+  calendarMutation?: Prisma.CalendarMutationUncheckedCreateNestedOneWithoutApprovalInput
 }
 
 export type ToolApprovalUpdateInput = {
@@ -368,9 +392,12 @@ export type ToolApprovalUpdateInput = {
   toolIndex?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   decisionApproved?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  operationHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  taskReceipt?: Prisma.TaskCommandReceiptUpdateOneWithoutApprovalNestedInput
+  calendarMutation?: Prisma.CalendarMutationUpdateOneWithoutApprovalNestedInput
   conversation?: Prisma.ConversationUpdateOneRequiredWithoutApprovalsNestedInput
 }
 
@@ -383,9 +410,12 @@ export type ToolApprovalUncheckedUpdateInput = {
   toolIndex?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   decisionApproved?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  operationHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  taskReceipt?: Prisma.TaskCommandReceiptUncheckedUpdateOneWithoutApprovalNestedInput
+  calendarMutation?: Prisma.CalendarMutationUncheckedUpdateOneWithoutApprovalNestedInput
 }
 
 export type ToolApprovalCreateManyInput = {
@@ -397,6 +427,7 @@ export type ToolApprovalCreateManyInput = {
   toolIndex: number
   status?: $Enums.ApprovalStatus
   decisionApproved?: boolean | null
+  operationHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   decidedAt?: Date | string | null
@@ -410,6 +441,7 @@ export type ToolApprovalUpdateManyMutationInput = {
   toolIndex?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   decisionApproved?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  operationHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -424,9 +456,15 @@ export type ToolApprovalUncheckedUpdateManyInput = {
   toolIndex?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   decisionApproved?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  operationHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type ToolApprovalScalarRelationFilter = {
+  is?: Prisma.ToolApprovalWhereInput
+  isNot?: Prisma.ToolApprovalWhereInput
 }
 
 export type ToolApprovalListRelationFilter = {
@@ -448,6 +486,7 @@ export type ToolApprovalCountOrderByAggregateInput = {
   toolIndex?: Prisma.SortOrder
   status?: Prisma.SortOrder
   decisionApproved?: Prisma.SortOrder
+  operationHash?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   decidedAt?: Prisma.SortOrder
@@ -465,6 +504,7 @@ export type ToolApprovalMaxOrderByAggregateInput = {
   toolIndex?: Prisma.SortOrder
   status?: Prisma.SortOrder
   decisionApproved?: Prisma.SortOrder
+  operationHash?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   decidedAt?: Prisma.SortOrder
@@ -478,6 +518,7 @@ export type ToolApprovalMinOrderByAggregateInput = {
   toolIndex?: Prisma.SortOrder
   status?: Prisma.SortOrder
   decisionApproved?: Prisma.SortOrder
+  operationHash?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   decidedAt?: Prisma.SortOrder
@@ -485,6 +526,20 @@ export type ToolApprovalMinOrderByAggregateInput = {
 
 export type ToolApprovalSumOrderByAggregateInput = {
   toolIndex?: Prisma.SortOrder
+}
+
+export type ToolApprovalCreateNestedOneWithoutTaskReceiptInput = {
+  create?: Prisma.XOR<Prisma.ToolApprovalCreateWithoutTaskReceiptInput, Prisma.ToolApprovalUncheckedCreateWithoutTaskReceiptInput>
+  connectOrCreate?: Prisma.ToolApprovalCreateOrConnectWithoutTaskReceiptInput
+  connect?: Prisma.ToolApprovalWhereUniqueInput
+}
+
+export type ToolApprovalUpdateOneRequiredWithoutTaskReceiptNestedInput = {
+  create?: Prisma.XOR<Prisma.ToolApprovalCreateWithoutTaskReceiptInput, Prisma.ToolApprovalUncheckedCreateWithoutTaskReceiptInput>
+  connectOrCreate?: Prisma.ToolApprovalCreateOrConnectWithoutTaskReceiptInput
+  upsert?: Prisma.ToolApprovalUpsertWithoutTaskReceiptInput
+  connect?: Prisma.ToolApprovalWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ToolApprovalUpdateToOneWithWhereWithoutTaskReceiptInput, Prisma.ToolApprovalUpdateWithoutTaskReceiptInput>, Prisma.ToolApprovalUncheckedUpdateWithoutTaskReceiptInput>
 }
 
 export type ToolApprovalCreateNestedManyWithoutConversationInput = {
@@ -533,8 +588,98 @@ export type EnumApprovalStatusFieldUpdateOperationsInput = {
   set?: $Enums.ApprovalStatus
 }
 
-export type NullableBoolFieldUpdateOperationsInput = {
-  set?: boolean | null
+export type ToolApprovalCreateNestedOneWithoutCalendarMutationInput = {
+  create?: Prisma.XOR<Prisma.ToolApprovalCreateWithoutCalendarMutationInput, Prisma.ToolApprovalUncheckedCreateWithoutCalendarMutationInput>
+  connectOrCreate?: Prisma.ToolApprovalCreateOrConnectWithoutCalendarMutationInput
+  connect?: Prisma.ToolApprovalWhereUniqueInput
+}
+
+export type ToolApprovalUpdateOneRequiredWithoutCalendarMutationNestedInput = {
+  create?: Prisma.XOR<Prisma.ToolApprovalCreateWithoutCalendarMutationInput, Prisma.ToolApprovalUncheckedCreateWithoutCalendarMutationInput>
+  connectOrCreate?: Prisma.ToolApprovalCreateOrConnectWithoutCalendarMutationInput
+  upsert?: Prisma.ToolApprovalUpsertWithoutCalendarMutationInput
+  connect?: Prisma.ToolApprovalWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ToolApprovalUpdateToOneWithWhereWithoutCalendarMutationInput, Prisma.ToolApprovalUpdateWithoutCalendarMutationInput>, Prisma.ToolApprovalUncheckedUpdateWithoutCalendarMutationInput>
+}
+
+export type ToolApprovalCreateWithoutTaskReceiptInput = {
+  id?: string
+  interruptId: string
+  toolName: string
+  arguments: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  toolIndex: number
+  status?: $Enums.ApprovalStatus
+  decisionApproved?: boolean | null
+  operationHash?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  decidedAt?: Date | string | null
+  calendarMutation?: Prisma.CalendarMutationCreateNestedOneWithoutApprovalInput
+  conversation: Prisma.ConversationCreateNestedOneWithoutApprovalsInput
+}
+
+export type ToolApprovalUncheckedCreateWithoutTaskReceiptInput = {
+  id?: string
+  conversationId: string
+  interruptId: string
+  toolName: string
+  arguments: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  toolIndex: number
+  status?: $Enums.ApprovalStatus
+  decisionApproved?: boolean | null
+  operationHash?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  decidedAt?: Date | string | null
+  calendarMutation?: Prisma.CalendarMutationUncheckedCreateNestedOneWithoutApprovalInput
+}
+
+export type ToolApprovalCreateOrConnectWithoutTaskReceiptInput = {
+  where: Prisma.ToolApprovalWhereUniqueInput
+  create: Prisma.XOR<Prisma.ToolApprovalCreateWithoutTaskReceiptInput, Prisma.ToolApprovalUncheckedCreateWithoutTaskReceiptInput>
+}
+
+export type ToolApprovalUpsertWithoutTaskReceiptInput = {
+  update: Prisma.XOR<Prisma.ToolApprovalUpdateWithoutTaskReceiptInput, Prisma.ToolApprovalUncheckedUpdateWithoutTaskReceiptInput>
+  create: Prisma.XOR<Prisma.ToolApprovalCreateWithoutTaskReceiptInput, Prisma.ToolApprovalUncheckedCreateWithoutTaskReceiptInput>
+  where?: Prisma.ToolApprovalWhereInput
+}
+
+export type ToolApprovalUpdateToOneWithWhereWithoutTaskReceiptInput = {
+  where?: Prisma.ToolApprovalWhereInput
+  data: Prisma.XOR<Prisma.ToolApprovalUpdateWithoutTaskReceiptInput, Prisma.ToolApprovalUncheckedUpdateWithoutTaskReceiptInput>
+}
+
+export type ToolApprovalUpdateWithoutTaskReceiptInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  interruptId?: Prisma.StringFieldUpdateOperationsInput | string
+  toolName?: Prisma.StringFieldUpdateOperationsInput | string
+  arguments?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  toolIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  decisionApproved?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  operationHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  calendarMutation?: Prisma.CalendarMutationUpdateOneWithoutApprovalNestedInput
+  conversation?: Prisma.ConversationUpdateOneRequiredWithoutApprovalsNestedInput
+}
+
+export type ToolApprovalUncheckedUpdateWithoutTaskReceiptInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
+  interruptId?: Prisma.StringFieldUpdateOperationsInput | string
+  toolName?: Prisma.StringFieldUpdateOperationsInput | string
+  arguments?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  toolIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  decisionApproved?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  operationHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  calendarMutation?: Prisma.CalendarMutationUncheckedUpdateOneWithoutApprovalNestedInput
 }
 
 export type ToolApprovalCreateWithoutConversationInput = {
@@ -545,9 +690,12 @@ export type ToolApprovalCreateWithoutConversationInput = {
   toolIndex: number
   status?: $Enums.ApprovalStatus
   decisionApproved?: boolean | null
+  operationHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   decidedAt?: Date | string | null
+  taskReceipt?: Prisma.TaskCommandReceiptCreateNestedOneWithoutApprovalInput
+  calendarMutation?: Prisma.CalendarMutationCreateNestedOneWithoutApprovalInput
 }
 
 export type ToolApprovalUncheckedCreateWithoutConversationInput = {
@@ -558,9 +706,12 @@ export type ToolApprovalUncheckedCreateWithoutConversationInput = {
   toolIndex: number
   status?: $Enums.ApprovalStatus
   decisionApproved?: boolean | null
+  operationHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   decidedAt?: Date | string | null
+  taskReceipt?: Prisma.TaskCommandReceiptUncheckedCreateNestedOneWithoutApprovalInput
+  calendarMutation?: Prisma.CalendarMutationUncheckedCreateNestedOneWithoutApprovalInput
 }
 
 export type ToolApprovalCreateOrConnectWithoutConversationInput = {
@@ -601,9 +752,90 @@ export type ToolApprovalScalarWhereInput = {
   toolIndex?: Prisma.IntFilter<"ToolApproval"> | number
   status?: Prisma.EnumApprovalStatusFilter<"ToolApproval"> | $Enums.ApprovalStatus
   decisionApproved?: Prisma.BoolNullableFilter<"ToolApproval"> | boolean | null
+  operationHash?: Prisma.StringNullableFilter<"ToolApproval"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ToolApproval"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ToolApproval"> | Date | string
   decidedAt?: Prisma.DateTimeNullableFilter<"ToolApproval"> | Date | string | null
+}
+
+export type ToolApprovalCreateWithoutCalendarMutationInput = {
+  id?: string
+  interruptId: string
+  toolName: string
+  arguments: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  toolIndex: number
+  status?: $Enums.ApprovalStatus
+  decisionApproved?: boolean | null
+  operationHash?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  decidedAt?: Date | string | null
+  taskReceipt?: Prisma.TaskCommandReceiptCreateNestedOneWithoutApprovalInput
+  conversation: Prisma.ConversationCreateNestedOneWithoutApprovalsInput
+}
+
+export type ToolApprovalUncheckedCreateWithoutCalendarMutationInput = {
+  id?: string
+  conversationId: string
+  interruptId: string
+  toolName: string
+  arguments: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  toolIndex: number
+  status?: $Enums.ApprovalStatus
+  decisionApproved?: boolean | null
+  operationHash?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  decidedAt?: Date | string | null
+  taskReceipt?: Prisma.TaskCommandReceiptUncheckedCreateNestedOneWithoutApprovalInput
+}
+
+export type ToolApprovalCreateOrConnectWithoutCalendarMutationInput = {
+  where: Prisma.ToolApprovalWhereUniqueInput
+  create: Prisma.XOR<Prisma.ToolApprovalCreateWithoutCalendarMutationInput, Prisma.ToolApprovalUncheckedCreateWithoutCalendarMutationInput>
+}
+
+export type ToolApprovalUpsertWithoutCalendarMutationInput = {
+  update: Prisma.XOR<Prisma.ToolApprovalUpdateWithoutCalendarMutationInput, Prisma.ToolApprovalUncheckedUpdateWithoutCalendarMutationInput>
+  create: Prisma.XOR<Prisma.ToolApprovalCreateWithoutCalendarMutationInput, Prisma.ToolApprovalUncheckedCreateWithoutCalendarMutationInput>
+  where?: Prisma.ToolApprovalWhereInput
+}
+
+export type ToolApprovalUpdateToOneWithWhereWithoutCalendarMutationInput = {
+  where?: Prisma.ToolApprovalWhereInput
+  data: Prisma.XOR<Prisma.ToolApprovalUpdateWithoutCalendarMutationInput, Prisma.ToolApprovalUncheckedUpdateWithoutCalendarMutationInput>
+}
+
+export type ToolApprovalUpdateWithoutCalendarMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  interruptId?: Prisma.StringFieldUpdateOperationsInput | string
+  toolName?: Prisma.StringFieldUpdateOperationsInput | string
+  arguments?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  toolIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  decisionApproved?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  operationHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  taskReceipt?: Prisma.TaskCommandReceiptUpdateOneWithoutApprovalNestedInput
+  conversation?: Prisma.ConversationUpdateOneRequiredWithoutApprovalsNestedInput
+}
+
+export type ToolApprovalUncheckedUpdateWithoutCalendarMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  conversationId?: Prisma.StringFieldUpdateOperationsInput | string
+  interruptId?: Prisma.StringFieldUpdateOperationsInput | string
+  toolName?: Prisma.StringFieldUpdateOperationsInput | string
+  arguments?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  toolIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  decisionApproved?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  operationHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  taskReceipt?: Prisma.TaskCommandReceiptUncheckedUpdateOneWithoutApprovalNestedInput
 }
 
 export type ToolApprovalCreateManyConversationInput = {
@@ -614,6 +846,7 @@ export type ToolApprovalCreateManyConversationInput = {
   toolIndex: number
   status?: $Enums.ApprovalStatus
   decisionApproved?: boolean | null
+  operationHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   decidedAt?: Date | string | null
@@ -627,9 +860,12 @@ export type ToolApprovalUpdateWithoutConversationInput = {
   toolIndex?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   decisionApproved?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  operationHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  taskReceipt?: Prisma.TaskCommandReceiptUpdateOneWithoutApprovalNestedInput
+  calendarMutation?: Prisma.CalendarMutationUpdateOneWithoutApprovalNestedInput
 }
 
 export type ToolApprovalUncheckedUpdateWithoutConversationInput = {
@@ -640,9 +876,12 @@ export type ToolApprovalUncheckedUpdateWithoutConversationInput = {
   toolIndex?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   decisionApproved?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  operationHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  taskReceipt?: Prisma.TaskCommandReceiptUncheckedUpdateOneWithoutApprovalNestedInput
+  calendarMutation?: Prisma.CalendarMutationUncheckedUpdateOneWithoutApprovalNestedInput
 }
 
 export type ToolApprovalUncheckedUpdateManyWithoutConversationInput = {
@@ -653,6 +892,7 @@ export type ToolApprovalUncheckedUpdateManyWithoutConversationInput = {
   toolIndex?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   decisionApproved?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  operationHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -669,9 +909,12 @@ export type ToolApprovalSelect<ExtArgs extends runtime.Types.Extensions.Internal
   toolIndex?: boolean
   status?: boolean
   decisionApproved?: boolean
+  operationHash?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   decidedAt?: boolean
+  taskReceipt?: boolean | Prisma.ToolApproval$taskReceiptArgs<ExtArgs>
+  calendarMutation?: boolean | Prisma.ToolApproval$calendarMutationArgs<ExtArgs>
   conversation?: boolean | Prisma.ConversationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["toolApproval"]>
 
@@ -684,6 +927,7 @@ export type ToolApprovalSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   toolIndex?: boolean
   status?: boolean
   decisionApproved?: boolean
+  operationHash?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   decidedAt?: boolean
@@ -699,6 +943,7 @@ export type ToolApprovalSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   toolIndex?: boolean
   status?: boolean
   decisionApproved?: boolean
+  operationHash?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   decidedAt?: boolean
@@ -714,13 +959,16 @@ export type ToolApprovalSelectScalar = {
   toolIndex?: boolean
   status?: boolean
   decisionApproved?: boolean
+  operationHash?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   decidedAt?: boolean
 }
 
-export type ToolApprovalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "conversationId" | "interruptId" | "toolName" | "arguments" | "toolIndex" | "status" | "decisionApproved" | "createdAt" | "updatedAt" | "decidedAt", ExtArgs["result"]["toolApproval"]>
+export type ToolApprovalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "conversationId" | "interruptId" | "toolName" | "arguments" | "toolIndex" | "status" | "decisionApproved" | "operationHash" | "createdAt" | "updatedAt" | "decidedAt", ExtArgs["result"]["toolApproval"]>
 export type ToolApprovalInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  taskReceipt?: boolean | Prisma.ToolApproval$taskReceiptArgs<ExtArgs>
+  calendarMutation?: boolean | Prisma.ToolApproval$calendarMutationArgs<ExtArgs>
   conversation?: boolean | Prisma.ConversationDefaultArgs<ExtArgs>
 }
 export type ToolApprovalIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -733,6 +981,8 @@ export type ToolApprovalIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types
 export type $ToolApprovalPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ToolApproval"
   objects: {
+    taskReceipt: Prisma.$TaskCommandReceiptPayload<ExtArgs> | null
+    calendarMutation: Prisma.$CalendarMutationPayload<ExtArgs> | null
     conversation: Prisma.$ConversationPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -744,6 +994,7 @@ export type $ToolApprovalPayload<ExtArgs extends runtime.Types.Extensions.Intern
     toolIndex: number
     status: $Enums.ApprovalStatus
     decisionApproved: boolean | null
+    operationHash: string | null
     createdAt: Date
     updatedAt: Date
     decidedAt: Date | null
@@ -1141,6 +1392,8 @@ readonly fields: ToolApprovalFieldRefs;
  */
 export interface Prisma__ToolApprovalClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  taskReceipt<T extends Prisma.ToolApproval$taskReceiptArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ToolApproval$taskReceiptArgs<ExtArgs>>): Prisma.Prisma__TaskCommandReceiptClient<runtime.Types.Result.GetResult<Prisma.$TaskCommandReceiptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  calendarMutation<T extends Prisma.ToolApproval$calendarMutationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ToolApproval$calendarMutationArgs<ExtArgs>>): Prisma.Prisma__CalendarMutationClient<runtime.Types.Result.GetResult<Prisma.$CalendarMutationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   conversation<T extends Prisma.ConversationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ConversationDefaultArgs<ExtArgs>>): Prisma.Prisma__ConversationClient<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1179,6 +1432,7 @@ export interface ToolApprovalFieldRefs {
   readonly toolIndex: Prisma.FieldRef<"ToolApproval", 'Int'>
   readonly status: Prisma.FieldRef<"ToolApproval", 'ApprovalStatus'>
   readonly decisionApproved: Prisma.FieldRef<"ToolApproval", 'Boolean'>
+  readonly operationHash: Prisma.FieldRef<"ToolApproval", 'String'>
   readonly createdAt: Prisma.FieldRef<"ToolApproval", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ToolApproval", 'DateTime'>
   readonly decidedAt: Prisma.FieldRef<"ToolApproval", 'DateTime'>
@@ -1580,6 +1834,44 @@ export type ToolApprovalDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many ToolApprovals to delete.
    */
   limit?: number
+}
+
+/**
+ * ToolApproval.taskReceipt
+ */
+export type ToolApproval$taskReceiptArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TaskCommandReceipt
+   */
+  select?: Prisma.TaskCommandReceiptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TaskCommandReceipt
+   */
+  omit?: Prisma.TaskCommandReceiptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskCommandReceiptInclude<ExtArgs> | null
+  where?: Prisma.TaskCommandReceiptWhereInput
+}
+
+/**
+ * ToolApproval.calendarMutation
+ */
+export type ToolApproval$calendarMutationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CalendarMutation
+   */
+  select?: Prisma.CalendarMutationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CalendarMutation
+   */
+  omit?: Prisma.CalendarMutationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CalendarMutationInclude<ExtArgs> | null
+  where?: Prisma.CalendarMutationWhereInput
 }
 
 /**

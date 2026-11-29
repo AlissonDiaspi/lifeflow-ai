@@ -9,6 +9,7 @@ import {
   Query,
   Req,
   UseGuards,
+  Optional,
 } from '@nestjs/common';
 
 import type { Request } from 'express';
@@ -21,6 +22,7 @@ import { GmailService } from './gmail.service';
 import { GmailReaderService } from './gmail-reader.service';
 import { GmailSyncService } from './gmail-sync.service';
 import { GmailBootstrapService } from './gmail-bootstrap.service';
+import { CalendarOAuth } from '../calendar/calendar-oauth.service';
 
 @Controller('integrations/gmail')
 export class GmailController {
@@ -29,6 +31,7 @@ export class GmailController {
     private readonly gmailReader: GmailReaderService,
     private readonly gmailSync: GmailSyncService,
     private readonly gmailBootstrap: GmailBootstrapService,
+    @Optional() private readonly calendarOAuth?: CalendarOAuth,
   ) {}
 
   @Get('connect')
@@ -45,6 +48,8 @@ export class GmailController {
     @Query('code') code?: string,
     @Query('error') error?: string,
   ) {
+    if (state?.startsWith('calendar.') && this.calendarOAuth)
+      return this.calendarOAuth.callback(state, code, error);
     return this.gmail.callback(state, code, error);
   }
 

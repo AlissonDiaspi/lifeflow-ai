@@ -1,0 +1,94 @@
+{
+  "timestamp": "2026-11-29T14:47:15.058Z",
+  "testPrefix": "LifeFlow teste fase 8 9894714e",
+  "status": "PASSED",
+  "realGoogleCalendar": true,
+  "realGmailAnalysis": true,
+  "realGemini": false,
+  "maxPlannedGeminiCalls": 0,
+  "emailsRequested": 0,
+  "checks": [
+    {
+      "step": "two_private_scratch_events_confirmed_in_google",
+      "passed": true,
+      "externalCreates": 2,
+      "guests": 0,
+      "sendUpdates": "none"
+    },
+    {
+      "step": "real_background_scheduler_and_digest_delivery",
+      "passed": true,
+      "fixtureFirstDueAdvanced": true,
+      "periodHours": 24,
+      "realImportantMessagesInPeriod": 0,
+      "highlights": 0,
+      "oneScheduledRun": true
+    },
+    {
+      "step": "weekly_plan_uses_real_calendar_reads",
+      "passed": true
+    },
+    {
+      "step": "positive_real_google_conflict_alert",
+      "passed": true,
+      "duplicatesReuseRun": true,
+      "conflicts": 1
+    },
+    {
+      "step": "real_calendar_mutation_outbox_dispatched_by_worker",
+      "passed": true
+    },
+    {
+      "step": "real_existing_gmail_deadline_becomes_human_proposals",
+      "passed": true,
+      "triggerMode": "Explicit recheck of existing real analysis; no incoming message or Gemini analysis fabricated"
+    },
+    {
+      "step": "negative_human_decision_has_no_task_effect",
+      "passed": true
+    },
+    {
+      "step": "positive_human_decision_creates_one_idempotent_task",
+      "passed": true,
+      "temporaryNewTasks": 1,
+      "existingTaskReused": false
+    },
+    {
+      "step": "durable_cancellation",
+      "passed": true
+    },
+    {
+      "step": "all_routines_used_zero_gemini",
+      "passed": true,
+      "geminiCalls": 0
+    }
+  ],
+  "usageBefore": 0,
+  "providerDay": "2026-11-29",
+  "fixtureGoogleEvents": [
+    {
+      "eventId": "lf8efc282227f5fe3ab281811228358328fbd379bcce14d338aa49703e71b1abbb",
+      "mutationId": "f752d64f-506d-4693-a458-a77eb6e8c8a6"
+    }
+  ],
+  "fixtureCalendarMutationIds": [
+    "6853d1c2-0e14-4e94-87ee-324c5b5d5dff",
+    "f752d64f-506d-4693-a458-a77eb6e8c8a6",
+    "d6b59acb-f6b9-481c-a47f-183de014093e",
+    "0cf0becb-7226-45f3-a408-35a6a95d60dc"
+  ],
+  "fixtureConversationIds": [
+    "d006b4ad-a7d4-46a2-b172-6761628f8c70"
+  ],
+  "usageAfter": 0,
+  "geminiCallsThisRun": 0,
+  "messagesBefore": 67,
+  "messagesAfter": 67,
+  "fixtureRulesRemaining": 0,
+  "fixtureConversationsRemaining": 0,
+  "fixtureExternalEventsRemaining": 0,
+  "fixtureTasksRemaining": 0,
+  "fixtureCleanedUp": true,
+  "cleanupErrors": [],
+  "applicationEntryPoint": "Owned application services; agent callback uses real internal authenticated HTTP; no login/session fabricated"
+}
