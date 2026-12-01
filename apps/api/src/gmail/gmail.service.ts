@@ -17,6 +17,12 @@ import {
 
 import { PrismaService } from '../prisma/prisma.service';
 import { GmailCryptoService } from './gmail-crypto.service';
+import {
+  lockOAuthUser,
+  oauthEpoch,
+  verifyOAuthEpoch,
+  invalidateOAuth,
+} from '../security/oauth-fence';
 
 const OAUTH_TTL_MS = 10 * 60 * 1000;
 
@@ -53,13 +59,17 @@ export class GmailService {
 
     const challenge = createHash('sha256').update(verifier).digest('base64url');
 
-    await this.prisma.gmailOAuthState.create({
-      data: {
-        stateHash: this.hash(state),
-        userId,
-        codeVerifierEncrypted: this.crypto.encrypt(verifier),
-        expiresAt: new Date(Date.now() + OAUTH_TTL_MS),
-      },
+    await this.prisma.$transaction(async (tx) => {
+      await lockOAuthUser(tx, userId);
+      await tx.gmailOAuthState.create({
+        data: {
+          epoch: await oauthEpoch(tx, userId, 'gmail'),
+          stateHash: this.hash(state),
+          userId,
+          codeVerifierEncrypted: this.crypto.encrypt(verifier),
+          expiresAt: new Date(Date.now() + OAUTH_TTL_MS),
+        },
+      });
     });
 
     const url = this.oauthClient().generateAuthUrl({
@@ -213,29 +223,34 @@ export class GmailService {
       isActive: true,
     };
 
-    const account = await this.prisma.gmailAccount.upsert({
-      where: {
-        userId_googleAccountId: {
+    const account = await this.prisma.$transaction(async (tx) => {
+      await verifyOAuthEpoch(tx, pending.userId, 'gmail', pending.epoch ?? 0);
+      return tx.gmailAccount.upsert({
+        where: {
+          userId_googleAccountId: {
+            userId: pending.userId,
+            googleAccountId,
+          },
+        },
+        create: {
+          ...data,
           userId: pending.userId,
           googleAccountId,
+          refreshTokenEncrypted: tokens.refresh_token
+            ? this.crypto.encrypt(tokens.refresh_token)
+            : null,
         },
-      },
-      create: {
-        ...data,
-        userId: pending.userId,
-        googleAccountId,
-        refreshTokenEncrypted: tokens.refresh_token
-          ? this.crypto.encrypt(tokens.refresh_token)
-          : null,
-      },
-      update: {
-        ...data,
-        ...(tokens.refresh_token
-          ? {
-              refreshTokenEncrypted: this.crypto.encrypt(tokens.refresh_token),
-            }
-          : {}),
-      },
+        update: {
+          ...data,
+          ...(tokens.refresh_token
+            ? {
+                refreshTokenEncrypted: this.crypto.encrypt(
+                  tokens.refresh_token,
+                ),
+              }
+            : {}),
+        },
+      });
     });
 
     return {
@@ -335,25 +350,51 @@ export class GmailService {
   }
 
   async disconnect(userId: string, accountId: string) {
-    const account = await this.prisma.gmailAccount.findFirst({
-      where: {
-        id: accountId,
-        userId,
-        isActive: true,
-      },
+    const account = await this.prisma.$transaction(async (tx) => {
+      await lockOAuthUser(tx, userId);
+      await tx.$queryRaw`SELECT id FROM "GmailAccount" WHERE id=${accountId} AND "userId"=${userId} FOR UPDATE`;
+      const owned = await tx.gmailAccount.findFirst({
+        where: {
+          id: accountId,
+          userId,
+          isActive: true,
+        },
+      });
+      if (!owned) {
+        throw new NotFoundException('Gmail account not found');
+      }
+      if (
+        await tx.gmailReplyDraft.count({
+          where: {
+            gmailAccountId: accountId,
+            status: { in: ['SENDING', 'UNKNOWN'] },
+          },
+        })
+      )
+        throw new ConflictException(
+          'Reconcile in-flight or uncertain sends before disconnecting Gmail',
+        );
+      const shared = await tx.calendarAccount.findFirst({
+        where: {
+          userId,
+          googleAccountId: owned.googleAccountId,
+          isActive: true,
+        },
+        select: { id: true },
+      });
+      await invalidateOAuth(tx, userId, 'gmail');
+      await tx.gmailAccount.delete({
+        where: {
+          id: owned.id,
+        },
+      });
+      return { ...owned, shared: !!shared };
     });
-
-    if (!account) {
-      throw new NotFoundException('Gmail account not found');
-    }
-
-    // Remove a autorização local mesmo que a revogação
-    // remota no Google não seja concluída.
-    await this.prisma.gmailAccount.delete({
-      where: {
-        id: account.id,
-      },
-    });
+    if (account.shared)
+      return {
+        disconnected: true,
+        googleRevocation: 'not_requested_shared_google_grant',
+      };
 
     try {
       const token = account.refreshTokenEncrypted

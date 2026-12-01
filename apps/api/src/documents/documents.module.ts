@@ -19,6 +19,6 @@ import { DocumentsWorker } from './documents-worker';
     DocumentStorage,
     DocumentsWorker,
   ],
-  exports: [DocumentsService, DocumentsSearch],
+  exports: [DocumentsService, DocumentsSearch, DocumentStorage],
 })
 export class DocumentsModule {}

@@ -25,6 +25,7 @@ import {
 } from '../auth/guards/jwt-auth.guard';
 import { GmailMailboxService } from './gmail-mailbox.service';
 import { GmailDashboardService } from './gmail-dashboard.service';
+import { SkipThrottle } from '@nestjs/throttler';
 export class PageDto {
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) limit = 20;
   @IsOptional() @IsUUID() cursor?: string;
@@ -43,6 +44,7 @@ export class ResolveDto {
   @IsBoolean() resolved!: boolean;
 }
 @Controller('integrations/gmail/accounts/:accountId')
+@SkipThrottle({ auth: true })
 @UseGuards(JwtAuthGuard)
 export class GmailMailboxController {
   constructor(

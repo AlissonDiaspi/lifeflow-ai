@@ -1,3 +1,4 @@
+import { assertCapabilitySession } from '../security/capability-session';
 import {
   Controller,
   Post,
@@ -63,6 +64,7 @@ export class AutomationToolsController {
       }))
     )
       throw new UnauthorizedException();
+    await assertCapabilitySession(service.prisma, context);
     if (this.commands.isWrite(tool)) {
       if (typeof context.approvalId !== 'string')
         throw new ConflictException('Persisted approval required');

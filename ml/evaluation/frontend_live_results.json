@@ -1,0 +1,194 @@
+{
+  "version": "phase12-live-audit-v1",
+  "generatedAt": "2026-11-30T23:48:03.537Z",
+  "status": "PASSED",
+  "scope": "Real Next.js/NestJS/PostgreSQL/filesystem with synthetic accounts; no real Google send, Calendar mutation or Gemini invocation.",
+  "checks": {
+    "allSyntheticAccountsErased": true,
+    "originalBusinessRowsUnchanged": true,
+    "noAdditionalGeminiReservations": true,
+    "noAdditionalModelObservations": true
+  },
+  "fixtureUsersRemaining": 0,
+  "before": {
+    "tables": {
+      "User": {
+        "count": 1,
+        "digest": "8492bb6e88e00b5e7fc789f29458847b"
+      },
+      "GmailAccount": {
+        "count": 1,
+        "digest": "293335503223aa94b78fc5f7fbfcea37"
+      },
+      "GmailMessage": {
+        "count": 67,
+        "digest": "4f70cdaa1767429a4b0f2adf2d6efbb0"
+      },
+      "GmailThread": {
+        "count": 63,
+        "digest": "a3ee22762496a2f435628028df94cb67"
+      },
+      "GmailReplyDraft": {
+        "count": 1,
+        "digest": "989e96e66c159095e5585f909e001bbe"
+      },
+      "Task": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "TaskSeries": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "Routine": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "Document": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "DocumentRevision": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "PersonalMemory": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "Conversation": {
+        "count": 17,
+        "digest": "648e5340af972820d89f0e0b7db4e63a"
+      },
+      "ChatMessage": {
+        "count": 35,
+        "digest": "f35e870d70dbdffae37dca076e39c00a"
+      },
+      "ToolApproval": {
+        "count": 2,
+        "digest": "90b44b17b2b19b9d0c19099b7675463d"
+      },
+      "CalendarAccount": {
+        "count": 1,
+        "digest": "c2c5c7ab95deb7d1a19d4c176fc36934"
+      },
+      "CalendarCollection": {
+        "count": 5,
+        "digest": "1d79baeca606110fb839184966181e85"
+      },
+      "CalendarEvent": {
+        "count": 7,
+        "digest": "52a83f9047962704c83096607423f642"
+      },
+      "AutomationRule": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "AutomationRun": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "TaskNotification": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "AutomationNotice": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      }
+    },
+    "gemini": 26,
+    "observations": 1
+  },
+  "after": {
+    "tables": {
+      "User": {
+        "count": 1,
+        "digest": "8492bb6e88e00b5e7fc789f29458847b"
+      },
+      "GmailAccount": {
+        "count": 1,
+        "digest": "293335503223aa94b78fc5f7fbfcea37"
+      },
+      "GmailMessage": {
+        "count": 67,
+        "digest": "4f70cdaa1767429a4b0f2adf2d6efbb0"
+      },
+      "GmailThread": {
+        "count": 63,
+        "digest": "a3ee22762496a2f435628028df94cb67"
+      },
+      "GmailReplyDraft": {
+        "count": 1,
+        "digest": "989e96e66c159095e5585f909e001bbe"
+      },
+      "Task": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "TaskSeries": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "Routine": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "Document": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "DocumentRevision": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "PersonalMemory": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "Conversation": {
+        "count": 17,
+        "digest": "648e5340af972820d89f0e0b7db4e63a"
+      },
+      "ChatMessage": {
+        "count": 35,
+        "digest": "f35e870d70dbdffae37dca076e39c00a"
+      },
+      "ToolApproval": {
+        "count": 2,
+        "digest": "90b44b17b2b19b9d0c19099b7675463d"
+      },
+      "CalendarAccount": {
+        "count": 1,
+        "digest": "c2c5c7ab95deb7d1a19d4c176fc36934"
+      },
+      "CalendarCollection": {
+        "count": 5,
+        "digest": "1d79baeca606110fb839184966181e85"
+      },
+      "CalendarEvent": {
+        "count": 7,
+        "digest": "52a83f9047962704c83096607423f642"
+      },
+      "AutomationRule": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "AutomationRun": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "TaskNotification": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "AutomationNotice": {
+        "count": 0,
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      }
+    },
+    "gemini": 26,
+    "observations": 1
+  },
+  "phase13Started": false
+}

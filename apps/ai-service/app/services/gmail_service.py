@@ -8,6 +8,7 @@ from app.schemas.gmail import GmailAnalysisRequest, GmailAnalysisResponse, Gmail
 from app.services.llm_service import llm_service
 from app.services.gmail_schema import provider_schema
 from app.services.gemini_runtime import GeminiFailure,classify_failure
+from app.services.model_observations import model_operation
 
 PROMPT_VERSION = "gmail-analysis-v1"
 GmailProviderError=GeminiFailure
@@ -72,6 +73,7 @@ def validate_evidence(analysis: GmailAnalysis, request: GmailAnalysisRequest) ->
         raise GeminiFailure("UNSUPPORTED_EVIDENCE",True,error_type="MissingActionEvidence")
 
 class GmailIntelligenceService:
+    @model_operation('gmail-analysis-v1')
     async def analyze(self, request: GmailAnalysisRequest) -> GmailAnalysisResponse:
         if "SPAM" in request.labels:
             return GmailAnalysisResponse(model="gmail-label-rules-v1", analysis=GmailAnalysis(

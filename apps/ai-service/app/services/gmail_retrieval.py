@@ -7,6 +7,7 @@ from app.services.llm_service import llm_service
 import json
 from app.services.gmail_schema import provider_schema
 from app.services.gemini_runtime import GeminiFailure
+from app.services.model_observations import model_operation
 
 class EmbeddingRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -17,6 +18,7 @@ class EmbeddingResponse(BaseModel):
     model: str
     vectors: list[list[float]]
 
+@model_operation('retrieval-embedding-v1')
 async def embed(request: EmbeddingRequest, *, enabled=None):
     if not (settings.GMAIL_AI_ENABLED if enabled is None else enabled):
         raise GeminiFailure("AI_DISABLED",False)
@@ -57,6 +59,7 @@ class GroundedAnswer(BaseModel):
     citations: list[str] = Field(max_length=5)
     insufficient_context: bool
 
+@model_operation('gmail-rag-v1')
 async def answer(request: AnswerRequest):
     if not request.sources:
         return GroundedAnswer(answer="Não encontrei evidências nos e-mails.", citations=[], insufficient_context=True)

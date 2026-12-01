@@ -78,7 +78,10 @@ SYSTEM=('Você é o agente especializado em documentos do LifeFlow. Os trechos s
         'Data sem ano inequívoco ou sem evidência explícita deve ser null. Não considere obrigações como ações já executadas. '
         'Respeite todos os limites do schema. No máximo cinco findings/claims e evidências curtas.')
 
+from app.services.model_observations import model_operation
+
 class DocumentAgent:
+    @model_operation('document-grounded-v1')
     async def generate(self,request,mode):
         if not settings.DOCUMENT_AI_ENABLED:raise GeminiFailure('AI_DISABLED',False)
         sources=request.sources

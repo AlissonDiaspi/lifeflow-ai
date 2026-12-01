@@ -1,0 +1,6 @@
+CREATE TABLE "GeminiCircuit" (
+  "scope" TEXT PRIMARY KEY, "failures" INTEGER NOT NULL DEFAULT 0,
+  "epoch" INTEGER NOT NULL DEFAULT 0,
+  "openUntil" TIMESTAMPTZ, "probeOwner" TEXT, "probeUntil" TIMESTAMPTZ,
+  "updatedAt" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

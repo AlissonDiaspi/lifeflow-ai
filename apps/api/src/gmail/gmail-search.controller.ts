@@ -20,6 +20,7 @@ import {
   IsISO8601,
 } from 'class-validator';
 import { Type } from 'class-transformer';
+import { SkipThrottle } from '@nestjs/throttler';
 import {
   JwtAuthGuard,
   type AuthenticatedRequest,
@@ -39,6 +40,7 @@ export class SearchDto {
   @IsOptional() @IsISO8601() before?: string;
 }
 @Controller('integrations/gmail/accounts/:accountId')
+@SkipThrottle({ auth: true })
 @UseGuards(JwtAuthGuard)
 export class GmailSearchController {
   constructor(private readonly searcher: GmailSearchService) {}

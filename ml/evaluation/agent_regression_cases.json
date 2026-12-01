@@ -1,0 +1,31 @@
+{
+  "version": "routing-regressions-v1",
+  "origin": "Hand-authored synthetic regression cases, not user traffic or a representative labeled benchmark",
+  "cases": [
+    {"text":"Leia meus e-mails", "route":"email", "tool":"gmail_read"},
+    {"text":"Procure e-mails de trabalho", "route":"email", "tool":"gmail_search"},
+    {"text":"Liste os rascunhos do Gmail", "route":"email", "tool":"gmail_drafts"},
+    {"text":"Resuma minha caixa de entrada", "route":"email", "tool":"gmail_priorities"},
+    {"text":"Leia o documento PDF", "route":"documents", "tool":"document_read"},
+    {"text":"Busque no contrato", "route":"documents", "tool":"document_search"},
+    {"text":"Liste meus arquivos", "route":"documents", "tool":"document_list"},
+    {"text":"Leia o DOCX", "route":"documents", "tool":"document_read"},
+    {"text":"Liste minhas tarefas", "route":"tasks", "tool":"task_list"},
+    {"text":"Crie uma tarefa", "route":"tasks", "tool":"task_create"},
+    {"text":"Quais são minhas pendências?", "route":"tasks", "tool":"task_list"},
+    {"text":"Mostre minhas rotinas", "route":"tasks", "tool":"task_list"},
+    {"text":"Consulte meu calendário", "route":"calendar", "tool":"calendar_events"},
+    {"text":"Liste os compromissos", "route":"calendar", "tool":"calendar_events"},
+    {"text":"Tenho reuniões?", "route":"calendar", "tool":"calendar_events"},
+    {"text":"Mostre os eventos", "route":"calendar", "tool":"calendar_events"},
+    {"text":"Liste as automações", "route":"automations", "tool":"automation_list"},
+    {"text":"Automatize todo domingo", "route":"automations", "tool":"automation_create"},
+    {"text":"Quais minhas preferências?", "route":"memory", "tool":"memory_recall"},
+    {"text":"O que sabe sobre mim?", "route":"memory", "tool":"memory_recall"},
+    {"text":"Organize meu dia de amanhã", "route":"planning", "tool":"central_plan"},
+    {"text":"Planeje meu dia", "route":"planning", "tool":"central_plan"},
+    {"text":"Crie uma tarefa a partir do e-mail", "route":"email+tasks", "tool":"task_from_source"},
+    {"text":"Show my inbox", "route":"email", "tool":"gmail_search"},
+    {"text":"Quando vencem meus boletos?", "route":"email", "tool":"gmail_pending"}
+  ]
+}

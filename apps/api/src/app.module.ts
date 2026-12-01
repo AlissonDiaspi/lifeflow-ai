@@ -18,6 +18,9 @@ import { TasksModule } from './tasks/tasks.module';
 import { CalendarModule } from './calendar/calendar.module';
 import { AutomationsModule } from './automations/automations.module';
 import { AssistantModule } from './assistant/assistant.module';
+import { SecurityModule } from './security/security.module';
+import { PostgresThrottler } from './security/postgres-throttler';
+import { PrivacyModule } from './privacy/privacy.module';
 
 @Module({
   imports: [
@@ -25,18 +28,27 @@ import { AssistantModule } from './assistant/assistant.module';
       isGlobal: true,
     }),
 
-    ThrottlerModule.forRoot([
-      {
-        name: 'default',
-        ttl: 60000,
-        limit: 60,
-      },
-      {
-        name: 'auth',
-        ttl: 60000,
-        limit: 5,
-      },
-    ]),
+    SecurityModule,
+    PrivacyModule,
+    ThrottlerModule.forRootAsync({
+      imports: [SecurityModule],
+      inject: [PostgresThrottler],
+      useFactory: (storage: PostgresThrottler) => ({
+        storage,
+        throttlers: [
+          {
+            name: 'default',
+            ttl: 60000,
+            limit: 60,
+          },
+          {
+            name: 'auth',
+            ttl: 60000,
+            limit: 5,
+          },
+        ],
+      }),
+    }),
 
     PrismaModule,
     AiServiceModule,

@@ -6,6 +6,7 @@ from app.core.config import settings
 from app.schemas.chat import ChatMessage
 from app.services.gemini_runtime import create_client
 from app.services.memory_context import contextual_system
+from app.services.model_observations import model_operation
 
 
 SYSTEM_PROMPT = """
@@ -30,6 +31,7 @@ class LLMService:
     def __init__(self):
         self.client = create_client()
 
+    @model_operation('chat-synthesis-v1')
     async def generate(
         self,
         messages: list[ChatMessage],

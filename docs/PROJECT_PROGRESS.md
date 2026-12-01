@@ -1,15 +1,54 @@
 # LifeFlow AI — progresso verificado
 
-Atualizado em 29/11/2026. Fonte: código, migrações, testes executados e autorização da conversa.
-Nenhum commit, push ou deploy foi realizado.
+Atualizado em 30/11/2026. Fonte: código, migrações, testes executados e autorização da conversa.
+Nesta entrega, nenhum commit, push ou deploy foi realizado.
 
 ## Etapa atual e autorização
 
-**Fases 3 a 9 concluídas conforme seus relatórios. Assistente central homologado com roteamento, SSE interno real, planejamento das quatro fontes, checkpoint e aprovação posterior; uma única chamada Gemini na fase 9.**
+**Fases 3 a 12 concluídas conforme seus relatórios. Fase 12: frontend Next.js/React/TypeScript integrado às APIs reais, com 473 testes aprovados, homologação em desktop/celular e limpeza/preservação verificadas. Zero Gemini; bloqueio de dados privados no plano gratuito preservado. Fase 13 aguarda autorização.**
 
-O usuário autorizou inicialmente 3.2.5, depois toda a fase 3, e em 28/11 autorizou concluir sua homologação e começar a fase 4 com autonomia para implementar, instalar bibliotecas e testar. Posteriormente autorizou explicitamente as fases 5, 6, 7 e, em 29/11, as fases 8 e 9. O limite de 20 requisições Gemini/dia e a restrição de não enviar e-mails reais foram preservados. Frontend, deploy e a fase 10 não foram iniciados.
+O usuário autorizou inicialmente 3.2.5, depois toda a fase 3, e em 28/11 autorizou concluir sua homologação e começar a fase 4 com autonomia para implementar, instalar bibliotecas e testar. Posteriormente autorizou explicitamente as fases 5 a 12, confirmou que usa Gemini gratuito e pediu um frontend moderno, bonito e interativo. O limite de 20 requisições Gemini/dia e a restrição de não enviar e-mails reais foram preservados; não houve ativação de cobrança. Frontend entregue localmente; deploy e fase 13 não iniciados.
 
-## Entrega atual — fase 9
+## Entrega atual — fase 12
+
+Interface, arquitetura, bibliotecas, arquivos, comandos e limitações em [FRONTEND.md](FRONTEND.md). Evidências: [homologação local](../ml/evaluation/frontend_live_results.json) e [auditoria final](../ml/evaluation/frontend_final_checks.json), ambas **PASSED**.
+
+- Landing, login/cadastro/onboarding, dashboard, chat/histórico/streaming e recuperação, Gmail local/threads/prioridades/pendências/resumos/rascunhos, aprovação explícita, documentos/versões/busca, tarefas/subtarefas/quadro, agenda/propostas, rotinas, automações, memórias, integrações, notificações, preferências e privacidade. Dados reais de API; nenhum modo mock como produto definitivo.
+- Sessão em cookies HttpOnly/SameSite, Secure em produção; BFF com rotas finitas, CSRF por origem, limites e ausência de cache privado; CSP com nonce, Markdown sem HTML/imagens remotas e logs Next sem termos privados de busca. Tema claro/escuro/sistema, responsividade e foco/teclado com Radix.
+- **473 testes aprovados**: 442 API, 9 segurança/protocolo frontend e 22 Playwright, zero falhas/ignorados nas execuções finais. Navegador real contra build de produção, desktop e celular emulado, com verificações axe em telas selecionadas. Builds API/web, TypeScript e lint aprovados; zero avisos conhecidos na auditoria de dependências Node.
+- Seis contas de teste conhecidas removidas pelo fluxo de privacidade, sem avançar relógio; duas contas vazias de tentativas anteriores tiveram teardown restrito. Assinaturas das 21 tabelas de negócio verificadas preservadas, zero schemas temporários, migrações de produção mantidas em 29. Nenhuma nova reserva Gemini ou observação de chamada; nenhum envio real ou mutação real de evento.
+- Geração e embeddings privados continuam indisponíveis no Gemini gratuito. Perfil sem edição/recuperação de senha porque não há esses endpoints no backend. OAuth usa o callback existente, com fechamento da janela e atualização das contas; limites atuais de eventos pessoais/recorrência preservados. Não se alegou nova homologação de serviços Google por testes com fixtures.
+- Launcher local com processos ocultos, portas verificadas e parada só dos PIDs próprios: frontend 3000, API 3001, IA 18000 e PostgreSQL existente 15432. `.env`, dados pessoais, volume e outros projetos preservados. Sem commit, push ou deploy.
+
+Próxima etapa: **fase 13 — DevOps, CI/CD e deploy público**, condicionada à autorização; nenhuma cobrança/infraestrutura pública foi criada.
+
+## Entrega anterior — fase 11
+
+Revisão por área, contratos, operação, evidências e limites: [SECURITY_OPERATIONS.md](SECURITY_OPERATIONS.md).
+
+- Modo gratuito confirmado pelo usuário; `GEMINI_DATA_HANDLING=unpaid` bloqueia dados privados antes de orçamento/SDK, sem cobrança. E-mails, documentos, memórias e chat pessoais não são enviados ao Gemini gratuito. Funções locais preservadas; geração/embeddings privados indisponíveis até modalidade compatível verificada. A restrição não foi contornada por um consentimento genérico.
+- Recuperação/leitura de checkpoint exige capacidade assinada e conversa validada no backend; chave interna isolada é insuficiente. Capacidades HTTP vinculadas à sessão, com revogação conferida nos seis gateways. Sessões listáveis/revogáveis somente pelo dono, teto de dez sob lock e rotação de refresh preservada. Fence por usuário/provedor impede reconexão por callback OAuth anterior a uma desconexão; Google grants compartilhados são tratados explicitamente e envios incertos preservam recibos.
+- Exclusão reautenticada 202: bloqueio imediato, 180s de drenagem, fila com leases/fencing/retries, revogação Google quando aplicável, purge de arquivos/vetores/checkpoints/estados OAuth e cascades. Falha física não vira sucesso; recuperação administrativa limitada a pedidos falhos. Nenhum usuário real foi excluído ou grant real revogado nesta fase.
+- Rate limiting compartilhado PostgreSQL, CORS exato sem cookies, erros/logs sem valores privados, limites de corpo/admissão/recepção, destinos internos permitidos e redirects/proxy recusados. Pools limitados, histórico paginado, circuito Gemini comum com probe única e admissão atômica com orçamento. Métricas/health/readiness/alertas administrativos e manutenção com retenção limitada, sem mensageria externa.
+- [Validação real](../ml/evaluation/security_live_results.json) aprovada: duas contas via HTTP, arquivo e checkpoints reais, isolamento, bloqueio privado, chave isolada recusada, sessões revogadas e exclusão em background após aguardar os três minutos reais. Carga de 120 requisições/6 concorrentes: 60 HTTP 200 e 60 HTTP 429; p95 das aceitas 26,52ms, lote local, sem alegação de capacidade de produção. Contagens originais preservadas, incluindo 67 mensagens Gmail. Zero novas reservas/observações Gemini. [Primeira tentativa](../ml/evaluation/security_live_attempt1.json) preservada e fixtures também limpas; consulta de monitoramento corrigida, sem atribuição ao provedor.
+- **626 testes aprovados**, um opcional ignorado: 439 API e 187 Python. [Fechamento](../ml/evaluation/security_final_checks.json). Dependências Node/Python avaliadas sem avisos conhecidos após corrigir três transitivos de desenvolvimento; [resultado e limites](../ml/evaluation/security_dependency_results.json). Três migrações novas, 29 aplicadas. Portas e modo gratuito persistidos nos `.env`, preservando credenciais e Sappi: API 3001, IA 18000, PostgreSQL 15432. Sem reset, commit, push, frontend ou deploy.
+
+A revisão não equivale a certificação de segurança/conformidade, pentest externo, carga prolongada ou autorização de deploy. Nenhuma nova etapa foi criada. A fase 12 foi autorizada e entregue posteriormente, conforme a seção atual.
+
+## Entrega anterior — fase 10
+
+Relatório, decisões técnicas, limitações e comandos: [ML_EVALUATION.md](ML_EVALUATION.md).
+
+- Comparação real de cinco pipelines locais em 3.250 e-mails públicos SpamAssassin; 3.179 templates após limpeza, splits 1.907/636/636 sem grupos normalizados compartilhados. Nenhum e-mail privado no treino. Precisão, recall, F1, macro F1, matrizes, AP/PR-AUC e latência estão em [public_email_results.json](../ml/evaluation/public_email_results.json). LSA 128 + regressão logística foi selecionada pela validação (macro F1 0,9644; teste 0,9447); o experimento não foi aplicado à caixa pessoal, pois os dados antigos em inglês não validam as categorias/prioridades do produto.
+- [Avaliação offline](../ml/evaluation/offline_ai_results.json) de busca lexical, embeddings Gemini históricos reais, RRF e reranking. A amostra é artificial e pequena: três consultas/oito textos, sem alegação de qualidade representativa. O reranking lexical reduziu MRR de 1 para 0,6111 e não foi ativado. Roteamento: 23/25 rotas exatas e ferramenta requerida disponível em 25/25 regressões; os dois fallbacks gerais são explicitados. Artefatos reais das fases 8/9 referenciados por hash, sem novas chamadas de agente.
+- Metadados duráveis de chamadas no cliente comum com orçamento: modelo/operação/execução, versões e hashes, configuração sem conteúdo privado, latência e tokens efetivamente informados pelo SDK. Custo permanece desconhecido sem tarifa configurada; ausência não vira zero. STARTED/RETURNED/FAILED/CANCELLED distinguem retorno do SDK, qualidade da resposta e resultado incerto; falha de telemetria final não provoca repetição paga.
+- [Única chamada Gemini real](../ml/evaluation/phase10_live_results.json): análise de um e-mail público, rótulo não fornecido ao modelo, SPAM retornado, resumo e três evidências validadas. [Métricas reais](../ml/evaluation/model_observation_results.json): 986 tokens de entrada, 202 de resposta, 1.188 totais, 2.591,677 ms; custo sem tarifa. Reservas locais Pacific 29/11 de **2 para 3**; nenhuma reconciliação ou reset. Não é uma amostra para inferir acurácia/fidelidade populacional.
+- Migração aditiva `20261129030000_model_observations`, 26 aplicadas. Bibliotecas ML fixadas em `ml/requirements.txt`, instaladas no `.venv`. PostgreSQL LifeFlow iniciado na porta **15432** com o volume existente; API **3001**, IA **18000**, pois Sappi ocupava 5432/8000. Sappi preservado, `.env` não editado, workers da API desligados; launcher documentado. A falha inicial de autenticação PostgreSQL apontava ao outro projeto, não ao Gemini.
+- [Auditoria final](../ml/evaluation/phase10_final_checks.json) aprovada: **589 testes locais passaram** (414 API, 175 Python), um opcional ignorado; build e dependências consistentes. Saúde e autenticação internas conferidas, nenhuma nova reserva na auditoria, zero schemas temporários, 67 mensagens Gmail e 17 conversas preservadas. Nenhum envio, evento externo, commit, push ou deploy.
+
+Não foram criados dados/labels privados, treinamento sem consentimento, métricas humanas de fidelidade inexistentes, benchmark Transformer/LLM de todo o corpus ou nova etapa no roadmap. A fase 11 aguarda autorização.
+
+## Entrega anterior — fase 9
 
 Decisão sobre os agentes, API, schemas, limites, streaming, recuperação e teste manual: [ASSISTANT.md](ASSISTANT.md).
 
@@ -280,19 +319,19 @@ Auditoria final: 20 mensagens e 16 threads reais permanecem no banco; zero jobs 
 
 ## Próxima etapa do roadmap
 
-A **etapa 7 está concluída**, incluindo homologação Calendar/Gemini real. A próxima etapa é **8: automações e agentes proativos**, ainda não iniciada e dependente de autorização. Não foi criado um novo estágio para a homologação.
+A **etapa 11 está concluída**, com os limites de validação descritos no relatório atual. A próxima etapa é **12: frontend completo**, ainda não iniciada e dependente de autorização. Não foi criado um novo estágio para a homologação.
 
 | Etapa | Escopo |
 | --- | --- |
 | 6 | Tarefas, produtividade e rotinas — concluída, incluindo homologação real |
 | 7 | Google Calendar — concluída, incluindo homologação real |
-| 8 | Automações e agentes proativos |
-| 9 | Consolidação da orquestração e assistente central |
-| 10 | ML/NLP e avaliação ampliada |
-| 11 | Segurança, escalabilidade e observabilidade |
+| 8 | Automações e agentes proativos — concluída |
+| 9 | Consolidação da orquestração e assistente central — concluída |
+| 10 | ML/NLP e avaliação ampliada — concluída, com limites documentados |
+| 11 | Segurança, escalabilidade e observabilidade — concluída, com limites documentados |
 | 12 | Frontend completo após backend/IA e autorização |
 | 13 | DevOps, CI/CD e deploy autorizado |
 | 14 | Documentação final e portfólio |
 
-As ferramentas de Gmail e os controles implementados não significam conclusão antecipada das etapas 9 ou 11.
+Os controles de backend não significam conclusão antecipada de frontend ou deploy.
 

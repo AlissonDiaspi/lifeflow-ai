@@ -24,9 +24,7 @@ export class AiServiceService {
   ) {}
 
   async getStatus(): Promise<AIServiceStatus> {
-    const baseUrl = this.configService.getOrThrow<string>(
-      'AI_SERVICE_URL',
-    );
+    const baseUrl = this.configService.getOrThrow<string>('AI_SERVICE_URL');
 
     const apiKey = this.configService.getOrThrow<string>(
       'AI_SERVICE_INTERNAL_API_KEY',
@@ -34,23 +32,18 @@ export class AiServiceService {
 
     try {
       const response = await firstValueFrom(
-        this.httpService.get<AIServiceStatus>(
-          `${baseUrl}/internal/status`,
-          {
-            headers: {
-              'X-Internal-API-Key': apiKey,
-            },
-            timeout: 5000,
+        this.httpService.get<AIServiceStatus>(`${baseUrl}/internal/status`, {
+          headers: {
+            'X-Internal-API-Key': apiKey,
           },
-        ),
+          timeout: 5000,
+        }),
       );
 
       return response.data;
     } catch (error: unknown) {
       if (error instanceof AxiosError) {
-        this.logger.error(
-          `AI Service request failed: ${error.message}`,
-        );
+        this.logger.error('AI Service request failed');
       } else {
         this.logger.error('Unexpected AI Service error');
       }

@@ -14,6 +14,7 @@ import {
   HttpCode,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { SkipThrottle } from '@nestjs/throttler';
 import { memoryStorage } from 'multer';
 import type { Response } from 'express';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -29,6 +30,7 @@ const upload = FileInterceptor('file', {
   limits: { fileSize: MAX_DOCUMENT_BYTES, files: 1, fields: 0, parts: 1 },
 });
 @Controller('documents')
+@SkipThrottle({ auth: true })
 @UseGuards(JwtAuthGuard)
 export class DocumentsController {
   constructor(

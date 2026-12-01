@@ -141,6 +141,7 @@ describe('Calendar / PostgreSQL, HTTP, ownership and controlled external provide
       settings,
       new GmailCryptoService(settings),
     );
+    jest.spyOn(oauth, 'revokeGrant').mockResolvedValue(true);
     const module = await Test.createTestingModule({
       controllers: [CalendarController, CalendarToolsController],
       providers: [

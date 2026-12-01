@@ -1,0 +1,831 @@
+{
+  "version": "public-email-classification-v1",
+  "generated_at": "2026-11-30T00:02:19.714768+00:00",
+  "dataset": {
+    "version": "spamassassin-20030228-v1",
+    "source": "https://spamassassin.apache.org/old/publiccorpus/readme.html",
+    "rights": "Copyright remains with original senders; public corpus offered for spam-filter testing. Raw mail is not redistributed.",
+    "archives": {
+      "20030228_easy_ham.tar.bz2": {
+        "url": "https://spamassassin.apache.org/old/publiccorpus/20030228_easy_ham.tar.bz2",
+        "sha256": "2b7b65904bcfcc31d2b5f51946f2d261370b257402cbbd62930b46ab83367438",
+        "bytes": 1612216
+      },
+      "20030228_hard_ham.tar.bz2": {
+        "url": "https://spamassassin.apache.org/old/publiccorpus/20030228_hard_ham.tar.bz2",
+        "sha256": "ce2ce67880643dbde65ea7f85bffbfe4417349c4bd80b6b0de56262ae6b0a9c9",
+        "bytes": 1029898
+      },
+      "20030228_spam.tar.bz2": {
+        "url": "https://spamassassin.apache.org/old/publiccorpus/20030228_spam.tar.bz2",
+        "sha256": "c08debc32413804949a866be45ef78195cec2cbafd1da744ed76cdb860589743",
+        "bytes": 1183768
+      }
+    }
+  },
+  "cleaning": {
+    "raw_messages": 3250,
+    "unique_templates": 3179,
+    "removed_duplicates_or_conflicts": 71,
+    "conflicting_groups": 0
+  },
+  "seed": [
+    42,
+    43
+  ],
+  "split_protocol": "60/20/20 approximately; normalized template groups and source stratification; vocabulary/SVD fit on train only. Fixed hyperparameters and 0.5 threshold. Select on validation only; test reported once.",
+  "splits": {
+    "train": {
+      "samples": 1907,
+      "labels": {
+        "0": 1631,
+        "1": 276
+      },
+      "sample_ids_sha256": "e69cdd4e76e23875541a65e70146b6584d7b9651f830edac1420d356306f0589"
+    },
+    "validation": {
+      "samples": 636,
+      "labels": {
+        "0": 534,
+        "1": 102
+      },
+      "sample_ids_sha256": "a6b62575212dc084e30c4d3eae2a5cbefba6e63f902bcf8c008e26777e6b4775"
+    },
+    "test": {
+      "samples": 636,
+      "labels": {
+        "0": 539,
+        "1": 97
+      },
+      "sample_ids_sha256": "8dd0f423350c9cb3e7d4ebef3eddc97ca303d24e03900ff6502fc49dd18c034b"
+    }
+  },
+  "models": {
+    "majority": {
+      "config": {
+        "memory": null,
+        "transform_input": null,
+        "verbose": false,
+        "tfidf__analyzer": "word",
+        "tfidf__binary": false,
+        "tfidf__decode_error": "strict",
+        "tfidf__encoding": "utf-8",
+        "tfidf__input": "content",
+        "tfidf__lowercase": true,
+        "tfidf__max_df": 0.98,
+        "tfidf__max_features": 20000,
+        "tfidf__min_df": 2,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ],
+        "tfidf__norm": "l2",
+        "tfidf__preprocessor": null,
+        "tfidf__smooth_idf": true,
+        "tfidf__stop_words": null,
+        "tfidf__strip_accents": null,
+        "tfidf__sublinear_tf": true,
+        "tfidf__token_pattern": "(?u)\\b\\w\\w+\\b",
+        "tfidf__tokenizer": null,
+        "tfidf__use_idf": true,
+        "tfidf__vocabulary": null,
+        "classifier__constant": null,
+        "classifier__random_state": null,
+        "classifier__strategy": "most_frequent"
+      },
+      "config_sha256": "4bbb7e554c57ce01bf8cd1bf549da5e259639746ddad0286a93170a73cae638d",
+      "fit_ms": 907.7796000019589,
+      "validation": {
+        "samples": 636,
+        "threshold": 0.5,
+        "macro_f1": 0.4564102564102564,
+        "average_precision": 0.16037735849056603,
+        "pr_auc_trapezoidal": 0.5801886792452831,
+        "classification_report": {
+          "ham": {
+            "precision": 0.839622641509434,
+            "recall": 1.0,
+            "f1-score": 0.9128205128205128,
+            "support": 534.0
+          },
+          "spam": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 102.0
+          },
+          "accuracy": 0.839622641509434,
+          "macro avg": {
+            "precision": 0.419811320754717,
+            "recall": 0.5,
+            "f1-score": 0.4564102564102564,
+            "support": 636.0
+          },
+          "weighted avg": {
+            "precision": 0.7049661801352795,
+            "recall": 0.839622641509434,
+            "f1-score": 0.7664247701983551,
+            "support": 636.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "ham",
+          "spam"
+        ],
+        "confusion_matrix": [
+          [
+            534,
+            0
+          ],
+          [
+            102,
+            0
+          ]
+        ],
+        "batch_predict_ms": 122.41590000121505,
+        "amortized_ms_per_message": 0.1924778301905897
+      },
+      "test": {
+        "samples": 636,
+        "threshold": 0.5,
+        "macro_f1": 0.45872340425531916,
+        "average_precision": 0.15251572327044025,
+        "pr_auc_trapezoidal": 0.5762578616352201,
+        "classification_report": {
+          "ham": {
+            "precision": 0.8474842767295597,
+            "recall": 1.0,
+            "f1-score": 0.9174468085106383,
+            "support": 539.0
+          },
+          "spam": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 97.0
+          },
+          "accuracy": 0.8474842767295597,
+          "macro avg": {
+            "precision": 0.42374213836477986,
+            "recall": 0.5,
+            "f1-score": 0.45872340425531916,
+            "support": 636.0
+          },
+          "weighted avg": {
+            "precision": 0.718229599303825,
+            "recall": 0.8474842767295597,
+            "f1-score": 0.7775217449484813,
+            "support": 636.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "ham",
+          "spam"
+        ],
+        "confusion_matrix": [
+          [
+            539,
+            0
+          ],
+          [
+            97,
+            0
+          ]
+        ],
+        "batch_predict_ms": 207.1844999991299,
+        "amortized_ms_per_message": 0.32576179245146214
+      }
+    },
+    "tfidf_naive_bayes": {
+      "config": {
+        "memory": null,
+        "transform_input": null,
+        "verbose": false,
+        "tfidf__analyzer": "word",
+        "tfidf__binary": false,
+        "tfidf__decode_error": "strict",
+        "tfidf__encoding": "utf-8",
+        "tfidf__input": "content",
+        "tfidf__lowercase": true,
+        "tfidf__max_df": 0.98,
+        "tfidf__max_features": 20000,
+        "tfidf__min_df": 2,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ],
+        "tfidf__norm": "l2",
+        "tfidf__preprocessor": null,
+        "tfidf__smooth_idf": true,
+        "tfidf__stop_words": null,
+        "tfidf__strip_accents": null,
+        "tfidf__sublinear_tf": true,
+        "tfidf__token_pattern": "(?u)\\b\\w\\w+\\b",
+        "tfidf__tokenizer": null,
+        "tfidf__use_idf": true,
+        "tfidf__vocabulary": null,
+        "classifier__alpha": 0.5,
+        "classifier__class_prior": null,
+        "classifier__fit_prior": true,
+        "classifier__force_alpha": true
+      },
+      "config_sha256": "78e81aab5de6b0f022db2948d8f9fea9d84074f726ee2e0c0f4df954f9c22a30",
+      "fit_ms": 1316.224999998667,
+      "validation": {
+        "samples": 636,
+        "threshold": 0.5,
+        "macro_f1": 0.9122296789626214,
+        "average_precision": 0.9885552529522698,
+        "pr_auc_trapezoidal": 0.9885012534719738,
+        "classification_report": {
+          "ham": {
+            "precision": 0.9534883720930233,
+            "recall": 0.99812734082397,
+            "f1-score": 0.9752973467520586,
+            "support": 534.0
+          },
+          "spam": {
+            "precision": 0.987012987012987,
+            "recall": 0.7450980392156863,
+            "f1-score": 0.8491620111731844,
+            "support": 102.0
+          },
+          "accuracy": 0.9575471698113207,
+          "macro avg": {
+            "precision": 0.9702506795530051,
+            "recall": 0.8716126900198282,
+            "f1-score": 0.9122296789626214,
+            "support": 636.0
+          },
+          "weighted avg": {
+            "precision": 0.9588649612783006,
+            "recall": 0.9575471698113207,
+            "f1-score": 0.9550680948195976,
+            "support": 636.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "ham",
+          "spam"
+        ],
+        "confusion_matrix": [
+          [
+            533,
+            1
+          ],
+          [
+            26,
+            76
+          ]
+        ],
+        "batch_predict_ms": 208.2315000006929,
+        "amortized_ms_per_message": 0.327408018869014
+      },
+      "test": {
+        "samples": 636,
+        "threshold": 0.5,
+        "macro_f1": 0.8879985911772476,
+        "average_precision": 0.9650582719976167,
+        "pr_auc_trapezoidal": 0.9649532271049028,
+        "classification_report": {
+          "ham": {
+            "precision": 0.945518453427065,
+            "recall": 0.9981447124304267,
+            "f1-score": 0.9711191335740073,
+            "support": 539.0
+          },
+          "spam": {
+            "precision": 0.9850746268656716,
+            "recall": 0.6804123711340206,
+            "f1-score": 0.8048780487804879,
+            "support": 97.0
+          },
+          "accuracy": 0.949685534591195,
+          "macro avg": {
+            "precision": 0.9652965401463682,
+            "recall": 0.8392785417822237,
+            "f1-score": 0.8879985911772476,
+            "support": 636.0
+          },
+          "weighted avg": {
+            "precision": 0.9515513918288651,
+            "recall": 0.949685534591195,
+            "f1-score": 0.945764754289461,
+            "support": 636.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "ham",
+          "spam"
+        ],
+        "confusion_matrix": [
+          [
+            538,
+            1
+          ],
+          [
+            31,
+            66
+          ]
+        ],
+        "batch_predict_ms": 175.86590000064461,
+        "amortized_ms_per_message": 0.27651871069283745
+      }
+    },
+    "tfidf_logistic": {
+      "config": {
+        "memory": null,
+        "transform_input": null,
+        "verbose": false,
+        "tfidf__analyzer": "word",
+        "tfidf__binary": false,
+        "tfidf__decode_error": "strict",
+        "tfidf__encoding": "utf-8",
+        "tfidf__input": "content",
+        "tfidf__lowercase": true,
+        "tfidf__max_df": 0.98,
+        "tfidf__max_features": 20000,
+        "tfidf__min_df": 2,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ],
+        "tfidf__norm": "l2",
+        "tfidf__preprocessor": null,
+        "tfidf__smooth_idf": true,
+        "tfidf__stop_words": null,
+        "tfidf__strip_accents": null,
+        "tfidf__sublinear_tf": true,
+        "tfidf__token_pattern": "(?u)\\b\\w\\w+\\b",
+        "tfidf__tokenizer": null,
+        "tfidf__use_idf": true,
+        "tfidf__vocabulary": null,
+        "classifier__C": 2,
+        "classifier__class_weight": null,
+        "classifier__dual": false,
+        "classifier__fit_intercept": true,
+        "classifier__intercept_scaling": 1,
+        "classifier__l1_ratio": null,
+        "classifier__max_iter": 500,
+        "classifier__multi_class": "deprecated",
+        "classifier__n_jobs": null,
+        "classifier__penalty": "l2",
+        "classifier__random_state": 42,
+        "classifier__solver": "lbfgs",
+        "classifier__tol": 0.0001,
+        "classifier__verbose": 0,
+        "classifier__warm_start": false
+      },
+      "config_sha256": "fdc12e3ab07871c295119b821e767bbdd1467d38066161ed0e003d2b8c07c4d4",
+      "fit_ms": 1343.349999999191,
+      "validation": {
+        "samples": 636,
+        "threshold": 0.5,
+        "macro_f1": 0.9370284560090298,
+        "average_precision": 0.9876418225035584,
+        "pr_auc_trapezoidal": 0.9875846868590865,
+        "classification_report": {
+          "ham": {
+            "precision": 0.9655797101449275,
+            "recall": 0.99812734082397,
+            "f1-score": 0.9815837937384899,
+            "support": 534.0
+          },
+          "spam": {
+            "precision": 0.9880952380952381,
+            "recall": 0.8137254901960784,
+            "f1-score": 0.8924731182795699,
+            "support": 102.0
+          },
+          "accuracy": 0.9685534591194969,
+          "macro avg": {
+            "precision": 0.9768374741200828,
+            "recall": 0.9059264155100242,
+            "f1-score": 0.9370284560090298,
+            "support": 636.0
+          },
+          "weighted avg": {
+            "precision": 0.9691906910426189,
+            "recall": 0.9685534591194969,
+            "f1-score": 0.9672924589950782,
+            "support": 636.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "ham",
+          "spam"
+        ],
+        "confusion_matrix": [
+          [
+            533,
+            1
+          ],
+          [
+            19,
+            83
+          ]
+        ],
+        "batch_predict_ms": 173.7814999978582,
+        "amortized_ms_per_message": 0.27324135219789025
+      },
+      "test": {
+        "samples": 636,
+        "threshold": 0.5,
+        "macro_f1": 0.9223034880571092,
+        "average_precision": 0.9822837532155176,
+        "pr_auc_trapezoidal": 0.9822083611038718,
+        "classification_report": {
+          "ham": {
+            "precision": 0.9590747330960854,
+            "recall": 1.0,
+            "f1-score": 0.9791099000908265,
+            "support": 539.0
+          },
+          "spam": {
+            "precision": 1.0,
+            "recall": 0.7628865979381443,
+            "f1-score": 0.8654970760233918,
+            "support": 97.0
+          },
+          "accuracy": 0.9638364779874213,
+          "macro avg": {
+            "precision": 0.9795373665480427,
+            "recall": 0.8814432989690721,
+            "f1-score": 0.9223034880571092,
+            "support": 636.0
+          },
+          "weighted avg": {
+            "precision": 0.9653164797779717,
+            "recall": 0.9638364779874213,
+            "f1-score": 0.9617821580553845,
+            "support": 636.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "ham",
+          "spam"
+        ],
+        "confusion_matrix": [
+          [
+            539,
+            0
+          ],
+          [
+            23,
+            74
+          ]
+        ],
+        "batch_predict_ms": 197.28390000091167,
+        "amortized_ms_per_message": 0.3101948113221882
+      }
+    },
+    "lsa128_logistic": {
+      "config": {
+        "memory": null,
+        "transform_input": null,
+        "verbose": false,
+        "tfidf__analyzer": "word",
+        "tfidf__binary": false,
+        "tfidf__decode_error": "strict",
+        "tfidf__encoding": "utf-8",
+        "tfidf__input": "content",
+        "tfidf__lowercase": true,
+        "tfidf__max_df": 0.98,
+        "tfidf__max_features": 20000,
+        "tfidf__min_df": 2,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ],
+        "tfidf__norm": "l2",
+        "tfidf__preprocessor": null,
+        "tfidf__smooth_idf": true,
+        "tfidf__stop_words": null,
+        "tfidf__strip_accents": null,
+        "tfidf__sublinear_tf": true,
+        "tfidf__token_pattern": "(?u)\\b\\w\\w+\\b",
+        "tfidf__tokenizer": null,
+        "tfidf__use_idf": true,
+        "tfidf__vocabulary": null,
+        "embedding__algorithm": "randomized",
+        "embedding__n_components": 128,
+        "embedding__n_iter": 5,
+        "embedding__n_oversamples": 10,
+        "embedding__power_iteration_normalizer": "auto",
+        "embedding__random_state": 42,
+        "embedding__tol": 0.0,
+        "norm__copy": true,
+        "norm__norm": "l2",
+        "classifier__C": 2,
+        "classifier__class_weight": null,
+        "classifier__dual": false,
+        "classifier__fit_intercept": true,
+        "classifier__intercept_scaling": 1,
+        "classifier__l1_ratio": null,
+        "classifier__max_iter": 500,
+        "classifier__multi_class": "deprecated",
+        "classifier__n_jobs": null,
+        "classifier__penalty": "l2",
+        "classifier__random_state": 42,
+        "classifier__solver": "lbfgs",
+        "classifier__tol": 0.0001,
+        "classifier__verbose": 0,
+        "classifier__warm_start": false
+      },
+      "config_sha256": "e75d093a1898f39c309444537e93b7c88a6ae6008a07c8387f89c82893fb1fca",
+      "fit_ms": 2378.731799999514,
+      "validation": {
+        "samples": 636,
+        "threshold": 0.5,
+        "macro_f1": 0.9644029850746269,
+        "average_precision": 0.9796818183924798,
+        "pr_auc_trapezoidal": 0.9795849192895754,
+        "classification_report": {
+          "ham": {
+            "precision": 0.9851301115241635,
+            "recall": 0.9925093632958801,
+            "f1-score": 0.9888059701492538,
+            "support": 534.0
+          },
+          "spam": {
+            "precision": 0.9591836734693877,
+            "recall": 0.9215686274509803,
+            "f1-score": 0.94,
+            "support": 102.0
+          },
+          "accuracy": 0.9811320754716981,
+          "macro avg": {
+            "precision": 0.9721568924967756,
+            "recall": 0.9570389953734302,
+            "f1-score": 0.9644029850746269,
+            "support": 636.0
+          },
+          "weighted avg": {
+            "precision": 0.9809688903266995,
+            "recall": 0.9811320754716981,
+            "f1-score": 0.980978597578147,
+            "support": 636.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "ham",
+          "spam"
+        ],
+        "confusion_matrix": [
+          [
+            530,
+            4
+          ],
+          [
+            8,
+            94
+          ]
+        ],
+        "batch_predict_ms": 244.56399999689893,
+        "amortized_ms_per_message": 0.38453459119009264
+      },
+      "test": {
+        "samples": 636,
+        "threshold": 0.5,
+        "macro_f1": 0.9447372052727616,
+        "average_precision": 0.9695293482804233,
+        "pr_auc_trapezoidal": 0.969418104471033,
+        "classification_report": {
+          "ham": {
+            "precision": 0.9711191335740073,
+            "recall": 0.9981447124304267,
+            "f1-score": 0.9844464775846294,
+            "support": 539.0
+          },
+          "spam": {
+            "precision": 0.9878048780487805,
+            "recall": 0.8350515463917526,
+            "f1-score": 0.9050279329608939,
+            "support": 97.0
+          },
+          "accuracy": 0.9732704402515723,
+          "macro avg": {
+            "precision": 0.9794620058113939,
+            "recall": 0.9165981294110896,
+            "f1-score": 0.9447372052727616,
+            "support": 636.0
+          },
+          "weighted avg": {
+            "precision": 0.9736639719608831,
+            "recall": 0.9732704402515723,
+            "f1-score": 0.9723339008102546,
+            "support": 636.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "ham",
+          "spam"
+        ],
+        "confusion_matrix": [
+          [
+            538,
+            1
+          ],
+          [
+            16,
+            81
+          ]
+        ],
+        "batch_predict_ms": 238.75780000162194,
+        "amortized_ms_per_message": 0.3754053459144999
+      }
+    },
+    "word_char_hybrid_logistic": {
+      "config": {
+        "memory": null,
+        "transform_input": null,
+        "verbose": false,
+        "features__n_jobs": null,
+        "features__transformer_weights": null,
+        "features__verbose": false,
+        "features__verbose_feature_names_out": true,
+        "features__word__analyzer": "word",
+        "features__word__binary": false,
+        "features__word__decode_error": "strict",
+        "features__word__encoding": "utf-8",
+        "features__word__input": "content",
+        "features__word__lowercase": true,
+        "features__word__max_df": 0.98,
+        "features__word__max_features": 20000,
+        "features__word__min_df": 2,
+        "features__word__ngram_range": [
+          1,
+          2
+        ],
+        "features__word__norm": "l2",
+        "features__word__preprocessor": null,
+        "features__word__smooth_idf": true,
+        "features__word__stop_words": null,
+        "features__word__strip_accents": null,
+        "features__word__sublinear_tf": true,
+        "features__word__token_pattern": "(?u)\\b\\w\\w+\\b",
+        "features__word__tokenizer": null,
+        "features__word__use_idf": true,
+        "features__word__vocabulary": null,
+        "features__char__analyzer": "char_wb",
+        "features__char__binary": false,
+        "features__char__decode_error": "strict",
+        "features__char__encoding": "utf-8",
+        "features__char__input": "content",
+        "features__char__lowercase": true,
+        "features__char__max_df": 1.0,
+        "features__char__max_features": 30000,
+        "features__char__min_df": 3,
+        "features__char__ngram_range": [
+          3,
+          5
+        ],
+        "features__char__norm": "l2",
+        "features__char__preprocessor": null,
+        "features__char__smooth_idf": true,
+        "features__char__stop_words": null,
+        "features__char__strip_accents": null,
+        "features__char__sublinear_tf": true,
+        "features__char__token_pattern": "(?u)\\b\\w\\w+\\b",
+        "features__char__tokenizer": null,
+        "features__char__use_idf": true,
+        "features__char__vocabulary": null,
+        "classifier__C": 2,
+        "classifier__class_weight": null,
+        "classifier__dual": false,
+        "classifier__fit_intercept": true,
+        "classifier__intercept_scaling": 1,
+        "classifier__l1_ratio": null,
+        "classifier__max_iter": 500,
+        "classifier__multi_class": "deprecated",
+        "classifier__n_jobs": null,
+        "classifier__penalty": "l2",
+        "classifier__random_state": 42,
+        "classifier__solver": "lbfgs",
+        "classifier__tol": 0.0001,
+        "classifier__verbose": 0,
+        "classifier__warm_start": false
+      },
+      "config_sha256": "243f1f0f0a9dcd9ef2b103ca0ed9797a02ecdde0590ad9cdc55f6bb96668f6f5",
+      "fit_ms": 6464.2277999992075,
+      "validation": {
+        "samples": 636,
+        "threshold": 0.5,
+        "macro_f1": 0.9602971471377739,
+        "average_precision": 0.9919597168628027,
+        "pr_auc_trapezoidal": 0.9919232756387488,
+        "classification_report": {
+          "ham": {
+            "precision": 0.9779816513761468,
+            "recall": 0.99812734082397,
+            "f1-score": 0.9879518072289156,
+            "support": 534.0
+          },
+          "spam": {
+            "precision": 0.989010989010989,
+            "recall": 0.8823529411764706,
+            "f1-score": 0.9326424870466321,
+            "support": 102.0
+          },
+          "accuracy": 0.9795597484276729,
+          "macro avg": {
+            "precision": 0.9834963201935679,
+            "recall": 0.9402401410002204,
+            "f1-score": 0.9602971471377739,
+            "support": 636.0
+          },
+          "weighted avg": {
+            "precision": 0.9797505074119235,
+            "recall": 0.9795597484276729,
+            "f1-score": 0.9790814445581721,
+            "support": 636.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "ham",
+          "spam"
+        ],
+        "confusion_matrix": [
+          [
+            533,
+            1
+          ],
+          [
+            12,
+            90
+          ]
+        ],
+        "batch_predict_ms": 1326.1485000002722,
+        "amortized_ms_per_message": 2.085139150943824
+      },
+      "test": {
+        "samples": 636,
+        "threshold": 0.5,
+        "macro_f1": 0.9547008547008548,
+        "average_precision": 0.9880526321874885,
+        "pr_auc_trapezoidal": 0.9880046129560901,
+        "classification_report": {
+          "ham": {
+            "precision": 0.9746835443037974,
+            "recall": 1.0,
+            "f1-score": 0.9871794871794872,
+            "support": 539.0
+          },
+          "spam": {
+            "precision": 1.0,
+            "recall": 0.8556701030927835,
+            "f1-score": 0.9222222222222223,
+            "support": 97.0
+          },
+          "accuracy": 0.9779874213836478,
+          "macro avg": {
+            "precision": 0.9873417721518987,
+            "recall": 0.9278350515463918,
+            "f1-score": 0.9547008547008548,
+            "support": 636.0
+          },
+          "weighted avg": {
+            "precision": 0.9785447018549479,
+            "recall": 0.9779874213836478,
+            "f1-score": 0.9772724829328603,
+            "support": 636.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "ham",
+          "spam"
+        ],
+        "confusion_matrix": [
+          [
+            539,
+            0
+          ],
+          [
+            14,
+            83
+          ]
+        ],
+        "batch_predict_ms": 1395.2662000010605,
+        "amortized_ms_per_message": 2.1938147798758814
+      }
+    }
+  },
+  "selected_on_validation": "lsa128_logistic",
+  "deployment": "EXPERIMENT_ONLY",
+  "provider_calls": 0,
+  "private_training_messages": 0,
+  "training_script_sha256": "2d32257e4adda532e0fdd19f0b0ef94746073a7fa4ddb574c1e9c6973a7b1c67",
+  "environment": {
+    "python": "3.12.7",
+    "sklearn": "1.7.2",
+    "numpy": "2.5.5",
+    "cpu_threads": 2
+  },
+  "limitations": [
+    "Historical mainly English public spam corpus; not Portuguese LifeFlow categories/priorities.",
+    "Normalization reduces exact/template leakage; no guarantee against semantic near duplicates or author leakage.",
+    "Single holdout; no production quality claim or automatic deployment.",
+    "LSA is a local learned latent embedding, not a pretrained Transformer. LLM/Transformer not evaluated on this corpus to preserve quota and avoid unjustified downloads.",
+    "Latency is measured on this computer in batch; amortized timing is not online p95. Cost is local CPU, no provider charges."
+  ]
+}

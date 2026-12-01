@@ -1,3 +1,4 @@
+import { assertCapabilitySession } from '../security/capability-session';
 import {
   Controller,
   Post,
@@ -71,6 +72,7 @@ export class ProductivityToolsController {
       }))
     )
       throw new UnauthorizedException();
+    await assertCapabilitySession(this.tasks.prisma, context);
     let result: unknown;
     if (this.commands.isWrite(tool)) {
       if (typeof context.approvalId !== 'string')

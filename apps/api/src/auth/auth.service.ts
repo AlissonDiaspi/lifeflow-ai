@@ -1,8 +1,4 @@
-
-import {
-  Injectable,
-  UnauthorizedException,
-} from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import * as argon2 from 'argon2';
@@ -31,9 +27,7 @@ export class AuthService {
   }
 
   private getRefreshExpiration(): Date {
-    const days = Number(
-      this.configService.get('REFRESH_TOKEN_DAYS', '7'),
-    );
+    const days = Number(this.configService.get('REFRESH_TOKEN_DAYS', '7'));
 
     return new Date(Date.now() + days * 24 * 60 * 60 * 1000);
   }
@@ -72,10 +66,7 @@ export class AuthService {
       throw new UnauthorizedException('Invalid credentials');
     }
 
-    const validPassword = await argon2.verify(
-      user.passwordHash,
-      dto.password,
-    );
+    const validPassword = await argon2.verify(user.passwordHash, dto.password);
 
     if (!validPassword) {
       throw new UnauthorizedException('Invalid credentials');
@@ -83,18 +74,43 @@ export class AuthService {
 
     const refreshToken = this.generateRefreshToken();
 
-    const session = await this.prisma.session.create({
-      data: {
-        userId: user.id,
-        refreshTokenHash: this.hashToken(refreshToken),
-        expiresAt: this.getRefreshExpiration(),
-      },
+    // Bound retained active sessions, serialized with account deletion and other logins.
+    const session = await this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "User" WHERE id=${user.id} AND "isActive" FOR UPDATE`;
+      const active = await tx.user.findFirst({
+        where: { id: user.id, isActive: true },
+        select: { id: true },
+      });
+      if (!active) throw new UnauthorizedException('Invalid credentials');
+      const keep = await tx.session.findMany({
+        where: {
+          userId: user.id,
+          revokedAt: null,
+          expiresAt: { gt: new Date() },
+        },
+        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        take: 9,
+        select: { id: true },
+      });
+      await tx.session.updateMany({
+        where: {
+          userId: user.id,
+          revokedAt: null,
+          expiresAt: { gt: new Date() },
+          id: { notIn: keep.map((s) => s.id) },
+        },
+        data: { revokedAt: new Date() },
+      });
+      return tx.session.create({
+        data: {
+          userId: user.id,
+          refreshTokenHash: this.hashToken(refreshToken),
+          expiresAt: this.getRefreshExpiration(),
+        },
+      });
     });
 
-    const accessToken = await this.generateAccessToken(
-      user.id,
-      session.id,
-    );
+    const accessToken = await this.generateAccessToken(user.id, session.id);
 
     return {
       accessToken,
@@ -130,9 +146,7 @@ export class AuthService {
       session.expiresAt <= new Date() ||
       !session.user.isActive
     ) {
-      throw new UnauthorizedException(
-        'Session expired or revoked',
-      );
+      throw new UnauthorizedException('Session expired or revoked');
     }
 
     const newRefreshToken = this.generateRefreshToken();
@@ -155,9 +169,7 @@ export class AuthService {
     });
 
     if (updated.count !== 1) {
-      throw new UnauthorizedException(
-        'Refresh token already used or expired',
-      );
+      throw new UnauthorizedException('Refresh token already used or expired');
     }
 
     const accessToken = await this.generateAccessToken(

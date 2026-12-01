@@ -94,6 +94,30 @@ export class GmailDraftsService {
     if (!draft) throw new NotFoundException('Gmail draft not found');
     return draft;
   }
+  async list(userId: string, accountId: string, offset = 0) {
+    if (!Number.isInteger(offset) || offset < 0 || offset > 10000)
+      throw new BadRequestException('Invalid draft offset');
+    const account = await this.prisma.gmailAccount.findFirst({
+      where: { id: accountId, userId, isActive: true },
+      select: { id: true },
+    });
+    if (!account) throw new NotFoundException('Gmail account not found');
+    return this.prisma.gmailReplyDraft.findMany({
+      where: { gmailAccountId: accountId },
+      orderBy: [{ updatedAt: 'desc' }, { id: 'desc' }],
+      skip: offset,
+      take: 50,
+      select: {
+        id: true,
+        gmailAccountId: true,
+        toAddress: true,
+        subject: true,
+        body: true,
+        status: true,
+        replyToMessageId: true,
+      },
+    });
+  }
   async edit(userId: string, draftId: string, input: DraftInput) {
     const draft = await this.get(userId, draftId);
     if (draft.status !== 'DRAFT')

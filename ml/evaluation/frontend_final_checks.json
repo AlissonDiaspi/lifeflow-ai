@@ -1,0 +1,196 @@
+{
+  "version": "phase12-final-checks-v1",
+  "generatedAt": "2026-11-30T23:52:46.204267+00:00",
+  "status": "PASSED",
+  "phase13Started": false,
+  "checks": {
+    "frontendBuildTypesLintUnitPassed": true,
+    "sourceMatchesCheckedBuild": true,
+    "allApiSuitesPassed": true,
+    "desktopMobileBrowserPassed": true,
+    "originalRowsAndFixtureCleanupPassed": true,
+    "dependencyKnownAdvisoriesZero": true,
+    "noPatternSecretsOrTrackedEnv": true,
+    "noConfiguredSecretsInPublicChunks": true,
+    "productionCspWithoutUnsafeEval": true,
+    "noTemporarySchemas": true,
+    "migrationsUnchanged": true,
+    "localServicesHealthy": true,
+    "bffAuthenticationAndCsrf": true,
+    "freePrivateAiBlocked": true,
+    "whitespacePassed": true
+  },
+  "tests": {
+    "api": [
+      {
+        "name": "unit",
+        "passed": 143,
+        "failed": 0,
+        "skipped": 0,
+        "success": true,
+        "reportSha256": "208dec0643ad6a83076e0cf40f0037af404dcc3a5fd846f49e4085d84f0fa655"
+      },
+      {
+        "name": "gmail",
+        "passed": 105,
+        "failed": 0,
+        "skipped": 0,
+        "success": true,
+        "reportSha256": "dd023c550ba134fcf8392f84f29d21be502be331ef5fb4d2757557e1a1632810"
+      },
+      {
+        "name": "memory",
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0,
+        "success": true,
+        "reportSha256": "51952b2e09dbb525a3c884258558ec671a1a0c6130c3ce8a967ae40be6623f84"
+      },
+      {
+        "name": "documents",
+        "passed": 23,
+        "failed": 0,
+        "skipped": 0,
+        "success": true,
+        "reportSha256": "86770ab7515aeaad546de1c56e2845d6033808afd4d8b29c753657f8799ab8cd"
+      },
+      {
+        "name": "tasks",
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0,
+        "success": true,
+        "reportSha256": "64a0bcbbd5305c4c354d05a6f647ecde83eee4bbe8303dbe458fd5d74e4a2df2"
+      },
+      {
+        "name": "calendar",
+        "passed": 36,
+        "failed": 0,
+        "skipped": 0,
+        "success": true,
+        "reportSha256": "8e8eb67952acb68f00d63107c672ace95ac453fc200a7225027661c211ffd87f"
+      },
+      {
+        "name": "automations",
+        "passed": 40,
+        "failed": 0,
+        "skipped": 0,
+        "success": true,
+        "reportSha256": "981a076d9fc1d859e36f2d7901c25c2973f496783737f10f0d4e2789903bfa62"
+      },
+      {
+        "name": "assistant",
+        "passed": 27,
+        "failed": 0,
+        "skipped": 0,
+        "success": true,
+        "reportSha256": "d540d785494140792cf2b3abe4b40068b42826412f12d73593cc5b87ff5d03c4"
+      },
+      {
+        "name": "security",
+        "passed": 20,
+        "failed": 0,
+        "skipped": 0,
+        "success": true,
+        "reportSha256": "50bc26384bb87b25e3481c0790a916af5f1d567d9dbb8741004f4f47ae517cab"
+      },
+      {
+        "name": "e2e",
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "success": true,
+        "reportSha256": "4ad9ca72642471cef2511ec829f15d2a51a3c406ca37afe6c2fdb1a61e7ec2f7"
+      }
+    ],
+    "frontendUnit": {
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "browser": {
+      "expected": 22,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "duration": 45962.007
+    },
+    "totalPassed": 473
+  },
+  "frontendChecks": {
+    "generatedAt": "2026-11-30T23:52:07.402773+00:00",
+    "status": "PASSED",
+    "checks": [
+      {
+        "check": "build",
+        "exitCode": 0,
+        "logSha256": "72267a0d7d38532fd536190dac44b003ed782cadeb8ca58269478332531d2c86"
+      },
+      {
+        "check": "typecheck",
+        "exitCode": 0,
+        "logSha256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92"
+      },
+      {
+        "check": "lint",
+        "exitCode": 0,
+        "logSha256": "050c69da23536758722729aeda55a8d0fb9d557495ef6d33d70873a3b64a71c1"
+      },
+      {
+        "check": "unit",
+        "exitCode": 0,
+        "logSha256": "e394e9591b707c2a6b36b0dc3f99481d3f7b9ca35e8b6ff5a282f267ff50ea77"
+      }
+    ],
+    "unitTests": {
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "frontendSourceSha256": "5b134f493e3366929909d8e4427c2dd8b161f2d2965d43faab193d089a06decc"
+  },
+  "dependencies": {
+    "knownAdvisories": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "lockfileSha256": "6b197e8e6e1d5d4d91f79c03bb8dd79934833949233c3d6c48f451118efafdd6",
+    "auditSha256": "fccc672be5ba4ead56b15ae395234cae02fc84ab6d4de3f5c6ca0f18683fa9ec",
+    "scope": "Known advisory databases, not a guarantee that dependencies are vulnerability-free."
+  },
+  "secretScan": {
+    "gitVisibleTextFilesChecked": 500,
+    "findings": [],
+    "skipped": [
+      "docs/assets/phase12-landing-desktop.png",
+      "docs/assets/phase12-landing-mobile.png",
+      "apps/ai-service/requirements.txt",
+      "lifeflow_backup.dump"
+    ],
+    "publicJsChunksChecked": 31,
+    "publicSecretFindings": [],
+    "scope": "Working-tree patterns and configured secrets in public JS chunks; not forensic Git-history or operating-system scanning."
+  },
+  "http": {
+    "frontend": 200,
+    "api": 200,
+    "ai": 200,
+    "bffWithoutSession": 401,
+    "internalToolThroughBff": 404,
+    "untrustedMutationOrigin": 403
+  },
+  "privateAiAllowed": false,
+  "migrations": 29,
+  "temporarySchemas": 0,
+  "geminiCallsThisPhase": 0,
+  "evidenceSha256": {
+    "live": "e24ad84fd40c3fd30489052c88721642cac29bdca776a1a36f336524e7661e30",
+    "browser": "5d4533699b13e6501155d06b1044a430a8e80f308eef5c7a917c7294d87434ab",
+    "unit": "e394e9591b707c2a6b36b0dc3f99481d3f7b9ca35e8b6ff5a282f267ff50ea77"
+  }
+}

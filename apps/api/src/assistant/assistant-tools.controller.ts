@@ -8,7 +8,8 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
-import { IsString, MinLength, MaxLength } from 'class-validator';
+import { IsString, MinLength, MaxLength, IsUUID } from 'class-validator';
+import { assertCapabilitySession } from '../security/capability-session';
 import { SkipThrottle } from '@nestjs/throttler';
 import { secureEqual } from '../gmail/gmail-tool.controller';
 import { modelSafeValue } from '../gmail/gmail-model-safety';
@@ -17,6 +18,9 @@ import { CentralPlanner } from './central-planner.service';
 import { CentralPlanDto } from './assistant.controller';
 class MemoryRecallDto {
   @IsString() @MinLength(1) @MaxLength(1000) query!: string;
+}
+class ContextDto {
+  @IsUUID() conversationId!: string;
 }
 @Controller('internal/assistant')
 @SkipThrottle({ auth: true })
@@ -53,7 +57,18 @@ export class AssistantToolsController {
       }))
     )
       throw new UnauthorizedException();
-    return context.userId;
+    await assertCapabilitySession(this.planner.prisma, context);
+    return context;
+  }
+  @Post('context') @HttpCode(200) async context(
+    @Headers('x-internal-api-key') key: string | undefined,
+    @Headers('x-gmail-capability') token: string | undefined,
+    @Body() dto: ContextDto,
+  ) {
+    const authorized = await this.owner(key, token);
+    if (authorized.conversationId !== dto.conversationId)
+      throw new UnauthorizedException();
+    return { conversationId: authorized.conversationId };
   }
   @Post('plan') @HttpCode(200) async plan(
     @Headers('x-internal-api-key') key: string | undefined,
@@ -61,7 +76,10 @@ export class AssistantToolsController {
     @Body() dto: CentralPlanDto,
   ) {
     return modelSafeValue(
-      await this.planner.prepare(await this.owner(key, token), dto.day),
+      await this.planner.prepare(
+        (await this.owner(key, token)).userId,
+        dto.day,
+      ),
     );
   }
   @Post('memory') @HttpCode(200) async memory(
@@ -73,7 +91,7 @@ export class AssistantToolsController {
       kind: 'MEMORY_RECALL',
       scope: 'local-non-private',
       memories: await this.memories.context(
-        await this.owner(key, token),
+        (await this.owner(key, token)).userId,
         dto.query,
       ),
     });

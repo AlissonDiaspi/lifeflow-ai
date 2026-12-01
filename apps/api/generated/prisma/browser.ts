@@ -28,6 +28,11 @@ export type SystemHealth = Prisma.SystemHealthModel
  */
 export type GeminiDailyUsage = Prisma.GeminiDailyUsageModel
 /**
+ * Model ModelObservation
+ *
+ */
+export type ModelObservation = Prisma.ModelObservationModel
+/**
  * Model User
  *
  */
@@ -142,6 +147,31 @@ export type PersonalMemory = Prisma.PersonalMemoryModel
  *
  */
 export type Session = Prisma.SessionModel
+/**
+ * Model SecurityAudit
+ *
+ */
+export type SecurityAudit = Prisma.SecurityAuditModel
+/**
+ * Model HttpRateLimit
+ *
+ */
+export type HttpRateLimit = Prisma.HttpRateLimitModel
+/**
+ * Model AccountDeletion
+ *
+ */
+export type AccountDeletion = Prisma.AccountDeletionModel
+/**
+ * Model GeminiCircuit
+ *
+ */
+export type GeminiCircuit = Prisma.GeminiCircuitModel
+/**
+ * Model IntegrationFence
+ *
+ */
+export type IntegrationFence = Prisma.IntegrationFenceModel
 /**
  * Model Conversation
  *

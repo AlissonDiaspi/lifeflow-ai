@@ -1,0 +1,202 @@
+export type User = { id: string; name: string; email: string; sessionId?: string };
+export type Priority = 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT';
+export type Task = {
+  id: string;
+  title: string;
+  description: string | null;
+  status: 'TODO' | 'IN_PROGRESS' | 'DONE' | 'CANCELLED';
+  priority: Priority;
+  version: number;
+  dueAt: string | null;
+  remindAt: string | null;
+  estimateMinutes: number;
+  isPrivate: boolean;
+  parentId: string | null;
+  category?: { id: string; name: string; color: string | null } | null;
+  children?: Pick<Task, 'id' | 'title' | 'status' | 'version'>[];
+  overdue?: boolean;
+};
+export type Account = {
+  id: string;
+  email: string;
+  isActive?: boolean;
+  lastSyncedAt?: string;
+  syncStatus?: string;
+};
+export type Mail = {
+  id: string;
+  gmailThreadId?: string | null;
+  subject: string | null;
+  fromAddress?: string | null;
+  toAddresses?: string[];
+  receivedAt?: string | null;
+  isUnread?: boolean;
+  aiSummary?: string | null;
+  bodyText?: string | null;
+  snippet?: string | null;
+  category?: string | null;
+  priority?: Priority | null;
+  deadlineAt?: string | null;
+  requiresAction?: boolean;
+  requiresReply?: boolean;
+  actionDescription?: string | null;
+  analysis?: Record<string, unknown> | null;
+};
+export type Draft = {
+  id: string;
+  gmailAccountId: string;
+  toAddress: string;
+  subject: string;
+  body: string;
+  status: string;
+  replyToMessageId?: string | null;
+};
+export type Approval = {
+  id: string;
+  toolName: string;
+  arguments: Record<string, unknown>;
+  status: string;
+  createdAt?: string;
+};
+export type Conversation = {
+  id: string;
+  title: string;
+  updatedAt: string;
+  messages?: Message[];
+  approvals?: Approval[];
+};
+export type Message = { id: string; role: string; content: string; createdAt?: string };
+export type ChatResult = {
+  conversationId: string;
+  assistantMessage: Message | null;
+  pendingApproval: Approval | null;
+  executionId?: string;
+  structuredOutput?: Record<string, unknown> | null;
+};
+export type Execution = {
+  id: string;
+  status: string;
+  errorCode?: string;
+  conversationId: string;
+  response?: ChatResult | null;
+  trace?: unknown[];
+};
+export type Revision = {
+  id: string;
+  version: number;
+  filename: string;
+  format: string;
+  byteSize: number;
+  status: string;
+  summary?: string | Record<string, unknown> | null;
+  analysis?: Record<string, unknown> | null;
+  lastError?: string | null;
+};
+export type Document = {
+  id: string;
+  title: string;
+  currentVersion: number;
+  updatedAt: string;
+  revisions: Revision[];
+  jobs?: { kind: string; status: string; attempts: number; lastError?: string }[];
+};
+export type Memory = {
+  id: string;
+  content: string;
+  kind: 'FACT' | 'PREFERENCE' | 'EPISODE' | 'SUMMARY';
+  version: number;
+  importance: number;
+  isPrivate: boolean;
+  expiresAt: string | null;
+  status: string;
+  createdAt: string;
+};
+export type Calendar = {
+  id: string;
+  accountId: string;
+  summary: string;
+  timezone: string;
+  accessRole: string;
+  primary: boolean;
+  enabled: boolean;
+  syncStatus: string;
+  syncedAt: string | null;
+};
+export type EventTime = { dateTime?: string; date?: string; timeZone?: string };
+export type CalendarEvent = {
+  id: string;
+  calendarId: string;
+  title: string;
+  description?: string | null;
+  location?: string | null;
+  start: EventTime;
+  end: EventTime;
+  status?: string;
+  recurringEventId?: string | null;
+  recurrence?: string[];
+  isPrivate?: boolean;
+};
+export type Routine = {
+  id: string;
+  name: string;
+  isActive: boolean;
+  version: number;
+  series: Series[];
+};
+export type Series = {
+  id: string;
+  title: string;
+  isActive: boolean;
+  version: number;
+  frequency: string;
+  nextOccurrenceAt?: string;
+  timezone: string;
+  estimateMinutes: number;
+  routineId?: string | null;
+};
+export type AutomationRule = {
+  id: string;
+  name: string;
+  enabled: boolean;
+  trigger: string;
+  action: string;
+  timezone: string;
+  nextRunAt?: string | null;
+};
+export type AutomationRun = {
+  id: string;
+  status: string;
+  rule?: { name: string; action: string };
+  createdAt: string;
+  preview?: Record<string, unknown>;
+  result?: Record<string, unknown>;
+  errorCode?: string | null;
+  approved?: boolean | null;
+};
+export type Notice = {
+  id: string;
+  title?: string;
+  body?: string;
+  message?: string;
+  kind: string;
+  readAt: string | null;
+  createdAt: string;
+  task?: { id: string; title: string; dueAt: string | null };
+  runId?: string;
+  run?: { status: string };
+};
+export type Session = { id: string; createdAt: string; expiresAt: string };
+export type SearchHit = {
+  id?: string;
+  documentId?: string;
+  messageId?: string;
+  content?: string;
+  text?: string;
+  subject?: string;
+  title?: string;
+  location?: string;
+  reference?: string;
+  score?: number;
+  snippet?: string;
+};
+export type AIStatus = { private_ai_allowed?: boolean; status?: string; release?: string };

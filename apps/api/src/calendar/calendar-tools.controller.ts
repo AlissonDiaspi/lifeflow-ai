@@ -1,3 +1,4 @@
+import { assertCapabilitySession } from '../security/capability-session';
 import {
   Controller,
   Post,
@@ -65,6 +66,7 @@ export class CalendarToolsController {
       }))
     )
       throw new UnauthorizedException();
+    await assertCapabilitySession(this.calendars.prisma, context);
     let result: unknown;
     const args = dto.args;
     const string = (name: string, max = 1024) => {

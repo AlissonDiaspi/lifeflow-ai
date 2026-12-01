@@ -1,4 +1,3 @@
-
 import { Test, TestingModule } from '@nestjs/testing';
 import { UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
@@ -26,7 +25,11 @@ describe('AuthService', () => {
   };
 
   const prismaServiceMock = {
+    $transaction: jest.fn(),
+    $queryRaw: jest.fn(),
+    user: { findFirst: jest.fn() },
     session: {
+      findMany: jest.fn(),
       create: jest.fn(),
       findUnique: jest.fn(),
       updateMany: jest.fn(),
@@ -43,6 +46,12 @@ describe('AuthService', () => {
 
   beforeEach(async () => {
     jest.clearAllMocks();
+    prismaServiceMock.$transaction.mockImplementation(
+      (work: (tx: unknown) => unknown) => work(prismaServiceMock),
+    );
+    prismaServiceMock.$queryRaw.mockResolvedValue([{ id: user.id }]);
+    prismaServiceMock.user.findFirst.mockResolvedValue({ id: user.id });
+    prismaServiceMock.session.findMany.mockResolvedValue([]);
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -63,11 +72,14 @@ describe('AuthService', () => {
   });
 
   it('should register a user with a hashed password', async () => {
-    usersServiceMock.create.mockImplementation(async (data) => ({
-      id: 'user-123',
-      name: data.name,
-      email: data.email,
-    }));
+    usersServiceMock.create.mockImplementation(
+      (data: { name: string; email: string }) =>
+        Promise.resolve({
+          id: 'user-123',
+          name: data.name,
+          email: data.email,
+        }),
+    );
 
     const result = await service.register({
       name: 'Usuario Teste',
@@ -77,15 +89,14 @@ describe('AuthService', () => {
 
     expect(result.email).toBe('teste@lifeflow.local');
 
-    const createData = usersServiceMock.create.mock.calls[0][0];
+    const createData = (
+      usersServiceMock.create.mock.calls as [{ passwordHash: string }][]
+    )[0][0];
 
     expect(createData.passwordHash).not.toBe('SenhaSegura12345');
 
     expect(
-      await argon2.verify(
-        createData.passwordHash,
-        'SenhaSegura12345',
-      ),
+      await argon2.verify(createData.passwordHash, 'SenhaSegura12345'),
     ).toBe(true);
   });
 
@@ -160,9 +171,9 @@ describe('AuthService', () => {
       user,
     });
 
-    await expect(
-      service.refresh('expired-refresh-token'),
-    ).rejects.toThrow(UnauthorizedException);
+    await expect(service.refresh('expired-refresh-token')).rejects.toThrow(
+      UnauthorizedException,
+    );
   });
 
   it('should reject reused refresh tokens', async () => {
@@ -178,9 +189,9 @@ describe('AuthService', () => {
       count: 0,
     });
 
-    await expect(
-      service.refresh('already-used-token'),
-    ).rejects.toThrow(UnauthorizedException);
+    await expect(service.refresh('already-used-token')).rejects.toThrow(
+      UnauthorizedException,
+    );
   });
 
   it('should revoke a session on logout', async () => {
@@ -195,7 +206,7 @@ describe('AuthService', () => {
     expect(prismaServiceMock.session.updateMany).toHaveBeenCalledWith(
       expect.objectContaining({
         data: {
-          revokedAt: expect.any(Date),
+          revokedAt: expect.any(Date) as unknown,
         },
       }),
     );

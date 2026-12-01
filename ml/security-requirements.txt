@@ -1,0 +1,2 @@
+# Operator audit tooling only, not application runtime.
+pip-audit==2.9.0

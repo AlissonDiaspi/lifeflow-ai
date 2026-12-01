@@ -18,6 +18,7 @@ def test_budget_day_follows_pacific_reset():
 
 @pytest.mark.asyncio
 async def test_budget_denial_never_calls_provider(monkeypatch):
+    monkeypatch.setattr(settings,'GEMINI_DATA_HANDLING','no_training')
     reserve = AsyncMock(side_effect=GeminiFailure('LOCAL_DAILY_BUDGET',True))
     monkeypatch.setattr('app.services.gemini_budget.reserve_request', reserve)
     provider = SimpleNamespace(generate_content=AsyncMock(),embed_content=AsyncMock())

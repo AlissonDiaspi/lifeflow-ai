@@ -1,0 +1,41 @@
+{
+  "node_initial": {
+    "info": 0,
+    "low": 0,
+    "moderate": 2,
+    "high": 1,
+    "critical": 0
+  },
+  "node_final": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+  },
+  "python_pinned_packages_checked": 67,
+  "python_known_advisories": 0,
+  "node_initial_advisories": [
+    {
+      "package": "glob",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4"
+    },
+    {
+      "package": "minimatch",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249"
+    },
+    {
+      "package": "effect",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-7589-6fvf-x4pw"
+    }
+  ],
+  "scope": "Known-advisory databases, not proof of absence of vulnerabilities; Python scan covers the listed pinned requirements.",
+  "reports": {
+    "phase11-node-all-audit.json": "3614c2714fc34efa0043eb8b8ec447febc8a018b5a31860dec8d56ecdc560309",
+    "phase11-node-all-audit-final.json": "0ec75046609e1156a14c1e855f39e9550a0b894e01c98e9351fa4035beb970bf",
+    "phase11-python-audit.json": "262d4a59494697e9510533531c2da013c2a272af0434f1f9161efe8a5cdd03e3"
+  }
+}

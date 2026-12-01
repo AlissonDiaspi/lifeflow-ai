@@ -6,6 +6,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import type { OAuth2Client } from 'google-auth-library';
+import { google } from 'googleapis';
 
 import { GmailService } from './gmail.service';
 import { GmailCryptoService } from './gmail-crypto.service';
@@ -18,7 +19,13 @@ describe('GmailService — OAuth 2.0', () => {
   const accountId = 'gmail-1';
 
   const prisma = {
+    $transaction: jest.fn(),
+    $queryRaw: jest.fn(),
+    integrationFence: { findUnique: jest.fn(), upsert: jest.fn() },
+    gmailReplyDraft: { count: jest.fn() },
+    calendarAccount: { findFirst: jest.fn() },
     gmailOAuthState: {
+      deleteMany: jest.fn(),
       create: jest.fn(),
       delete: jest.fn(),
     },
@@ -83,6 +90,12 @@ describe('GmailService — OAuth 2.0', () => {
   };
 
   beforeEach(() => {
+    prisma.integrationFence.findUnique.mockResolvedValue(null);
+    prisma.$transaction.mockImplementation((work: (tx: unknown) => unknown) =>
+      work(prisma),
+    );
+    prisma.gmailReplyDraft.count.mockResolvedValue(0);
+    prisma.calendarAccount.findFirst.mockResolvedValue(null);
     jest.clearAllMocks();
 
     service = new GmailService(
@@ -319,6 +332,66 @@ describe('GmailService — OAuth 2.0', () => {
   });
 
   describe('Desconexão', () => {
+    it('rejeita callback consumido antes de uma desconexão concorrente', async () => {
+      let entered!: () => void,
+        release!: (value: {
+          tokens: {
+            access_token: string;
+            refresh_token: string;
+            scope: string;
+          };
+        }) => void;
+      const started = new Promise<void>((resolve) => {
+        entered = resolve;
+      });
+      oauth.getToken.mockImplementation(() => {
+        entered();
+        return new Promise((resolve) => {
+          release = resolve;
+        });
+      });
+      const profile = jest.spyOn(google, 'oauth2').mockReturnValue({
+        userinfo: {
+          get: jest.fn().mockResolvedValue({
+            data: { id: 'google-fixture', email: 'fixture@example.test' },
+          }),
+        },
+      } as unknown as ReturnType<typeof google.oauth2>);
+      const attempt = expect(
+        service.callback('valid-state', 'code'),
+      ).rejects.toBeInstanceOf(BadRequestException);
+      await started;
+      prisma.integrationFence.findUnique.mockResolvedValue({ epoch: 1 });
+      release({
+        tokens: {
+          access_token: 'late-access',
+          refresh_token: 'late-refresh',
+          scope:
+            'https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.send https://www.googleapis.com/auth/userinfo.email',
+        },
+      });
+      try {
+        await attempt;
+      } finally {
+        profile.mockRestore();
+      }
+      expect(prisma.integrationFence.findUnique).toHaveBeenCalled();
+      expect(prisma.gmailAccount.upsert).not.toHaveBeenCalled();
+    });
+    it('preserva a autorização Calendar compartilhada e bloqueia perda de recibo de envio incerto', async () => {
+      prisma.gmailReplyDraft.count.mockResolvedValueOnce(1);
+      await expect(
+        service.disconnect(userId, accountId),
+      ).rejects.toBeInstanceOf(ConflictException);
+      expect(prisma.gmailAccount.delete).not.toHaveBeenCalled();
+      prisma.calendarAccount.findFirst.mockResolvedValueOnce({
+        id: 'shared-calendar',
+      });
+      expect(
+        (await service.disconnect(userId, accountId)).googleRevocation,
+      ).toBe('not_requested_shared_google_grant');
+      expect(oauth.revokeToken).not.toHaveBeenCalled();
+    });
     it('remove a conexão e revoga o token', async () => {
       const result = await service.disconnect(userId, accountId);
 

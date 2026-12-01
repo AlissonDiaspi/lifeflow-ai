@@ -1,0 +1,216 @@
+{
+  "version": "phase11-final-closure-v1",
+  "generated_at": "2026-11-30T03:13:55.487049+00:00",
+  "status": "PASSED",
+  "phase12_started": false,
+  "tests": {
+    "api": [
+      {
+        "name": "unit",
+        "passed": 143,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "31ed5939ecaf87f5c9d2a78586629ac66b4c8d3b74a07bcfe4e006778ef01c77"
+      },
+      {
+        "name": "gmail",
+        "passed": 105,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "19833a2ee63ddf46a6514edce2d1bf66b7d3ee2bc933bbeb189e07c819628c35"
+      },
+      {
+        "name": "memory",
+        "passed": 12,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "9e56cc64b07bd02ad5d278c5304aa51e6e5071b10a8b2224b8b92d7fbe421e83"
+      },
+      {
+        "name": "documents",
+        "passed": 23,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "3985027df7830a000c994e31080a8673a7786ef9cfcaa4a092ada85bc76a7f7c"
+      },
+      {
+        "name": "tasks",
+        "passed": 34,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "3f6269fa6313f7268eb65ec38bb42e4e6d2778de66bf89a84cb7c301905be50f"
+      },
+      {
+        "name": "calendar",
+        "passed": 36,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "286e867b9a30a0475a0e912f3a7dcb5cc82edefd43d235757744d9650a9f8b12"
+      },
+      {
+        "name": "automations",
+        "passed": 40,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "33302b9e6ccc6b94f71598fcafd09b41b6ee160ec4b57b2685a23527fd0aa840"
+      },
+      {
+        "name": "assistant",
+        "passed": 27,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "3b203e5467b7a21a955f1ead6711c1b10a664c089b2cfdf3bd4265a84d7b882f"
+      },
+      {
+        "name": "security",
+        "passed": 17,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "bb284ab9697813fd87d88b6afbe16f998dc061ecf0a8a9e5dd5cf18e222091fc"
+      },
+      {
+        "name": "e2e",
+        "passed": 2,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "34dca1a63f0b5b0fe63ddd617e65ef41de32c06bf95b650fcaf272575ca46b42"
+      }
+    ],
+    "python": {
+      "tests": 188,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 1,
+      "passed": 187,
+      "report_sha256": "6467796e6bd00880a59ad94cb628fc15d9093c4cb8ead92f09c429be88a42dc2"
+    },
+    "total_passed": 626
+  },
+  "dependencies": {
+    "node_initial": {
+      "info": 0,
+      "low": 0,
+      "moderate": 2,
+      "high": 1,
+      "critical": 0
+    },
+    "node_final": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "python_pinned_packages_checked": 67,
+    "python_known_advisories": 0,
+    "node_initial_advisories": [
+      {
+        "package": "glob",
+        "severity": "moderate",
+        "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4"
+      },
+      {
+        "package": "minimatch",
+        "severity": "moderate",
+        "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249"
+      },
+      {
+        "package": "effect",
+        "severity": "high",
+        "url": "https://github.com/advisories/GHSA-7589-6fvf-x4pw"
+      }
+    ],
+    "scope": "Known-advisory databases, not proof of absence of vulnerabilities; Python scan covers the listed pinned requirements.",
+    "reports": {
+      "phase11-node-all-audit.json": "3614c2714fc34efa0043eb8b8ec447febc8a018b5a31860dec8d56ecdc560309",
+      "phase11-node-all-audit-final.json": "0ec75046609e1156a14c1e855f39e9550a0b894e01c98e9351fa4035beb970bf",
+      "phase11-python-audit.json": "262d4a59494697e9510533531c2da013c2a272af0434f1f9161efe8a5cdd03e3"
+    }
+  },
+  "secret_scan": {
+    "files_checked": 425,
+    "findings": [],
+    "skipped": [
+      "apps/ai-service/requirements.txt",
+      "lifeflow_backup.dump"
+    ],
+    "tracked_env_files": [],
+    "env_paths_found_in_git_history": false,
+    "scope": "Pattern scan of Git-visible working-tree text and env path history, not a forensic scan of all historical blob contents."
+  },
+  "environment_changes": [
+    {
+      "file": "apps/api/.env",
+      "keys": [
+        "DATABASE_URL",
+        "AI_SERVICE_URL",
+        "PRIVACY_WORKER_ENABLED"
+      ],
+      "credentialsPreserved": true
+    },
+    {
+      "file": "apps/ai-service/.env",
+      "keys": [
+        "DATABASE_URL",
+        "PORT",
+        "GEMINI_DATA_HANDLING"
+      ],
+      "credentialsPreserved": true
+    },
+    {
+      "file": ".env",
+      "keys": [
+        "POSTGRES_PORT"
+      ],
+      "credentialsPreserved": true
+    }
+  ],
+  "whitespace_exit": 0,
+  "live_evidence_sha256": "6f11e9e7da7ed0e4256079b72926c41c0894964fe7a0a36dc416b90268f26d3e",
+  "initial_live_attempt_sha256": "d4036579bb1befbdb7ac2132102d8038cf911b3829e025272abd448ee645f434",
+  "lint_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "provider_calls_this_closure": 0,
+  "http": {
+    "api_live": 200,
+    "api_ready": 200,
+    "ai_live": 200,
+    "ops_no_key": 401,
+    "ai_status": 200,
+    "private_ai_allowed": false,
+    "release": "phase11-v1"
+  },
+  "applied_migrations": 29,
+  "temporary_schemas": 0,
+  "fixture_users_remaining": 0,
+  "fixture_deletion_receipts": {
+    "COMPLETED": 4
+  },
+  "gmail_messages_preserved": 67,
+  "current_total_local_reservations": 6,
+  "model_observations": 1,
+  "checks": {
+    "actual_live_validation_passed": true,
+    "all_api_tests_passed": true,
+    "all_python_tests_passed": true,
+    "no_known_dependency_advisories": true,
+    "no_pattern_secrets_or_tracked_env": true,
+    "fixtures_and_test_schemas_cleaned": true,
+    "no_additional_gemini_reservations": true,
+    "original_gmail_count_preserved": true,
+    "healthy_local_services": true,
+    "free_tier_private_data_blocked": true,
+    "operator_endpoint_protected": true,
+    "lint_and_whitespace_passed": true,
+    "migrations_applied": true
+  }
+}

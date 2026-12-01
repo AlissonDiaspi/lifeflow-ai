@@ -399,6 +399,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   SystemHealth: 'SystemHealth',
   GeminiDailyUsage: 'GeminiDailyUsage',
+  ModelObservation: 'ModelObservation',
   User: 'User',
   AutomationRule: 'AutomationRule',
   AutomationEvent: 'AutomationEvent',
@@ -422,6 +423,11 @@ export const ModelName = {
   MemorySettings: 'MemorySettings',
   PersonalMemory: 'PersonalMemory',
   Session: 'Session',
+  SecurityAudit: 'SecurityAudit',
+  HttpRateLimit: 'HttpRateLimit',
+  AccountDeletion: 'AccountDeletion',
+  GeminiCircuit: 'GeminiCircuit',
+  IntegrationFence: 'IntegrationFence',
   Conversation: 'Conversation',
   ChatMessage: 'ChatMessage',
   ToolApproval: 'ToolApproval',
@@ -456,7 +462,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "systemHealth" | "geminiDailyUsage" | "user" | "automationRule" | "automationEvent" | "automationRun" | "automationAttempt" | "automationNotice" | "automationUsage" | "chatExecution" | "taskCategory" | "task" | "taskSeries" | "routine" | "taskEvent" | "taskNotification" | "productivitySettings" | "taskCommandReceipt" | "document" | "documentRevision" | "documentChunk" | "documentJob" | "memorySettings" | "personalMemory" | "session" | "conversation" | "chatMessage" | "toolApproval" | "calendarAccount" | "calendarOAuthState" | "calendarCollection" | "calendarEvent" | "calendarMutation" | "gmailAccount" | "gmailReplyDraft" | "gmailOAuthState" | "gmailThread" | "gmailMessage" | "gmailDigestSchedule" | "gmailDigest" | "gmailEmbeddingChunk" | "gmailWorkJob" | "gmailAiUsage" | "gmailSyncState"
+    modelProps: "systemHealth" | "geminiDailyUsage" | "modelObservation" | "user" | "automationRule" | "automationEvent" | "automationRun" | "automationAttempt" | "automationNotice" | "automationUsage" | "chatExecution" | "taskCategory" | "task" | "taskSeries" | "routine" | "taskEvent" | "taskNotification" | "productivitySettings" | "taskCommandReceipt" | "document" | "documentRevision" | "documentChunk" | "documentJob" | "memorySettings" | "personalMemory" | "session" | "securityAudit" | "httpRateLimit" | "accountDeletion" | "geminiCircuit" | "integrationFence" | "conversation" | "chatMessage" | "toolApproval" | "calendarAccount" | "calendarOAuthState" | "calendarCollection" | "calendarEvent" | "calendarMutation" | "gmailAccount" | "gmailReplyDraft" | "gmailOAuthState" | "gmailThread" | "gmailMessage" | "gmailDigestSchedule" | "gmailDigest" | "gmailEmbeddingChunk" | "gmailWorkJob" | "gmailAiUsage" | "gmailSyncState"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -605,6 +611,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.GeminiDailyUsageCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.GeminiDailyUsageCountAggregateOutputType> | number
+        }
+      }
+    }
+    ModelObservation: {
+      payload: Prisma.$ModelObservationPayload<ExtArgs>
+      fields: Prisma.ModelObservationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ModelObservationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelObservationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ModelObservationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelObservationPayload>
+        }
+        findFirst: {
+          args: Prisma.ModelObservationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelObservationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ModelObservationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelObservationPayload>
+        }
+        findMany: {
+          args: Prisma.ModelObservationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelObservationPayload>[]
+        }
+        create: {
+          args: Prisma.ModelObservationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelObservationPayload>
+        }
+        createMany: {
+          args: Prisma.ModelObservationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ModelObservationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelObservationPayload>[]
+        }
+        delete: {
+          args: Prisma.ModelObservationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelObservationPayload>
+        }
+        update: {
+          args: Prisma.ModelObservationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelObservationPayload>
+        }
+        deleteMany: {
+          args: Prisma.ModelObservationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ModelObservationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ModelObservationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelObservationPayload>[]
+        }
+        upsert: {
+          args: Prisma.ModelObservationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelObservationPayload>
+        }
+        aggregate: {
+          args: Prisma.ModelObservationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateModelObservation>
+        }
+        groupBy: {
+          args: Prisma.ModelObservationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModelObservationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ModelObservationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModelObservationCountAggregateOutputType> | number
         }
       }
     }
@@ -2310,6 +2390,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SecurityAudit: {
+      payload: Prisma.$SecurityAuditPayload<ExtArgs>
+      fields: Prisma.SecurityAuditFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SecurityAuditFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityAuditPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SecurityAuditFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityAuditPayload>
+        }
+        findFirst: {
+          args: Prisma.SecurityAuditFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityAuditPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SecurityAuditFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityAuditPayload>
+        }
+        findMany: {
+          args: Prisma.SecurityAuditFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityAuditPayload>[]
+        }
+        create: {
+          args: Prisma.SecurityAuditCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityAuditPayload>
+        }
+        createMany: {
+          args: Prisma.SecurityAuditCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SecurityAuditCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityAuditPayload>[]
+        }
+        delete: {
+          args: Prisma.SecurityAuditDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityAuditPayload>
+        }
+        update: {
+          args: Prisma.SecurityAuditUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityAuditPayload>
+        }
+        deleteMany: {
+          args: Prisma.SecurityAuditDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SecurityAuditUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SecurityAuditUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityAuditPayload>[]
+        }
+        upsert: {
+          args: Prisma.SecurityAuditUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityAuditPayload>
+        }
+        aggregate: {
+          args: Prisma.SecurityAuditAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSecurityAudit>
+        }
+        groupBy: {
+          args: Prisma.SecurityAuditGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SecurityAuditGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SecurityAuditCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SecurityAuditCountAggregateOutputType> | number
+        }
+      }
+    }
+    HttpRateLimit: {
+      payload: Prisma.$HttpRateLimitPayload<ExtArgs>
+      fields: Prisma.HttpRateLimitFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HttpRateLimitFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HttpRateLimitPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HttpRateLimitFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HttpRateLimitPayload>
+        }
+        findFirst: {
+          args: Prisma.HttpRateLimitFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HttpRateLimitPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HttpRateLimitFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HttpRateLimitPayload>
+        }
+        findMany: {
+          args: Prisma.HttpRateLimitFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HttpRateLimitPayload>[]
+        }
+        create: {
+          args: Prisma.HttpRateLimitCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HttpRateLimitPayload>
+        }
+        createMany: {
+          args: Prisma.HttpRateLimitCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HttpRateLimitCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HttpRateLimitPayload>[]
+        }
+        delete: {
+          args: Prisma.HttpRateLimitDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HttpRateLimitPayload>
+        }
+        update: {
+          args: Prisma.HttpRateLimitUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HttpRateLimitPayload>
+        }
+        deleteMany: {
+          args: Prisma.HttpRateLimitDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HttpRateLimitUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HttpRateLimitUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HttpRateLimitPayload>[]
+        }
+        upsert: {
+          args: Prisma.HttpRateLimitUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HttpRateLimitPayload>
+        }
+        aggregate: {
+          args: Prisma.HttpRateLimitAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHttpRateLimit>
+        }
+        groupBy: {
+          args: Prisma.HttpRateLimitGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HttpRateLimitGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HttpRateLimitCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HttpRateLimitCountAggregateOutputType> | number
+        }
+      }
+    }
+    AccountDeletion: {
+      payload: Prisma.$AccountDeletionPayload<ExtArgs>
+      fields: Prisma.AccountDeletionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AccountDeletionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountDeletionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AccountDeletionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountDeletionPayload>
+        }
+        findFirst: {
+          args: Prisma.AccountDeletionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountDeletionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AccountDeletionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountDeletionPayload>
+        }
+        findMany: {
+          args: Prisma.AccountDeletionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountDeletionPayload>[]
+        }
+        create: {
+          args: Prisma.AccountDeletionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountDeletionPayload>
+        }
+        createMany: {
+          args: Prisma.AccountDeletionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AccountDeletionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountDeletionPayload>[]
+        }
+        delete: {
+          args: Prisma.AccountDeletionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountDeletionPayload>
+        }
+        update: {
+          args: Prisma.AccountDeletionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountDeletionPayload>
+        }
+        deleteMany: {
+          args: Prisma.AccountDeletionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AccountDeletionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AccountDeletionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountDeletionPayload>[]
+        }
+        upsert: {
+          args: Prisma.AccountDeletionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountDeletionPayload>
+        }
+        aggregate: {
+          args: Prisma.AccountDeletionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAccountDeletion>
+        }
+        groupBy: {
+          args: Prisma.AccountDeletionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccountDeletionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AccountDeletionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccountDeletionCountAggregateOutputType> | number
+        }
+      }
+    }
+    GeminiCircuit: {
+      payload: Prisma.$GeminiCircuitPayload<ExtArgs>
+      fields: Prisma.GeminiCircuitFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GeminiCircuitFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeminiCircuitPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GeminiCircuitFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeminiCircuitPayload>
+        }
+        findFirst: {
+          args: Prisma.GeminiCircuitFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeminiCircuitPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GeminiCircuitFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeminiCircuitPayload>
+        }
+        findMany: {
+          args: Prisma.GeminiCircuitFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeminiCircuitPayload>[]
+        }
+        create: {
+          args: Prisma.GeminiCircuitCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeminiCircuitPayload>
+        }
+        createMany: {
+          args: Prisma.GeminiCircuitCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GeminiCircuitCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeminiCircuitPayload>[]
+        }
+        delete: {
+          args: Prisma.GeminiCircuitDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeminiCircuitPayload>
+        }
+        update: {
+          args: Prisma.GeminiCircuitUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeminiCircuitPayload>
+        }
+        deleteMany: {
+          args: Prisma.GeminiCircuitDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GeminiCircuitUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GeminiCircuitUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeminiCircuitPayload>[]
+        }
+        upsert: {
+          args: Prisma.GeminiCircuitUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeminiCircuitPayload>
+        }
+        aggregate: {
+          args: Prisma.GeminiCircuitAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGeminiCircuit>
+        }
+        groupBy: {
+          args: Prisma.GeminiCircuitGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GeminiCircuitGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GeminiCircuitCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GeminiCircuitCountAggregateOutputType> | number
+        }
+      }
+    }
+    IntegrationFence: {
+      payload: Prisma.$IntegrationFencePayload<ExtArgs>
+      fields: Prisma.IntegrationFenceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.IntegrationFenceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IntegrationFencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.IntegrationFenceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IntegrationFencePayload>
+        }
+        findFirst: {
+          args: Prisma.IntegrationFenceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IntegrationFencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.IntegrationFenceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IntegrationFencePayload>
+        }
+        findMany: {
+          args: Prisma.IntegrationFenceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IntegrationFencePayload>[]
+        }
+        create: {
+          args: Prisma.IntegrationFenceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IntegrationFencePayload>
+        }
+        createMany: {
+          args: Prisma.IntegrationFenceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.IntegrationFenceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IntegrationFencePayload>[]
+        }
+        delete: {
+          args: Prisma.IntegrationFenceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IntegrationFencePayload>
+        }
+        update: {
+          args: Prisma.IntegrationFenceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IntegrationFencePayload>
+        }
+        deleteMany: {
+          args: Prisma.IntegrationFenceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.IntegrationFenceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.IntegrationFenceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IntegrationFencePayload>[]
+        }
+        upsert: {
+          args: Prisma.IntegrationFenceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IntegrationFencePayload>
+        }
+        aggregate: {
+          args: Prisma.IntegrationFenceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateIntegrationFence>
+        }
+        groupBy: {
+          args: Prisma.IntegrationFenceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IntegrationFenceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.IntegrationFenceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IntegrationFenceCountAggregateOutputType> | number
+        }
+      }
+    }
     Conversation: {
       payload: Prisma.$ConversationPayload<ExtArgs>
       fields: Prisma.ConversationFieldRefs
@@ -3757,6 +4207,23 @@ export const GeminiDailyUsageScalarFieldEnum = {
 export type GeminiDailyUsageScalarFieldEnum = (typeof GeminiDailyUsageScalarFieldEnum)[keyof typeof GeminiDailyUsageScalarFieldEnum]
 
 
+export const ModelObservationScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  completedAt: 'completedAt',
+  operation: 'operation',
+  model: 'model',
+  status: 'status',
+  executionId: 'executionId',
+  releaseVersion: 'releaseVersion',
+  artifactHash: 'artifactHash',
+  configHash: 'configHash',
+  metadata: 'metadata'
+} as const
+
+export type ModelObservationScalarFieldEnum = (typeof ModelObservationScalarFieldEnum)[keyof typeof ModelObservationScalarFieldEnum]
+
+
 export const UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
@@ -4129,6 +4596,70 @@ export const SessionScalarFieldEnum = {
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
 
 
+export const SecurityAuditScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  requestId: 'requestId',
+  route: 'route',
+  method: 'method',
+  status: 'status',
+  httpStatus: 'httpStatus',
+  createdAt: 'createdAt',
+  completedAt: 'completedAt'
+} as const
+
+export type SecurityAuditScalarFieldEnum = (typeof SecurityAuditScalarFieldEnum)[keyof typeof SecurityAuditScalarFieldEnum]
+
+
+export const HttpRateLimitScalarFieldEnum = {
+  key: 'key',
+  hits: 'hits',
+  expiresAt: 'expiresAt',
+  blockedUntil: 'blockedUntil'
+} as const
+
+export type HttpRateLimitScalarFieldEnum = (typeof HttpRateLimitScalarFieldEnum)[keyof typeof HttpRateLimitScalarFieldEnum]
+
+
+export const AccountDeletionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  status: 'status',
+  attempts: 'attempts',
+  availableAt: 'availableAt',
+  leaseOwner: 'leaseOwner',
+  leaseUntil: 'leaseUntil',
+  lastError: 'lastError',
+  remoteRevocation: 'remoteRevocation',
+  createdAt: 'createdAt',
+  completedAt: 'completedAt'
+} as const
+
+export type AccountDeletionScalarFieldEnum = (typeof AccountDeletionScalarFieldEnum)[keyof typeof AccountDeletionScalarFieldEnum]
+
+
+export const GeminiCircuitScalarFieldEnum = {
+  scope: 'scope',
+  failures: 'failures',
+  epoch: 'epoch',
+  openUntil: 'openUntil',
+  probeOwner: 'probeOwner',
+  probeUntil: 'probeUntil',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GeminiCircuitScalarFieldEnum = (typeof GeminiCircuitScalarFieldEnum)[keyof typeof GeminiCircuitScalarFieldEnum]
+
+
+export const IntegrationFenceScalarFieldEnum = {
+  userId: 'userId',
+  provider: 'provider',
+  epoch: 'epoch'
+} as const
+
+export type IntegrationFenceScalarFieldEnum = (typeof IntegrationFenceScalarFieldEnum)[keyof typeof IntegrationFenceScalarFieldEnum]
+
+
 export const ConversationScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -4189,6 +4720,7 @@ export type CalendarAccountScalarFieldEnum = (typeof CalendarAccountScalarFieldE
 
 
 export const CalendarOAuthStateScalarFieldEnum = {
+  epoch: 'epoch',
   stateHash: 'stateHash',
   userId: 'userId',
   codeVerifierEncrypted: 'codeVerifierEncrypted',
@@ -4301,6 +4833,7 @@ export type GmailReplyDraftScalarFieldEnum = (typeof GmailReplyDraftScalarFieldE
 
 
 export const GmailOAuthStateScalarFieldEnum = {
+  epoch: 'epoch',
   id: 'id',
   stateHash: 'stateHash',
   userId: 'userId',
@@ -4580,13 +5113,6 @@ export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
-
-
-
-/**
  * Reference to a field of type 'Json'
  */
 export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -4597,6 +5123,13 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
 
 
 
@@ -4864,6 +5397,7 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   systemHealth?: Prisma.SystemHealthOmit
   geminiDailyUsage?: Prisma.GeminiDailyUsageOmit
+  modelObservation?: Prisma.ModelObservationOmit
   user?: Prisma.UserOmit
   automationRule?: Prisma.AutomationRuleOmit
   automationEvent?: Prisma.AutomationEventOmit
@@ -4887,6 +5421,11 @@ export type GlobalOmitConfig = {
   memorySettings?: Prisma.MemorySettingsOmit
   personalMemory?: Prisma.PersonalMemoryOmit
   session?: Prisma.SessionOmit
+  securityAudit?: Prisma.SecurityAuditOmit
+  httpRateLimit?: Prisma.HttpRateLimitOmit
+  accountDeletion?: Prisma.AccountDeletionOmit
+  geminiCircuit?: Prisma.GeminiCircuitOmit
+  integrationFence?: Prisma.IntegrationFenceOmit
   conversation?: Prisma.ConversationOmit
   chatMessage?: Prisma.ChatMessageOmit
   toolApproval?: Prisma.ToolApprovalOmit

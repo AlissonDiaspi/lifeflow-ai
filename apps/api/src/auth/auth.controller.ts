@@ -1,4 +1,3 @@
-
 import {
   Body,
   Controller,
@@ -9,7 +8,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 
-import { Throttle } from '@nestjs/throttler';
+import { SkipThrottle, Throttle } from '@nestjs/throttler';
 
 import { AuthService } from './auth.service';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
@@ -23,9 +22,7 @@ import type { AuthenticatedUser } from './types/jwt-payload';
 
 @Controller('auth')
 export class AuthController {
-  constructor(
-    private readonly authService: AuthService,
-  ) {}
+  constructor(private readonly authService: AuthService) {}
 
   @Post('register')
   @Throttle({
@@ -82,10 +79,9 @@ export class AuthController {
   }
 
   @Get('me')
+  @SkipThrottle({ auth: true })
   @UseGuards(JwtAuthGuard)
-  async me(
-    @CurrentUser() user: AuthenticatedUser,
-  ): Promise<AuthenticatedUser> {
+  me(@CurrentUser() user: AuthenticatedUser): AuthenticatedUser {
     return user;
   }
 }

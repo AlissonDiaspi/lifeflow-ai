@@ -1,3 +1,4 @@
+import { assertCapabilitySession } from '../security/capability-session';
 import {
   Controller,
   Post,
@@ -59,6 +60,7 @@ export class DocumentsToolController {
       }))
     )
       throw new UnauthorizedException();
+    await assertCapabilitySession(this.documents.prisma, context);
     const argument = (name: string, max = 100) => {
       const value = dto.args[name];
       if (typeof value !== 'string' || !value.trim() || value.length > max)

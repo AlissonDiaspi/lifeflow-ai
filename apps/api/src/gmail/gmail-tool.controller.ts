@@ -16,6 +16,7 @@ import { GmailMailboxService } from './gmail-mailbox.service';
 import { GmailSearchService } from './gmail-search.service';
 import { GmailDraftsService } from './gmail-drafts.service';
 import { modelSafeValue } from './gmail-model-safety';
+import { assertCapabilitySession } from '../security/capability-session';
 export class GmailToolDto {
   @IsObject() args!: Record<string, unknown>;
 }
@@ -71,6 +72,7 @@ export class GmailToolController {
       }))
     )
       throw new UnauthorizedException();
+    await assertCapabilitySession(this.prisma, ctx);
     const args = body.args;
     if (!args || typeof args !== 'object' || Array.isArray(args))
       throw new BadRequestException('Invalid arguments');

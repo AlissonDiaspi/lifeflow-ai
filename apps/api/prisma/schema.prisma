@@ -26,6 +26,25 @@ model GeminiDailyUsage {
   @@id([scope, day])
 }
 
+// Operational provider metadata only; never exposed through a public controller.
+model ModelObservation {
+  id             String    @id
+  createdAt      DateTime  @default(now()) @db.Timestamptz
+  completedAt    DateTime? @db.Timestamptz
+  operation      String
+  model          String
+  status         String    @default("STARTED")
+  executionId    String?
+  releaseVersion String
+  artifactHash   String
+  configHash     String
+  metadata       Json      @default("{}")
+
+  @@index([createdAt])
+  @@index([model, operation, createdAt])
+  @@index([executionId])
+}
+
 // ======================================================
 // USUÁRIOS E AUTENTICAÇÃO
 // ======================================================
@@ -59,6 +78,8 @@ model User {
   automationNotices    AutomationNotice[]
   automationUsage      AutomationUsage[]
   chatExecutions       ChatExecution[]
+  securityAudit        SecurityAudit[]
+  integrationFences    IntegrationFence[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -462,6 +483,66 @@ model Session {
 
   @@index([userId])
   @@index([expiresAt])
+  @@index([userId, revokedAt, expiresAt])
+}
+
+model SecurityAudit {
+  id          String    @id
+  userId      String?
+  requestId   String
+  route       String
+  method      String
+  status      String    @default("STARTED")
+  httpStatus  Int?
+  createdAt   DateTime  @default(now()) @db.Timestamptz
+  completedAt DateTime? @db.Timestamptz
+  user        User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([userId, createdAt])
+}
+
+model HttpRateLimit {
+  key          String    @id
+  hits         Int
+  expiresAt    DateTime  @db.Timestamptz
+  blockedUntil DateTime? @db.Timestamptz
+
+  @@index([expiresAt])
+}
+
+model AccountDeletion {
+  id               String    @id
+  userId           String    @unique
+  status           String    @default("PENDING")
+  attempts         Int       @default(0)
+  availableAt      DateTime  @db.Timestamptz
+  leaseOwner       String?
+  leaseUntil       DateTime? @db.Timestamptz
+  lastError        String?
+  remoteRevocation String    @default("PENDING")
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  completedAt      DateTime? @db.Timestamptz
+
+  @@index([status, availableAt])
+}
+
+model GeminiCircuit {
+  scope      String    @id
+  failures   Int       @default(0)
+  epoch      Int       @default(0)
+  openUntil  DateTime? @db.Timestamptz
+  probeOwner String?
+  probeUntil DateTime? @db.Timestamptz
+  updatedAt  DateTime  @default(now()) @db.Timestamptz
+}
+
+model IntegrationFence {
+  userId   String
+  provider String
+  epoch    Int @default(0)
+  user     User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@id([userId,provider])
 }
 
 // ======================================================
@@ -556,6 +637,7 @@ model CalendarAccount {
 }
 
 model CalendarOAuthState {
+  epoch                 Int @default(0)
   stateHash             String   @id
   userId                String
   codeVerifierEncrypted String   @db.Text
@@ -691,6 +773,7 @@ model GmailReplyDraft {
 }
 
 model GmailOAuthState {
+  epoch                 Int @default(0)
   id                    String   @id @default(uuid())
   stateHash             String   @unique
   userId                String

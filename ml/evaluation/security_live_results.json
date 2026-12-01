@@ -1,0 +1,186 @@
+{
+  "version": "phase11-local-live-v1",
+  "startedAt": "2026-11-30T02:38:04.338Z",
+  "status": "PASSED",
+  "testPrefix": "phase11-fbcc6a7a-fb0e-4a8d-b0fc-3e21665f1e09",
+  "maximumPlannedProviderCalls": 0,
+  "emailsSent": 0,
+  "googleRevocations": 0,
+  "checks": [
+    {
+      "name": "real_readiness_api_and_ai",
+      "passed": true
+    },
+    {
+      "name": "confirmed_free_tier_blocks_private_ai",
+      "passed": true
+    },
+    {
+      "name": "register_synthetic_actor_0",
+      "passed": true
+    },
+    {
+      "name": "authenticate_synthetic_actor_1",
+      "passed": true
+    },
+    {
+      "name": "register_synthetic_actor_1",
+      "passed": true
+    },
+    {
+      "name": "authenticate_synthetic_actor_2",
+      "passed": true
+    },
+    {
+      "name": "real_authenticated_upload",
+      "passed": true
+    },
+    {
+      "name": "real_private_file_written",
+      "passed": true
+    },
+    {
+      "name": "real_cross_user_document_denied",
+      "passed": true
+    },
+    {
+      "name": "real_cross_user_conversation_denied",
+      "passed": true
+    },
+    {
+      "name": "private_chat_dispatch_blocked",
+      "passed": true
+    },
+    {
+      "name": "private_policy_failure_persisted",
+      "passed": true
+    },
+    {
+      "name": "real_langgraph_checkpoint_exists_for_fixture",
+      "passed": true
+    },
+    {
+      "name": "real_checkpoint_read_rejects_service_key_alone",
+      "passed": true
+    },
+    {
+      "name": "real_bounded_load_and_rate_limit",
+      "passed": true
+    },
+    {
+      "name": "real_bounded_api_connection_pool",
+      "passed": true
+    },
+    {
+      "name": "real_account_deletion_accepted_0",
+      "passed": true
+    },
+    {
+      "name": "real_session_revoked_0",
+      "passed": true
+    },
+    {
+      "name": "real_account_deletion_accepted_1",
+      "passed": true
+    },
+    {
+      "name": "real_session_revoked_1",
+      "passed": true
+    },
+    {
+      "name": "real_background_erasure_after_actual_drain",
+      "passed": true
+    },
+    {
+      "name": "real_checkpoint_erased",
+      "passed": true
+    },
+    {
+      "name": "real_private_file_erased",
+      "passed": true
+    },
+    {
+      "name": "original_application_counts_preserved",
+      "passed": true
+    },
+    {
+      "name": "zero_new_gemini_reservations_or_observations",
+      "passed": true
+    }
+  ],
+  "fixtureUserIds": [
+    "e644e3e2-964d-4262-ae91-176b28367e41",
+    "29b4190b-cf04-4d8c-affb-09a17f0610fe"
+  ],
+  "fixtureCleanedUp": true,
+  "before": {
+    "counts": {
+      "User": 1,
+      "Session": 15,
+      "Conversation": 17,
+      "ChatExecution": 0,
+      "GmailMessage": 67,
+      "GmailAccount": 1,
+      "PersonalMemory": 0,
+      "Task": 0,
+      "Document": 0,
+      "DocumentRevision": 0,
+      "DocumentJob": 0,
+      "CalendarAccount": 1,
+      "CalendarMutation": 0
+    },
+    "totalDefaultReservations": 6,
+    "providerDay": "2026-11-29",
+    "todayReservations": 3,
+    "modelObservations": 1
+  },
+  "load": {
+    "requests": 120,
+    "concurrency": 6,
+    "elapsedMs": 193.66580000000022,
+    "observedRequestsPerSecond": 619.6241153574863,
+    "statuses": {
+      "200": 60,
+      "429": 60
+    },
+    "allP50Ms": 9.257100000000037,
+    "allP95Ms": 18.37644500000001,
+    "acceptedP95Ms": 26.51624000000004,
+    "scope": "One local burst over authenticated session reads and PostgreSQL throttling, not production capacity or AI throughput."
+  },
+  "databasePool": {
+    "total": 6,
+    "idle": 6,
+    "waiting": 0,
+    "max": 10
+  },
+  "fixtureDeletionIds": [
+    "5e93789c-8780-49a2-bbe9-62e54c3ebf00",
+    "131a0976-e22b-4e18-a6a3-c2eb46b9765a"
+  ],
+  "after": {
+    "counts": {
+      "User": 1,
+      "Session": 15,
+      "Conversation": 17,
+      "ChatExecution": 0,
+      "GmailMessage": 67,
+      "GmailAccount": 1,
+      "PersonalMemory": 0,
+      "Task": 0,
+      "Document": 0,
+      "DocumentRevision": 0,
+      "DocumentJob": 0,
+      "CalendarAccount": 1,
+      "CalendarMutation": 0
+    },
+    "totalDefaultReservations": 6,
+    "providerDay": "2026-11-29",
+    "todayReservations": 3,
+    "modelObservations": 1
+  },
+  "fixtureConversationId": "f78fcb81-bd0a-4e39-8c05-739990de5fd9",
+  "fixtureStorageKey": "9243dc72-7db7-4ac9-add7-d0a6a8a92a01.blob",
+  "providerCallsThisRun": 0,
+  "completedAt": "2026-11-30T02:41:15.835Z"
+}

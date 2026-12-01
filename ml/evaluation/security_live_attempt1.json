@@ -1,0 +1,152 @@
+{
+  "version": "phase11-local-live-v1",
+  "startedAt": "2026-11-30T02:29:51.789Z",
+  "status": "FAILED",
+  "testPrefix": "phase11-64d784ba-955d-48a8-a000-b675578be0d7",
+  "maximumPlannedProviderCalls": 0,
+  "emailsSent": 0,
+  "googleRevocations": 0,
+  "checks": [
+    {
+      "name": "real_readiness_api_and_ai",
+      "passed": true
+    },
+    {
+      "name": "confirmed_free_tier_blocks_private_ai",
+      "passed": true
+    },
+    {
+      "name": "register_synthetic_actor_0",
+      "passed": true
+    },
+    {
+      "name": "authenticate_synthetic_actor_1",
+      "passed": true
+    },
+    {
+      "name": "register_synthetic_actor_1",
+      "passed": true
+    },
+    {
+      "name": "authenticate_synthetic_actor_2",
+      "passed": true
+    },
+    {
+      "name": "real_authenticated_upload",
+      "passed": true
+    },
+    {
+      "name": "real_private_file_written",
+      "passed": true
+    },
+    {
+      "name": "real_cross_user_document_denied",
+      "passed": true
+    },
+    {
+      "name": "real_cross_user_conversation_denied",
+      "passed": true
+    },
+    {
+      "name": "private_chat_dispatch_blocked",
+      "passed": true
+    },
+    {
+      "name": "private_policy_failure_persisted",
+      "passed": true
+    },
+    {
+      "name": "real_langgraph_checkpoint_exists_for_fixture",
+      "passed": true
+    },
+    {
+      "name": "real_checkpoint_read_rejects_service_key_alone",
+      "passed": true
+    },
+    {
+      "name": "real_bounded_load_and_rate_limit",
+      "passed": true
+    },
+    {
+      "name": "real_bounded_api_connection_pool",
+      "passed": false
+    },
+    {
+      "name": "original_application_counts_preserved",
+      "passed": false
+    },
+    {
+      "name": "zero_new_gemini_reservations_or_observations",
+      "passed": true
+    }
+  ],
+  "fixtureUserIds": [
+    "c3524032-40ca-475f-b276-24f88cf103c0",
+    "8fdaaef9-e27d-4e6c-b338-b3be2a648dae"
+  ],
+  "fixtureCleanedUp": false,
+  "before": {
+    "counts": {
+      "User": 1,
+      "Session": 15,
+      "Conversation": 17,
+      "ChatExecution": 0,
+      "GmailMessage": 67,
+      "GmailAccount": 1,
+      "PersonalMemory": 0,
+      "Task": 0,
+      "Document": 0,
+      "DocumentRevision": 0,
+      "DocumentJob": 0,
+      "CalendarAccount": 1,
+      "CalendarMutation": 0
+    },
+    "totalDefaultReservations": 6,
+    "providerDay": "2026-11-29",
+    "todayReservations": 3,
+    "modelObservations": 1
+  },
+  "load": {
+    "requests": 120,
+    "concurrency": 6,
+    "elapsedMs": 275.0313000000001,
+    "observedRequestsPerSecond": 436.3139759001974,
+    "statuses": {
+      "200": 60,
+      "429": 60
+    },
+    "allP50Ms": 12.959550000000036,
+    "allP95Ms": 27.09008000000008,
+    "acceptedP95Ms": 28.16646999999998,
+    "scope": "One local burst over authenticated session reads and PostgreSQL throttling, not production capacity or AI throughput."
+  },
+  "after": {
+    "counts": {
+      "User": 3,
+      "Session": 17,
+      "Conversation": 18,
+      "ChatExecution": 1,
+      "GmailMessage": 67,
+      "GmailAccount": 1,
+      "PersonalMemory": 0,
+      "Task": 0,
+      "Document": 1,
+      "DocumentRevision": 1,
+      "DocumentJob": 1,
+      "CalendarAccount": 1,
+      "CalendarMutation": 0
+    },
+    "totalDefaultReservations": 6,
+    "providerDay": "2026-11-29",
+    "todayReservations": 3,
+    "modelObservations": 1
+  },
+  "fixtureDeletionIds": [
+    "b0beb6a1-16d8-457d-b48e-f4dacfa38953",
+    "f0320f0c-70fc-44e7-9e07-b4aca1cfccfa"
+  ],
+  "fixtureConversationId": "f80ef03a-a471-4ffd-b46c-9564a259981c",
+  "fixtureStorageKey": "da438e0d-de13-4da1-9617-b8c87184283a.blob",
+  "providerCallsThisRun": 0,
+  "completedAt": "2026-11-30T02:29:53.280Z"
+}

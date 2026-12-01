@@ -13,6 +13,7 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../auth/types/jwt-payload';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { MemoryService } from './memory.service';
+import { SkipThrottle } from '@nestjs/throttler';
 import {
   CreateMemoryDto,
   UpdateMemoryDto,
@@ -22,6 +23,7 @@ import {
 } from './memory.dto';
 
 @Controller('memories')
+@SkipThrottle({ auth: true })
 @UseGuards(JwtAuthGuard)
 export class MemoryController {
   constructor(private readonly memories: MemoryService) {}

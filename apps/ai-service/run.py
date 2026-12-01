@@ -4,6 +4,7 @@ import selectors
 import sys
 
 import uvicorn
+from app.core.config import settings
 
 
 def main():
@@ -16,10 +17,12 @@ def main():
 
     config = uvicorn.Config(
         "app.main:app",
-        host="127.0.0.1",
-        port=8000,
+        host=settings.HOST,
+        port=settings.PORT,
         reload=False,
+        access_log=False,
         loop="asyncio",
+        http='h11',h11_max_incomplete_event_size=16384,
     )
 
     server = uvicorn.Server(config)

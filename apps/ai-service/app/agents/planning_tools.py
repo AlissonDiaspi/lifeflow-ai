@@ -3,6 +3,7 @@ import httpx
 from langchain_core.tools import tool
 from app.core.config import settings
 from app.agents.gmail_tools import gmail_capability
+from app.core.request_runtime import internal_headers
 
 @tool
 async def central_plan(day: str = '') -> str:
@@ -12,7 +13,7 @@ async def central_plan(day: str = '') -> str:
         raise ValueError('Authenticated planning context required')
     async with httpx.AsyncClient(timeout=24, trust_env=False) as client:
         response = await client.post(settings.BACKEND_API_URL.rstrip('/') + '/internal/assistant/plan',
-            headers={'x-internal-api-key': settings.INTERNAL_API_KEY, 'x-gmail-capability': capability}, json={'day': day} if day else {})
+            headers=internal_headers(capability), json={'day': day} if day else {})
         if response.status_code >= 400:
             raise RuntimeError('Planning source query not confirmed')
         return json.dumps(response.json(), ensure_ascii=False)
@@ -24,7 +25,7 @@ async def memory_recall(query: str) -> str:
     if not capability:
         raise ValueError('Authenticated memory context required')
     async with httpx.AsyncClient(timeout=8, trust_env=False) as client:
-        response = await client.post(settings.BACKEND_API_URL.rstrip('/') + '/internal/assistant/memory', headers={'x-internal-api-key': settings.INTERNAL_API_KEY, 'x-gmail-capability': capability}, json={'query': query})
+        response = await client.post(settings.BACKEND_API_URL.rstrip('/') + '/internal/assistant/memory', headers=internal_headers(capability), json={'query': query})
         if response.status_code >= 400: raise RuntimeError('Memory query not confirmed')
         return json.dumps(response.json(), ensure_ascii=False)
 

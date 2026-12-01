@@ -1,3 +1,4 @@
+import { requestContext } from '../security/request-context';
 import {
   ConflictException,
   Injectable,
@@ -102,6 +103,9 @@ export class ChatService {
             type: 'gmail-tool-context',
             userId: context.userId,
             conversationId: context.conversationId,
+            ...(requestContext.getStore()?.sessionId
+              ? { sessionId: requestContext.getStore()!.sessionId }
+              : {}),
             ...(context.approvalId ? { approvalId: context.approvalId } : {}),
           },
           { expiresIn: 300, algorithm: 'HS256' },
@@ -852,9 +856,11 @@ export class ChatService {
     }
   }
 
-  async listConversations(userId: string) {
+  async listConversations(userId: string, offset = 0) {
     return this.prisma.conversation.findMany({
       where: { userId },
+      take: 50,
+      skip: offset,
       orderBy: { updatedAt: 'desc' },
       select: {
         id: true,
@@ -865,14 +871,38 @@ export class ChatService {
     });
   }
 
-  async getConversation(userId: string, conversationId: string) {
+  async listApprovals(userId: string, offset = 0) {
+    return this.prisma.toolApproval.findMany({
+      where: {
+        conversation: { userId },
+        status: { in: ['PENDING', 'PROCESSING', 'FAILED'] },
+      },
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      skip: offset,
+      take: 50,
+      select: {
+        id: true,
+        conversationId: true,
+        toolName: true,
+        arguments: true,
+        status: true,
+        createdAt: true,
+        conversation: { select: { title: true } },
+      },
+    });
+  }
+
+  async getConversation(userId: string, conversationId: string, offset = 0) {
     const conversation = await this.prisma.conversation.findFirst({
       where: { id: conversationId, userId },
       include: {
         messages: {
-          orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+          orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+          take: 100,
+          skip: offset,
         },
         approvals: {
+          take: 20,
           where: { status: { in: ['PENDING', 'PROCESSING', 'FAILED'] } },
           select: {
             id: true,
@@ -888,6 +918,7 @@ export class ChatService {
     if (!conversation) {
       throw new NotFoundException('Conversation not found');
     }
+    conversation.messages.reverse();
     return conversation;
   }
 }

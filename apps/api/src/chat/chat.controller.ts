@@ -7,12 +7,14 @@ import {
   Post,
   UseGuards,
   Res,
+  Query,
 } from '@nestjs/common';
 import type { Response } from 'express';
 import { SkipThrottle } from '@nestjs/throttler';
 
 import { ChatService } from './chat.service';
 import { SendMessageDto } from './dto/send-message.dto';
+import { ChatPageDto } from './dto/chat-page.dto';
 import { DecideApprovalDto } from './dto/decide-approval.dto';
 
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -102,16 +104,28 @@ export class ChatController {
   }
 
   @Get('conversations')
-  async listConversations(@CurrentUser() user: AuthenticatedUser) {
-    return this.chatService.listConversations(user.id);
+  async listConversations(
+    @CurrentUser() user: AuthenticatedUser,
+    @Query() page: ChatPageDto,
+  ) {
+    return this.chatService.listConversations(user.id, page.offset);
+  }
+
+  @Get('approvals')
+  listApprovals(
+    @CurrentUser() user: AuthenticatedUser,
+    @Query() page: ChatPageDto,
+  ) {
+    return this.chatService.listApprovals(user.id, page.offset);
   }
 
   @Get('conversations/:id')
   async getConversation(
     @CurrentUser() user: AuthenticatedUser,
     @Param('id', ParseUUIDPipe) id: string,
+    @Query() page: ChatPageDto,
   ) {
-    return this.chatService.getConversation(user.id, id);
+    return this.chatService.getConversation(user.id, id, page.offset);
   }
 
   @Post('approvals/:id/decision')

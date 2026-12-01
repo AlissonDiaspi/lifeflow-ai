@@ -663,14 +663,6 @@ export type AutomationRuleUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.AutomationRuleScalarWhereInput | Prisma.AutomationRuleScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type AutomationRuleCreateNestedOneWithoutRunsInput = {
   create?: Prisma.XOR<Prisma.AutomationRuleCreateWithoutRunsInput, Prisma.AutomationRuleUncheckedCreateWithoutRunsInput>
   connectOrCreate?: Prisma.AutomationRuleCreateOrConnectWithoutRunsInput

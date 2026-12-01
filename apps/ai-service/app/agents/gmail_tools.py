@@ -1,22 +1,40 @@
 from contextvars import ContextVar
 from fastapi import Request
+from fastapi import HTTPException
 import httpx
 import json
 from langchain_core.tools import tool
 from app.core.config import settings
+from app.core.request_runtime import internal_headers
 
 gmail_capability: ContextVar[str | None] = ContextVar("gmail_capability", default=None)
 
 async def gmail_scope(request: Request):
     payload = await request.json()
+    if not isinstance(payload,dict):raise HTTPException(400,'Invalid chat payload')
     capability = payload.get("gmail_capability")
     if capability is not None and (not isinstance(capability,str) or len(capability)>8192):
-        raise ValueError("Invalid Gmail capability")
+        raise HTTPException(400,'Invalid Gmail capability')
     token = gmail_capability.set(capability)
     try:
+        await verify_conversation_context(capability,payload.get('conversation_id'))
         yield
     finally:
         gmail_capability.reset(token)
+
+
+async def verify_conversation_context(capability,conversation):
+    # A service key alone must not authorize reading another user's checkpoints.
+    if not capability or not isinstance(conversation,str):raise HTTPException(401,'Conversation capability required')
+    try:
+        async with httpx.AsyncClient(timeout=3,trust_env=False) as client:
+            response=await client.post(settings.BACKEND_API_URL.rstrip('/')+'/internal/assistant/context',
+                headers=internal_headers(capability),json={'conversationId':conversation})
+        if response.status_code in (400,401,403,404,422):raise HTTPException(401,'Conversation capability rejected')
+        if response.status_code!=200:raise HTTPException(503,'Context verification unavailable')
+        if response.json().get('conversationId')!=conversation:raise HTTPException(401,'Conversation capability mismatch')
+    except HTTPException:raise
+    except Exception:raise HTTPException(503,'Context verification unavailable') from None
 
 async def backend(tool_name: str, args: dict):
     capability = gmail_capability.get()
@@ -25,7 +43,7 @@ async def backend(tool_name: str, args: dict):
     async with httpx.AsyncClient(timeout=20,trust_env=False) as client:
         response = await client.post(
             settings.BACKEND_API_URL.rstrip("/")+"/internal/gmail/tools/"+tool_name,
-            headers={"x-internal-api-key":settings.INTERNAL_API_KEY,"x-gmail-capability":capability},
+            headers=internal_headers(capability),
             json={"args":args},
         )
         if response.status_code >= 400:

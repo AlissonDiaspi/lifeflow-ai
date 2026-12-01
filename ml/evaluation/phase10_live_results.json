@@ -1,0 +1,53 @@
+{
+  "version": "phase10-public-mail-live-v1",
+  "started_at": "2026-11-29T23:59:03.860931+00:00",
+  "status": "PASSED",
+  "scope": "One public spam message; not a classification/summary quality benchmark.",
+  "message_id_hash": "00c3baacdac5b89a80ebc7470b86b528b550277e3e7c27be7e5b10d2f4c0acd0",
+  "source_text_sha256": "800a4e53fa6d43075e8af5c21e725cbae1c817dc711fe2d67afc45361eceee64",
+  "corpus_label": "spam",
+  "selection": "First spam template in the corpus sorted by stable SHA-256 id; no label is given to the model.",
+  "before": {
+    "day_pacific": "2026-11-29",
+    "reserved_calls": 2,
+    "counts": {
+      "GmailMessage": 67,
+      "Task": 0,
+      "PersonalMemory": 0,
+      "Conversation": 17,
+      "ChatExecution": 0,
+      "CalendarMutation": 0
+    }
+  },
+  "maximum_new_requests": 1,
+  "no_mail_sending": true,
+  "private_training_messages": 0,
+  "reference_time_note": "Fixed collection reference date, not verified original received_at; no deadline accuracy claim.",
+  "model": "gemini-2.5-flash",
+  "returned_category": "SPAM",
+  "binary_spam_match": true,
+  "summary_characters": 521,
+  "literal_evidence_validated": true,
+  "evidence_count": 3,
+  "tasks_extracted": 0,
+  "appointments_extracted": 0,
+  "deadline_present": false,
+  "input_tokens": 986,
+  "output_tokens": 202,
+  "quality_limits": "Schema and literal grounding checks passed. No human summary-faithfulness or entity ground truth; one binary match is not population accuracy.",
+  "after": {
+    "day_pacific": "2026-11-29",
+    "reserved_calls": 3,
+    "counts": {
+      "GmailMessage": 67,
+      "Task": 0,
+      "PersonalMemory": 0,
+      "Conversation": 17,
+      "ChatExecution": 0,
+      "CalendarMutation": 0
+    }
+  },
+  "new_local_reservations": 1,
+  "application_counts_unchanged": true,
+  "completed_at": "2026-11-29T23:59:06.560580+00:00"
+}

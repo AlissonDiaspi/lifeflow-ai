@@ -1,0 +1,777 @@
+{
+  "version": "offline-ai-evaluation-v1",
+  "generated_at": "2026-11-30T00:13:15.758209+00:00",
+  "provider_calls_this_run": 0,
+  "private_training_messages": 0,
+  "retrieval": {
+    "scope": "Three hand-authored Portuguese queries and eight synthetic emails from phase 3; recorded real embeddings, no fresh provider calls.",
+    "recorded_embedding_evidence_sha256": "745641f986b003b46d93a6a12f44f51182bc95c5411c24f465c69d674fbef18b",
+    "recorded_provider_time": "2026-11-27T14:17:24.384923+00:00",
+    "historical_embedding_model": "gemini-embedding-001",
+    "variants": {
+      "tfidf": {
+        "metrics": {
+          "k": 3,
+          "recall_at_k": 0.3333333333333333,
+          "precision_at_k": 0.1111111111111111,
+          "mrr": 0.5
+        },
+        "rankings": [
+          [
+            "finance",
+            "primary",
+            "other",
+            "personal",
+            "promo",
+            "social",
+            "spam",
+            "work"
+          ],
+          [
+            "social",
+            "finance",
+            "other",
+            "work",
+            "primary",
+            "promo",
+            "personal",
+            "spam"
+          ],
+          [
+            "other",
+            "work",
+            "finance",
+            "personal",
+            "primary",
+            "promo",
+            "social",
+            "spam"
+          ]
+        ]
+      },
+      "recorded_gemini_embedding": {
+        "metrics": {
+          "k": 3,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0
+        },
+        "rankings": [
+          [
+            "finance",
+            "primary",
+            "promo",
+            "personal",
+            "spam",
+            "work",
+            "social",
+            "other"
+          ],
+          [
+            "work",
+            "primary",
+            "promo",
+            "personal",
+            "social",
+            "spam",
+            "other",
+            "finance"
+          ],
+          [
+            "personal",
+            "work",
+            "primary",
+            "finance",
+            "other",
+            "social",
+            "promo",
+            "spam"
+          ]
+        ]
+      },
+      "rrf60": {
+        "metrics": {
+          "k": 3,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 0.8333333333333334
+        },
+        "rankings": [
+          [
+            "finance",
+            "primary",
+            "promo",
+            "personal",
+            "other",
+            "spam",
+            "social",
+            "work"
+          ],
+          [
+            "work",
+            "social",
+            "primary",
+            "promo",
+            "finance",
+            "other",
+            "personal",
+            "spam"
+          ],
+          [
+            "work",
+            "personal",
+            "other",
+            "finance",
+            "primary",
+            "promo",
+            "social",
+            "spam"
+          ]
+        ]
+      },
+      "lexical_rerank_top5": {
+        "metrics": {
+          "k": 3,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 0.611111111111111
+        },
+        "rankings": [
+          [
+            "finance",
+            "primary",
+            "promo",
+            "personal",
+            "spam",
+            "work",
+            "social",
+            "other"
+          ],
+          [
+            "social",
+            "work",
+            "primary",
+            "promo",
+            "personal",
+            "spam",
+            "other",
+            "finance"
+          ],
+          [
+            "other",
+            "work",
+            "personal",
+            "primary",
+            "finance",
+            "social",
+            "promo",
+            "spam"
+          ]
+        ]
+      }
+    },
+    "decision": "Keep existing hybrid RRF. No default lexical reranker or production-quality gain claim from three queries.",
+    "rag_answer_quality": "Not measured here. Existing literal citations/schema and isolation regression tests are not human semantic faithfulness labels."
+  },
+  "routing": {
+    "version": "routing-regressions-v1",
+    "origin": "Hand-authored synthetic regression cases, not user traffic or a representative labeled benchmark",
+    "fixture_sha256": "08e64fde031fc95d88e2fc426d4c7cdf4dbb92c588b6442e91ca221399ed62f8",
+    "cases": [
+      {
+        "case": 1,
+        "expected_route": "email",
+        "observed_route": "email",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 1.3650999972014688
+      },
+      {
+        "case": 2,
+        "expected_route": "email",
+        "observed_route": "email",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.03900000228895806
+      },
+      {
+        "case": 3,
+        "expected_route": "email",
+        "observed_route": "email",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.024999997549457476
+      },
+      {
+        "case": 4,
+        "expected_route": "email",
+        "observed_route": "email",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.022599997464567423
+      },
+      {
+        "case": 5,
+        "expected_route": "documents",
+        "observed_route": "documents",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.019800001609837636
+      },
+      {
+        "case": 6,
+        "expected_route": "documents",
+        "observed_route": "documents",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.01759999940986745
+      },
+      {
+        "case": 7,
+        "expected_route": "documents",
+        "observed_route": "documents",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.03670000296551734
+      },
+      {
+        "case": 8,
+        "expected_route": "documents",
+        "observed_route": "documents",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.01590000101714395
+      },
+      {
+        "case": 9,
+        "expected_route": "tasks",
+        "observed_route": "tasks",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.019499999325489625
+      },
+      {
+        "case": 10,
+        "expected_route": "tasks",
+        "observed_route": "tasks",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.017099999240599573
+      },
+      {
+        "case": 11,
+        "expected_route": "tasks",
+        "observed_route": "tasks",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.4164000019954983
+      },
+      {
+        "case": 12,
+        "expected_route": "tasks",
+        "observed_route": "tasks",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.022000000171829015
+      },
+      {
+        "case": 13,
+        "expected_route": "calendar",
+        "observed_route": "calendar",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.020300001779105514
+      },
+      {
+        "case": 14,
+        "expected_route": "calendar",
+        "observed_route": "calendar",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.016099998902063817
+      },
+      {
+        "case": 15,
+        "expected_route": "calendar",
+        "observed_route": "calendar",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.01469999915570952
+      },
+      {
+        "case": 16,
+        "expected_route": "calendar",
+        "observed_route": "calendar",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.01469999915570952
+      },
+      {
+        "case": 17,
+        "expected_route": "automations",
+        "observed_route": "automations",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.016400001186411828
+      },
+      {
+        "case": 18,
+        "expected_route": "automations",
+        "observed_route": "automations",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.014799999917158857
+      },
+      {
+        "case": 19,
+        "expected_route": "memory",
+        "observed_route": "memory",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.01669999983278103
+      },
+      {
+        "case": 20,
+        "expected_route": "memory",
+        "observed_route": "memory",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.014299999747890979
+      },
+      {
+        "case": 21,
+        "expected_route": "planning",
+        "observed_route": "planning",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.12539999806904234
+      },
+      {
+        "case": 22,
+        "expected_route": "planning",
+        "observed_route": "planning",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.02049999966402538
+      },
+      {
+        "case": 23,
+        "expected_route": "email+tasks",
+        "observed_route": "email+tasks",
+        "route_match": true,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.031699997634859756
+      },
+      {
+        "case": 24,
+        "expected_route": "email",
+        "observed_route": "general",
+        "route_match": false,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.01889999839477241
+      },
+      {
+        "case": 25,
+        "expected_route": "email",
+        "observed_route": "general",
+        "route_match": false,
+        "required_tool_available": true,
+        "model_calls": 0,
+        "duration_ms": 0.018600003386382014
+      }
+    ],
+    "exact_route_matches": 23,
+    "required_tool_available": 25,
+    "total_cases": 25,
+    "permission_matrix": [
+      {
+        "tool": "automation_create",
+        "approval_required": true,
+        "policy_consistent": true
+      },
+      {
+        "tool": "automation_history",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "automation_list",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "calculator",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "calendar_conflicts",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "calendar_create",
+        "approval_required": true,
+        "policy_consistent": true
+      },
+      {
+        "tool": "calendar_delete",
+        "approval_required": true,
+        "policy_consistent": true
+      },
+      {
+        "tool": "calendar_events",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "calendar_from_gmail",
+        "approval_required": true,
+        "policy_consistent": true
+      },
+      {
+        "tool": "calendar_from_task",
+        "approval_required": true,
+        "policy_consistent": true
+      },
+      {
+        "tool": "calendar_list",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "calendar_mutation_status",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "calendar_read",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "calendar_suggestions",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "calendar_update",
+        "approval_required": true,
+        "policy_consistent": true
+      },
+      {
+        "tool": "central_plan",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "current_datetime",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "document_list",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "document_read",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "document_search",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "gmail_accounts",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "gmail_draft_reply",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "gmail_drafts",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "gmail_pending",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "gmail_priorities",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "gmail_read",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "gmail_search",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "gmail_thread",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "memory_recall",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "routine_create",
+        "approval_required": true,
+        "policy_consistent": true
+      },
+      {
+        "tool": "routine_delete",
+        "approval_required": true,
+        "policy_consistent": true
+      },
+      {
+        "tool": "routine_list",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "routine_update",
+        "approval_required": true,
+        "policy_consistent": true
+      },
+      {
+        "tool": "send_gmail_reply",
+        "approval_required": true,
+        "policy_consistent": true
+      },
+      {
+        "tool": "simulate_sensitive_action",
+        "approval_required": true,
+        "policy_consistent": true
+      },
+      {
+        "tool": "task_create",
+        "approval_required": true,
+        "policy_consistent": true
+      },
+      {
+        "tool": "task_delete",
+        "approval_required": true,
+        "policy_consistent": true
+      },
+      {
+        "tool": "task_from_source",
+        "approval_required": true,
+        "policy_consistent": true
+      },
+      {
+        "tool": "task_list",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "task_notifications",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "task_plan",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "task_series_create",
+        "approval_required": true,
+        "policy_consistent": true
+      },
+      {
+        "tool": "task_series_delete",
+        "approval_required": true,
+        "policy_consistent": true
+      },
+      {
+        "tool": "task_series_list",
+        "approval_required": false,
+        "policy_consistent": true
+      },
+      {
+        "tool": "task_series_update",
+        "approval_required": true,
+        "policy_consistent": true
+      },
+      {
+        "tool": "task_update",
+        "approval_required": true,
+        "policy_consistent": true
+      }
+    ],
+    "unknown_tools_require_approval": true,
+    "argument_correctness_and_execution": "Not inferred from routing. See real prior case receipts and controlled PostgreSQL/graph regression suites.",
+    "known_limit": "English inbox and implicit financial requests fall back to general, exposing the full registry. Backend ownership/approval still apply; this is a scope-reduction limitation."
+  },
+  "historical_real_agent_cases": [
+    {
+      "artifact": "automation_chat_live_results.json",
+      "sha256": "6bf0eed84a88cef390fed5732b9635b29f50b04a86e92d1c397b09e9950ea945",
+      "recorded_at": "2026-11-29T14:47:54.509Z",
+      "status": "PASSED",
+      "real_gemini": true,
+      "checks": [
+        {
+          "step": "real_gemini_proposes_rule_without_creating_it",
+          "passed": true,
+          "tool": "automation_create"
+        },
+        {
+          "step": "approved_rule_and_local_receipt",
+          "passed": true
+        },
+        {
+          "step": "same_approval_reuses_atomic_receipt",
+          "passed": true
+        },
+        {
+          "step": "real_checkpoint_recovery_no_new_rule",
+          "passed": true,
+          "controlledFailure": "Only fixture approval status changed after committed receipt; no provider outage simulated"
+        },
+        {
+          "step": "one_gemini_request_for_complete_chat_flow",
+          "passed": true,
+          "geminiCalls": 1
+        }
+      ],
+      "provider_requests_recorded": 1,
+      "tokens": "Not recorded in these historical agent artifacts; no retroactive estimates.",
+      "cost": "Unknown; no historical billing data.",
+      "interpretation": "A successful real demonstration, not a statistically representative success rate. Checkpoint/delivery failures were controlled local injections as stated in the source artifact."
+    },
+    {
+      "artifact": "assistant_live_results.json",
+      "sha256": "64501b9815338c9a518860a35285ac1d19809a23ed718e5fb51a99a87a3fe5ff",
+      "recorded_at": "2026-11-29T16:54:48.129Z",
+      "status": "PASSED",
+      "real_gemini": true,
+      "checks": [
+        {
+          "step": "real_supervisor_and_internal_sse",
+          "passed": true
+        },
+        {
+          "step": "structured_four_source_plan",
+          "passed": true,
+          "observedDay": "2026-11-30",
+          "conflictIntervals": 1,
+          "realDeadlineReferenced": true
+        },
+        {
+          "step": "real_conflicts_and_suggestions_without_mutation",
+          "passed": true,
+          "ownTaskSlots": 2
+        },
+        {
+          "step": "request_id_reuses_committed_response",
+          "passed": true
+        },
+        {
+          "step": "real_completed_checkpoint_recovery_without_replay",
+          "passed": true,
+          "controlledFailure": "Only own fixture messages and delivery row were rewound; real completed LangGraph checkpoint retained"
+        },
+        {
+          "step": "negative_application_approval_does_not_write_google",
+          "passed": true
+        },
+        {
+          "step": "plan_application_stays_pending_before_approval",
+          "passed": true
+        },
+        {
+          "step": "positive_application_approval_and_idempotent_google_receipt",
+          "passed": true
+        },
+        {
+          "step": "single_gemini_request_for_phase9",
+          "passed": true,
+          "geminiCalls": 1
+        }
+      ],
+      "provider_requests_recorded": 1,
+      "tokens": "Not recorded in these historical agent artifacts; no retroactive estimates.",
+      "cost": "Unknown; no historical billing data.",
+      "interpretation": "A successful real demonstration, not a statistically representative success rate. Checkpoint/delivery failures were controlled local injections as stated in the source artifact."
+    }
+  ],
+  "registry": {
+    "release": "phase10-v1",
+    "static_application_artifact_sha256": "405a3efd03c12fef9ca350b05c678f31dc2679f4d752039f708e469f28b463b4",
+    "templates": [
+      {
+        "file": "apps/ai-service/app/agents/document_agent.py",
+        "symbol": "SYSTEM",
+        "source_sha256": "e029e71721c60e24e9ffb004bb6c022c11b7449c04477d7d810eff0c38ea79f5"
+      },
+      {
+        "file": "apps/ai-service/app/services/gmail_service.py",
+        "symbol": "PROMPT_VERSION",
+        "source_sha256": "958f5c0c1a4d0a226db9e9b595d6640702e5a11d8681653fa6476842c8733c2a"
+      },
+      {
+        "file": "apps/ai-service/app/services/gmail_service.py",
+        "symbol": "SYSTEM",
+        "source_sha256": "d5b307f3ea239c6934223f7e9fb8d47f85797243c3948684c53858bdde65c65f"
+      },
+      {
+        "file": "apps/ai-service/app/services/llm_service.py",
+        "symbol": "SYSTEM_PROMPT",
+        "source_sha256": "3d539a3d979e69200968861d39c1d1e47df3e6592ac62486223cf7ecf36ee11f"
+      }
+    ],
+    "generation_model_configured": "gemini-2.5-flash",
+    "embedding_model_configured": "gemini-embedding-001",
+    "embedding_dimensions": 768,
+    "supervisor_version": "supervisor-v1",
+    "retrieval": "PostgreSQL lexical + cosine pgvector, RRF; no learned reranker enabled",
+    "local_experiment": {
+      "version": "public-email-classification-v1",
+      "selected_on_validation": "lsa128_logistic",
+      "training_script_sha256": "2d32257e4adda532e0fdd19f0b0ef94746073a7fa4ddb574c1e9c6973a7b1c67",
+      "deployment": "EXPERIMENT_ONLY"
+    },
+    "prompt_comparison": "Versions and regression evidence available; no live A/B prompt quality experiment claimed. Not justified under limited quota and absent representative labels."
+  }
+}

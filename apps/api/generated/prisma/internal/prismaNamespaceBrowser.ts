@@ -53,6 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   SystemHealth: 'SystemHealth',
   GeminiDailyUsage: 'GeminiDailyUsage',
+  ModelObservation: 'ModelObservation',
   User: 'User',
   AutomationRule: 'AutomationRule',
   AutomationEvent: 'AutomationEvent',
@@ -76,6 +77,11 @@ export const ModelName = {
   MemorySettings: 'MemorySettings',
   PersonalMemory: 'PersonalMemory',
   Session: 'Session',
+  SecurityAudit: 'SecurityAudit',
+  HttpRateLimit: 'HttpRateLimit',
+  AccountDeletion: 'AccountDeletion',
+  GeminiCircuit: 'GeminiCircuit',
+  IntegrationFence: 'IntegrationFence',
   Conversation: 'Conversation',
   ChatMessage: 'ChatMessage',
   ToolApproval: 'ToolApproval',
@@ -129,6 +135,23 @@ export const GeminiDailyUsageScalarFieldEnum = {
 } as const
 
 export type GeminiDailyUsageScalarFieldEnum = (typeof GeminiDailyUsageScalarFieldEnum)[keyof typeof GeminiDailyUsageScalarFieldEnum]
+
+
+export const ModelObservationScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  completedAt: 'completedAt',
+  operation: 'operation',
+  model: 'model',
+  status: 'status',
+  executionId: 'executionId',
+  releaseVersion: 'releaseVersion',
+  artifactHash: 'artifactHash',
+  configHash: 'configHash',
+  metadata: 'metadata'
+} as const
+
+export type ModelObservationScalarFieldEnum = (typeof ModelObservationScalarFieldEnum)[keyof typeof ModelObservationScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {
@@ -503,6 +526,70 @@ export const SessionScalarFieldEnum = {
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
 
 
+export const SecurityAuditScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  requestId: 'requestId',
+  route: 'route',
+  method: 'method',
+  status: 'status',
+  httpStatus: 'httpStatus',
+  createdAt: 'createdAt',
+  completedAt: 'completedAt'
+} as const
+
+export type SecurityAuditScalarFieldEnum = (typeof SecurityAuditScalarFieldEnum)[keyof typeof SecurityAuditScalarFieldEnum]
+
+
+export const HttpRateLimitScalarFieldEnum = {
+  key: 'key',
+  hits: 'hits',
+  expiresAt: 'expiresAt',
+  blockedUntil: 'blockedUntil'
+} as const
+
+export type HttpRateLimitScalarFieldEnum = (typeof HttpRateLimitScalarFieldEnum)[keyof typeof HttpRateLimitScalarFieldEnum]
+
+
+export const AccountDeletionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  status: 'status',
+  attempts: 'attempts',
+  availableAt: 'availableAt',
+  leaseOwner: 'leaseOwner',
+  leaseUntil: 'leaseUntil',
+  lastError: 'lastError',
+  remoteRevocation: 'remoteRevocation',
+  createdAt: 'createdAt',
+  completedAt: 'completedAt'
+} as const
+
+export type AccountDeletionScalarFieldEnum = (typeof AccountDeletionScalarFieldEnum)[keyof typeof AccountDeletionScalarFieldEnum]
+
+
+export const GeminiCircuitScalarFieldEnum = {
+  scope: 'scope',
+  failures: 'failures',
+  epoch: 'epoch',
+  openUntil: 'openUntil',
+  probeOwner: 'probeOwner',
+  probeUntil: 'probeUntil',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GeminiCircuitScalarFieldEnum = (typeof GeminiCircuitScalarFieldEnum)[keyof typeof GeminiCircuitScalarFieldEnum]
+
+
+export const IntegrationFenceScalarFieldEnum = {
+  userId: 'userId',
+  provider: 'provider',
+  epoch: 'epoch'
+} as const
+
+export type IntegrationFenceScalarFieldEnum = (typeof IntegrationFenceScalarFieldEnum)[keyof typeof IntegrationFenceScalarFieldEnum]
+
+
 export const ConversationScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -563,6 +650,7 @@ export type CalendarAccountScalarFieldEnum = (typeof CalendarAccountScalarFieldE
 
 
 export const CalendarOAuthStateScalarFieldEnum = {
+  epoch: 'epoch',
   stateHash: 'stateHash',
   userId: 'userId',
   codeVerifierEncrypted: 'codeVerifierEncrypted',
@@ -675,6 +763,7 @@ export type GmailReplyDraftScalarFieldEnum = (typeof GmailReplyDraftScalarFieldE
 
 
 export const GmailOAuthStateScalarFieldEnum = {
+  epoch: 'epoch',
   id: 'id',
   stateHash: 'stateHash',
   userId: 'userId',

@@ -62,16 +62,14 @@ def tfidf_rankings():
             for q,_ in QUERIES]
 
 async def live(limit=4):
-    from google import genai
-    from google.genai import types
+    from app.services.gemini_runtime import create_client
     from app.core.config import settings
     from app.schemas.gmail import GmailAnalysisRequest
     from app.services.gmail_service import gmail_service
     from app.services.llm_service import llm_service
     from app.services.gmail_retrieval import embed,EmbeddingRequest
     settings.GMAIL_AI_ENABLED=True
-    llm_service.client=genai.Client(api_key=settings.GEMINI_API_KEY,http_options=types.HttpOptions(
-        api_version="v1beta",timeout=30000,retry_options=types.HttpRetryOptions(attempts=1)))
+    llm_service.client=create_client()
     results=[];latencies=[];input_tokens=0;output_tokens=0
     cases=FIXTURES[:limit]
     for case in cases:
@@ -96,14 +94,12 @@ async def live(limit=4):
         "summary_evaluation":"Evidence checked by service; full semantic faithfulness requires human review of included synthetic summaries."}
 
 async def live_embeddings():
-    from google import genai
-    from google.genai import types
+    from app.services.gemini_runtime import create_client
     from app.core.config import settings
     from app.services.llm_service import llm_service
     from app.services.gmail_retrieval import embed,EmbeddingRequest
     settings.GMAIL_AI_ENABLED=True
-    llm_service.client=genai.Client(api_key=settings.GEMINI_API_KEY,http_options=types.HttpOptions(
-        api_version="v1beta",timeout=30000,retry_options=types.HttpRetryOptions(attempts=1)))
+    llm_service.client=create_client()
     started=time.perf_counter()
     documents=await embed(EmbeddingRequest(texts=[c["text"] for c in FIXTURES],task="document"))
     queries=await embed(EmbeddingRequest(texts=[q for q,_ in QUERIES],task="query"))
@@ -115,11 +111,11 @@ async def live_embeddings():
 
 async def main():
     parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true")
-    parser.add_argument("--limit",type=int,choices=range(1,9),default=4)
+    parser.add_argument("--limit",type=int,choices=range(1,9),default=1)
     parser.add_argument("--embedding-only",action="store_true");args=parser.parse_args()
     report={"dataset_version":"gmail-synthetic-v1","cases":len(FIXTURES),"queries":len(QUERIES),
         "generated_at":datetime.now(timezone.utc).isoformat(),"tfidf_baseline":retrieval_metrics(tfidf_rankings()),
-        "limitations":"Eight synthetic examples, no representative production estimate. Live mode: at most 7 analysis and 2 embedding requests, no SDK retries."}
+        "limitations":"Eight synthetic examples, no representative production estimate. Live mode: up to --limit analyses and 2 embedding requests, shared durable allowance, no SDK retries. Default --limit=1."}
     if args.live or args.embedding_only:
         try:
             report["live"]=await asyncio.wait_for(live_embeddings() if args.embedding_only else live(args.limit),timeout=240)

@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-11-29T23:59:38.700234+00:00",
+  "since": "2026-11-28T23:59:38.680553+00:00",
+  "truncated": false,
+  "provider_calls_this_report": 0,
+  "totals": {
+    "attempts": 1,
+    "statuses": {
+      "RETURNED": 1
+    },
+    "latency_samples": 1,
+    "p50_ms": 2591.677,
+    "p95_ms": 2591.677,
+    "input_tokens": {
+      "known_sum": 986,
+      "known_samples": 1,
+      "unknown_samples": 0
+    },
+    "output_tokens": {
+      "known_sum": 202,
+      "known_samples": 1,
+      "unknown_samples": 0
+    },
+    "thinking_tokens": {
+      "known_sum": null,
+      "known_samples": 0,
+      "unknown_samples": 1
+    },
+    "cached_input_tokens": {
+      "known_sum": null,
+      "known_samples": 0,
+      "unknown_samples": 1
+    },
+    "total_tokens": {
+      "known_sum": 1188,
+      "known_samples": 1,
+      "unknown_samples": 0
+    },
+    "estimated_usd": {
+      "known_sum": null,
+      "known_samples": 0,
+      "unknown_samples": 1
+    }
+  },
+  "groups": [
+    {
+      "model": "gemini-2.5-flash",
+      "operation": "gmail-analysis-v1",
+      "release": "phase10-v1",
+      "artifact_hash": "599e82dc121c8bf94f660c495b6ef67004d2677a50daaa36988da3b51e84dd8d",
+      "config_hash": "97d310e7610153feaf734bbb3bc1e4b45b8184dbd45b99d3da0eda0d5e1c4af2",
+      "attempts": 1,
+      "statuses": {
+        "RETURNED": 1
+      },
+      "latency_samples": 1,
+      "p50_ms": 2591.677,
+      "p95_ms": 2591.677,
+      "input_tokens": {
+        "known_sum": 986,
+        "known_samples": 1,
+        "unknown_samples": 0
+      },
+      "output_tokens": {
+        "known_sum": 202,
+        "known_samples": 1,
+        "unknown_samples": 0
+      },
+      "thinking_tokens": {
+        "known_sum": null,
+        "known_samples": 0,
+        "unknown_samples": 1
+      },
+      "cached_input_tokens": {
+        "known_sum": null,
+        "known_samples": 0,
+        "unknown_samples": 1
+      },
+      "total_tokens": {
+        "known_sum": 1188,
+        "known_samples": 1,
+        "unknown_samples": 0
+      },
+      "estimated_usd": {
+        "known_sum": null,
+        "known_samples": 0,
+        "unknown_samples": 1
+      }
+    }
+  ],
+  "agent_executions": [],
+  "interpretation": "RETURNED means SDK returned, not downstream schema/answer correctness. STARTED has unknown outcome. Costs are optional operator estimates; partial known sums are not total spend. Agent totals include correlated model calls only, not end-to-end task latency or tool fees."
+}

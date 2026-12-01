@@ -1,0 +1,243 @@
+{
+  "version": "phase10-final-audit-v1",
+  "generated_at": "2026-11-30T00:32:25.070625+00:00",
+  "status": "PASSED",
+  "provider_calls_this_audit": 0,
+  "phase11_started": false,
+  "tests": {
+    "api": [
+      {
+        "suite": "unit",
+        "passed": 135,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "21c486e7ec1c9acf884317c8d3d9ebebb16a26b81d949bf973c8f590f155a477"
+      },
+      {
+        "suite": "gmail",
+        "passed": 105,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "9b1cc2674b4337f1d719daf35bf6b2ecf940af8d4bfac4b709ac1f50fb58a759"
+      },
+      {
+        "suite": "memory",
+        "passed": 12,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "ca654835f8aac55dca98cb8c57d097b37961ffb4864c806de117ead610dfece7"
+      },
+      {
+        "suite": "documents",
+        "passed": 23,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "2a8cf3e92deb901b7e8d800a18d03bf8ebc5960552f51fc5c6535119bd3b144a"
+      },
+      {
+        "suite": "tasks",
+        "passed": 34,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "adddefa558af744073ce8e4a62ca7ff43964895cc3893bccc7e2b0e5d3b57d61"
+      },
+      {
+        "suite": "calendar",
+        "passed": 36,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "5f4f248158b91389d61486e48cdda8118a785f9240b2b9a7c431daeafc19ae7e"
+      },
+      {
+        "suite": "automations",
+        "passed": 40,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "46089396e608cc18590c387e810d14e293d3791b0d2ffab6c83bba7718093861"
+      },
+      {
+        "suite": "assistant",
+        "passed": 27,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "5fe4297c077269f2230b25d4c175b2a5672c7be8b6a8638048a69f759f924f86"
+      },
+      {
+        "suite": "e2e",
+        "passed": 2,
+        "failed": 0,
+        "pending": 0,
+        "success": true,
+        "report_sha256": "f0fb6ca1a7fe2fcceb3d3b109dd27df77d8c4eb843d6a3c2ec6e612867269746"
+      }
+    ],
+    "python": {
+      "tests": 176,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "report_sha256": "6e8a5b680271145f8f39b2214b8e66c6ee23f58065a766814393dc31e42245a9",
+      "passed": 175
+    },
+    "total_passed": 589
+  },
+  "artifacts": {
+    "phase10_live_results.json": "4e6920ca7222ed021092ba8ce6a3ad69a1756f8eba315c686428999e3afebd2d",
+    "public_email_results.json": "e10f3583ff39634d707f6faced3bb435b64f30b34b0745df6c740f484404a304",
+    "public_email_manifest.json": "09caa19c71307a329f8ecc9d4c70f750787893209d0dda5f913cffcf67cdcfad",
+    "offline_ai_results.json": "193e80033ccc155d3fec8411cf8fed54986e08da636587f8dc3127c2a7548fdd",
+    "model_observation_results.json": "bf445bee4c6fc77dbf466fa77f61ba5b1228c292c18ed708dbf9d320af6a4043"
+  },
+  "current_application_artifact_hash": "405a3efd03c12fef9ca350b05c678f31dc2679f4d752039f708e469f28b463b4",
+  "local_budget": {
+    "day_pacific": "2026-11-29",
+    "reservations": 3,
+    "maximum_configured": 20
+  },
+  "application_counts": {
+    "GmailMessage": 67,
+    "Task": 0,
+    "PersonalMemory": 0,
+    "Conversation": 17,
+    "ChatExecution": 0,
+    "CalendarMutation": 0
+  },
+  "application_counts_unchanged": true,
+  "applied_migrations": 26,
+  "new_migration_applied": true,
+  "temporary_test_schemas": 0,
+  "model_observations": {
+    "totals": {
+      "attempts": 1,
+      "statuses": {
+        "RETURNED": 1
+      },
+      "latency_samples": 1,
+      "p50_ms": 2591.677,
+      "p95_ms": 2591.677,
+      "input_tokens": {
+        "known_sum": 986,
+        "known_samples": 1,
+        "unknown_samples": 0
+      },
+      "output_tokens": {
+        "known_sum": 202,
+        "known_samples": 1,
+        "unknown_samples": 0
+      },
+      "thinking_tokens": {
+        "known_sum": null,
+        "known_samples": 0,
+        "unknown_samples": 1
+      },
+      "cached_input_tokens": {
+        "known_sum": null,
+        "known_samples": 0,
+        "unknown_samples": 1
+      },
+      "total_tokens": {
+        "known_sum": 1188,
+        "known_samples": 1,
+        "unknown_samples": 0
+      },
+      "estimated_usd": {
+        "known_sum": null,
+        "known_samples": 0,
+        "unknown_samples": 1
+      }
+    },
+    "groups": [
+      {
+        "model": "gemini-2.5-flash",
+        "operation": "gmail-analysis-v1",
+        "release": "phase10-v1",
+        "artifact_hash": "599e82dc121c8bf94f660c495b6ef67004d2677a50daaa36988da3b51e84dd8d",
+        "config_hash": "97d310e7610153feaf734bbb3bc1e4b45b8184dbd45b99d3da0eda0d5e1c4af2",
+        "attempts": 1,
+        "statuses": {
+          "RETURNED": 1
+        },
+        "latency_samples": 1,
+        "p50_ms": 2591.677,
+        "p95_ms": 2591.677,
+        "input_tokens": {
+          "known_sum": 986,
+          "known_samples": 1,
+          "unknown_samples": 0
+        },
+        "output_tokens": {
+          "known_sum": 202,
+          "known_samples": 1,
+          "unknown_samples": 0
+        },
+        "thinking_tokens": {
+          "known_sum": null,
+          "known_samples": 0,
+          "unknown_samples": 1
+        },
+        "cached_input_tokens": {
+          "known_sum": null,
+          "known_samples": 0,
+          "unknown_samples": 1
+        },
+        "total_tokens": {
+          "known_sum": 1188,
+          "known_samples": 1,
+          "unknown_samples": 0
+        },
+        "estimated_usd": {
+          "known_sum": null,
+          "known_samples": 0,
+          "unknown_samples": 1
+        }
+      }
+    ],
+    "agent_executions": [],
+    "interpretation": "RETURNED means SDK returned, not downstream schema/answer correctness. STARTED has unknown outcome. Costs are optional operator estimates; partial known sums are not total spend. Agent totals include correlated model calls only, not end-to-end task latency or tool fees."
+  },
+  "current_source_matches_registry": true,
+  "benchmark_source_matches_report": true,
+  "http": {
+    "api": {
+      "http": 200,
+      "body": {
+        "status": "ok",
+        "service": "lifeflow-api",
+        "database": "connected",
+        "timestamp": "2026-11-30T00:32:25.379Z"
+      }
+    },
+    "ai": {
+      "http": 200,
+      "body": {
+        "status": "ok",
+        "service": "lifeflow-ai-service"
+      }
+    },
+    "ai_without_internal_key": 401,
+    "ai_with_internal_key": 200,
+    "assistant_without_capability": 401
+  },
+  "checks": {
+    "api_tests_passed": true,
+    "python_tests_passed": true,
+    "one_new_gemini_reservation": true,
+    "no_further_reservations": true,
+    "actual_public_analysis_passed": true,
+    "metadata_persisted": true,
+    "no_fixtures_left": true,
+    "data_counts_preserved": true,
+    "migration_applied": true,
+    "source_versions_verified": true,
+    "services_healthy": true,
+    "internal_auth_verified": true
+  }
+}

@@ -20,11 +20,22 @@ export type GmailOAuthStateModel = runtime.Types.Result.DefaultSelection<Prisma.
 
 export type AggregateGmailOAuthState = {
   _count: GmailOAuthStateCountAggregateOutputType | null
+  _avg: GmailOAuthStateAvgAggregateOutputType | null
+  _sum: GmailOAuthStateSumAggregateOutputType | null
   _min: GmailOAuthStateMinAggregateOutputType | null
   _max: GmailOAuthStateMaxAggregateOutputType | null
 }
 
+export type GmailOAuthStateAvgAggregateOutputType = {
+  epoch: number | null
+}
+
+export type GmailOAuthStateSumAggregateOutputType = {
+  epoch: number | null
+}
+
 export type GmailOAuthStateMinAggregateOutputType = {
+  epoch: number | null
   id: string | null
   stateHash: string | null
   userId: string | null
@@ -34,6 +45,7 @@ export type GmailOAuthStateMinAggregateOutputType = {
 }
 
 export type GmailOAuthStateMaxAggregateOutputType = {
+  epoch: number | null
   id: string | null
   stateHash: string | null
   userId: string | null
@@ -43,6 +55,7 @@ export type GmailOAuthStateMaxAggregateOutputType = {
 }
 
 export type GmailOAuthStateCountAggregateOutputType = {
+  epoch: number
   id: number
   stateHash: number
   userId: number
@@ -53,7 +66,16 @@ export type GmailOAuthStateCountAggregateOutputType = {
 }
 
 
+export type GmailOAuthStateAvgAggregateInputType = {
+  epoch?: true
+}
+
+export type GmailOAuthStateSumAggregateInputType = {
+  epoch?: true
+}
+
 export type GmailOAuthStateMinAggregateInputType = {
+  epoch?: true
   id?: true
   stateHash?: true
   userId?: true
@@ -63,6 +85,7 @@ export type GmailOAuthStateMinAggregateInputType = {
 }
 
 export type GmailOAuthStateMaxAggregateInputType = {
+  epoch?: true
   id?: true
   stateHash?: true
   userId?: true
@@ -72,6 +95,7 @@ export type GmailOAuthStateMaxAggregateInputType = {
 }
 
 export type GmailOAuthStateCountAggregateInputType = {
+  epoch?: true
   id?: true
   stateHash?: true
   userId?: true
@@ -119,6 +143,18 @@ export type GmailOAuthStateAggregateArgs<ExtArgs extends runtime.Types.Extension
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    *
+   * Select which fields to average
+  **/
+  _avg?: GmailOAuthStateAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   *
+   * Select which fields to sum
+  **/
+  _sum?: GmailOAuthStateSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   *
    * Select which fields to find the minimum value
   **/
   _min?: GmailOAuthStateMinAggregateInputType
@@ -149,11 +185,14 @@ export type GmailOAuthStateGroupByArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   _count?: GmailOAuthStateCountAggregateInputType | true
+  _avg?: GmailOAuthStateAvgAggregateInputType
+  _sum?: GmailOAuthStateSumAggregateInputType
   _min?: GmailOAuthStateMinAggregateInputType
   _max?: GmailOAuthStateMaxAggregateInputType
 }
 
 export type GmailOAuthStateGroupByOutputType = {
+  epoch: number
   id: string
   stateHash: string
   userId: string
@@ -161,6 +200,8 @@ export type GmailOAuthStateGroupByOutputType = {
   expiresAt: Date
   createdAt: Date
   _count: GmailOAuthStateCountAggregateOutputType | null
+  _avg: GmailOAuthStateAvgAggregateOutputType | null
+  _sum: GmailOAuthStateSumAggregateOutputType | null
   _min: GmailOAuthStateMinAggregateOutputType | null
   _max: GmailOAuthStateMaxAggregateOutputType | null
 }
@@ -184,6 +225,7 @@ export type GmailOAuthStateWhereInput = {
   AND?: Prisma.GmailOAuthStateWhereInput | Prisma.GmailOAuthStateWhereInput[]
   OR?: Prisma.GmailOAuthStateWhereInput[]
   NOT?: Prisma.GmailOAuthStateWhereInput | Prisma.GmailOAuthStateWhereInput[]
+  epoch?: Prisma.IntFilter<"GmailOAuthState"> | number
   id?: Prisma.StringFilter<"GmailOAuthState"> | string
   stateHash?: Prisma.StringFilter<"GmailOAuthState"> | string
   userId?: Prisma.StringFilter<"GmailOAuthState"> | string
@@ -193,6 +235,7 @@ export type GmailOAuthStateWhereInput = {
 }
 
 export type GmailOAuthStateOrderByWithRelationInput = {
+  epoch?: Prisma.SortOrder
   id?: Prisma.SortOrder
   stateHash?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -207,6 +250,7 @@ export type GmailOAuthStateWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.GmailOAuthStateWhereInput | Prisma.GmailOAuthStateWhereInput[]
   OR?: Prisma.GmailOAuthStateWhereInput[]
   NOT?: Prisma.GmailOAuthStateWhereInput | Prisma.GmailOAuthStateWhereInput[]
+  epoch?: Prisma.IntFilter<"GmailOAuthState"> | number
   userId?: Prisma.StringFilter<"GmailOAuthState"> | string
   codeVerifierEncrypted?: Prisma.StringFilter<"GmailOAuthState"> | string
   expiresAt?: Prisma.DateTimeFilter<"GmailOAuthState"> | Date | string
@@ -214,6 +258,7 @@ export type GmailOAuthStateWhereUniqueInput = Prisma.AtLeast<{
 }, "id" | "stateHash">
 
 export type GmailOAuthStateOrderByWithAggregationInput = {
+  epoch?: Prisma.SortOrder
   id?: Prisma.SortOrder
   stateHash?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -221,14 +266,17 @@ export type GmailOAuthStateOrderByWithAggregationInput = {
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.GmailOAuthStateCountOrderByAggregateInput
+  _avg?: Prisma.GmailOAuthStateAvgOrderByAggregateInput
   _max?: Prisma.GmailOAuthStateMaxOrderByAggregateInput
   _min?: Prisma.GmailOAuthStateMinOrderByAggregateInput
+  _sum?: Prisma.GmailOAuthStateSumOrderByAggregateInput
 }
 
 export type GmailOAuthStateScalarWhereWithAggregatesInput = {
   AND?: Prisma.GmailOAuthStateScalarWhereWithAggregatesInput | Prisma.GmailOAuthStateScalarWhereWithAggregatesInput[]
   OR?: Prisma.GmailOAuthStateScalarWhereWithAggregatesInput[]
   NOT?: Prisma.GmailOAuthStateScalarWhereWithAggregatesInput | Prisma.GmailOAuthStateScalarWhereWithAggregatesInput[]
+  epoch?: Prisma.IntWithAggregatesFilter<"GmailOAuthState"> | number
   id?: Prisma.StringWithAggregatesFilter<"GmailOAuthState"> | string
   stateHash?: Prisma.StringWithAggregatesFilter<"GmailOAuthState"> | string
   userId?: Prisma.StringWithAggregatesFilter<"GmailOAuthState"> | string
@@ -238,6 +286,7 @@ export type GmailOAuthStateScalarWhereWithAggregatesInput = {
 }
 
 export type GmailOAuthStateCreateInput = {
+  epoch?: number
   id?: string
   stateHash: string
   userId: string
@@ -247,6 +296,7 @@ export type GmailOAuthStateCreateInput = {
 }
 
 export type GmailOAuthStateUncheckedCreateInput = {
+  epoch?: number
   id?: string
   stateHash: string
   userId: string
@@ -256,6 +306,7 @@ export type GmailOAuthStateUncheckedCreateInput = {
 }
 
 export type GmailOAuthStateUpdateInput = {
+  epoch?: Prisma.IntFieldUpdateOperationsInput | number
   id?: Prisma.StringFieldUpdateOperationsInput | string
   stateHash?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -265,6 +316,7 @@ export type GmailOAuthStateUpdateInput = {
 }
 
 export type GmailOAuthStateUncheckedUpdateInput = {
+  epoch?: Prisma.IntFieldUpdateOperationsInput | number
   id?: Prisma.StringFieldUpdateOperationsInput | string
   stateHash?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -274,6 +326,7 @@ export type GmailOAuthStateUncheckedUpdateInput = {
 }
 
 export type GmailOAuthStateCreateManyInput = {
+  epoch?: number
   id?: string
   stateHash: string
   userId: string
@@ -283,6 +336,7 @@ export type GmailOAuthStateCreateManyInput = {
 }
 
 export type GmailOAuthStateUpdateManyMutationInput = {
+  epoch?: Prisma.IntFieldUpdateOperationsInput | number
   id?: Prisma.StringFieldUpdateOperationsInput | string
   stateHash?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -292,6 +346,7 @@ export type GmailOAuthStateUpdateManyMutationInput = {
 }
 
 export type GmailOAuthStateUncheckedUpdateManyInput = {
+  epoch?: Prisma.IntFieldUpdateOperationsInput | number
   id?: Prisma.StringFieldUpdateOperationsInput | string
   stateHash?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -301,6 +356,7 @@ export type GmailOAuthStateUncheckedUpdateManyInput = {
 }
 
 export type GmailOAuthStateCountOrderByAggregateInput = {
+  epoch?: Prisma.SortOrder
   id?: Prisma.SortOrder
   stateHash?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -309,7 +365,12 @@ export type GmailOAuthStateCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
 }
 
+export type GmailOAuthStateAvgOrderByAggregateInput = {
+  epoch?: Prisma.SortOrder
+}
+
 export type GmailOAuthStateMaxOrderByAggregateInput = {
+  epoch?: Prisma.SortOrder
   id?: Prisma.SortOrder
   stateHash?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -319,6 +380,7 @@ export type GmailOAuthStateMaxOrderByAggregateInput = {
 }
 
 export type GmailOAuthStateMinOrderByAggregateInput = {
+  epoch?: Prisma.SortOrder
   id?: Prisma.SortOrder
   stateHash?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -327,9 +389,14 @@ export type GmailOAuthStateMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
 }
 
+export type GmailOAuthStateSumOrderByAggregateInput = {
+  epoch?: Prisma.SortOrder
+}
+
 
 
 export type GmailOAuthStateSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  epoch?: boolean
   id?: boolean
   stateHash?: boolean
   userId?: boolean
@@ -339,6 +406,7 @@ export type GmailOAuthStateSelect<ExtArgs extends runtime.Types.Extensions.Inter
 }, ExtArgs["result"]["gmailOAuthState"]>
 
 export type GmailOAuthStateSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  epoch?: boolean
   id?: boolean
   stateHash?: boolean
   userId?: boolean
@@ -348,6 +416,7 @@ export type GmailOAuthStateSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
 }, ExtArgs["result"]["gmailOAuthState"]>
 
 export type GmailOAuthStateSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  epoch?: boolean
   id?: boolean
   stateHash?: boolean
   userId?: boolean
@@ -357,6 +426,7 @@ export type GmailOAuthStateSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
 }, ExtArgs["result"]["gmailOAuthState"]>
 
 export type GmailOAuthStateSelectScalar = {
+  epoch?: boolean
   id?: boolean
   stateHash?: boolean
   userId?: boolean
@@ -365,12 +435,13 @@ export type GmailOAuthStateSelectScalar = {
   createdAt?: boolean
 }
 
-export type GmailOAuthStateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "stateHash" | "userId" | "codeVerifierEncrypted" | "expiresAt" | "createdAt", ExtArgs["result"]["gmailOAuthState"]>
+export type GmailOAuthStateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"epoch" | "id" | "stateHash" | "userId" | "codeVerifierEncrypted" | "expiresAt" | "createdAt", ExtArgs["result"]["gmailOAuthState"]>
 
 export type $GmailOAuthStatePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "GmailOAuthState"
   objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    epoch: number
     id: string
     stateHash: string
     userId: string
@@ -460,8 +531,8 @@ export interface GmailOAuthStateDelegate<ExtArgs extends runtime.Types.Extension
    * // Get first 10 GmailOAuthStates
    * const gmailOAuthStates = await prisma.gmailOAuthState.findMany({ take: 10 })
    *
-   * // Only select the `id`
-   * const gmailOAuthStateWithIdOnly = await prisma.gmailOAuthState.findMany({ select: { id: true } })
+   * // Only select the `epoch`
+   * const gmailOAuthStateWithEpochOnly = await prisma.gmailOAuthState.findMany({ select: { epoch: true } })
    *
    */
   findMany<T extends GmailOAuthStateFindManyArgs>(args?: Prisma.SelectSubset<T, GmailOAuthStateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GmailOAuthStatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -505,9 +576,9 @@ export interface GmailOAuthStateDelegate<ExtArgs extends runtime.Types.Extension
    *   ]
    * })
    *
-   * // Create many GmailOAuthStates and only return the `id`
-   * const gmailOAuthStateWithIdOnly = await prisma.gmailOAuthState.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many GmailOAuthStates and only return the `epoch`
+   * const gmailOAuthStateWithEpochOnly = await prisma.gmailOAuthState.createManyAndReturn({
+   *   select: { epoch: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -596,9 +667,9 @@ export interface GmailOAuthStateDelegate<ExtArgs extends runtime.Types.Extension
    *   ]
    * })
    *
-   * // Update zero or more GmailOAuthStates and only return the `id`
-   * const gmailOAuthStateWithIdOnly = await prisma.gmailOAuthState.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more GmailOAuthStates and only return the `epoch`
+   * const gmailOAuthStateWithEpochOnly = await prisma.gmailOAuthState.updateManyAndReturn({
+   *   select: { epoch: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -800,6 +871,7 @@ export interface Prisma__GmailOAuthStateClient<T, Null = never, ExtArgs extends 
  * Fields of the GmailOAuthState model
  */
 export interface GmailOAuthStateFieldRefs {
+  readonly epoch: Prisma.FieldRef<"GmailOAuthState", 'Int'>
   readonly id: Prisma.FieldRef<"GmailOAuthState", 'String'>
   readonly stateHash: Prisma.FieldRef<"GmailOAuthState", 'String'>
   readonly userId: Prisma.FieldRef<"GmailOAuthState", 'String'>

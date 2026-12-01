@@ -23,6 +23,7 @@ from app.agents.calendar_agent import CALENDAR_WRITES,CALENDAR_READS,uses_calend
 from app.agents.automation_tools import AUTOMATION_WRITES, uses_automation_receipt, automation_receipt
 from app.agents.supervisor import dispatch, route_context
 from app.agents.planning_tools import planning_receipt
+from app.services.model_observations import model_scope
 
 
 MAX_TOOL_CALLS = 3
@@ -38,7 +39,8 @@ async def reason_node(state: AgentState):
     started_at = monotonic_ms()
     token = route_context.set(state.get('routing'))
     try:
-        result = await gemini_agent.generate(state["messages"])
+        with model_scope('agent-reason-v1', execution_id=state['execution_id']):
+            result = await gemini_agent.generate(state["messages"])
     finally:
         route_context.reset(token)
 
@@ -202,10 +204,11 @@ async def execute_tools_node(state: AgentState):
         started_at = monotonic_ms()
 
         try:
-            result = await asyncio.wait_for(
-                selected_tool.ainvoke(args),
-                timeout=25 if name in CALENDAR_WRITES|CALENDAR_READS or name == 'central_plan' else TOOL_TIMEOUT_SECONDS,
-            )
+            with model_scope('agent-tool-v1',execution_id=state['execution_id']):
+                result = await asyncio.wait_for(
+                    selected_tool.ainvoke(args),
+                    timeout=25 if name in CALENDAR_WRITES|CALENDAR_READS or name == 'central_plan' else TOOL_TIMEOUT_SECONDS,
+                )
             status = "success"
             if len(str(result)) > 64000:
                 result = 'Resultado excede o limite; refine a consulta.'
@@ -295,7 +298,8 @@ async def respond_node(state: AgentState):
         remaining -= len(content)
     messages.reverse(); messages.append(tool_message)
 
-    reply = await llm_service.generate(messages)
+    with model_scope('agent-response-v1', execution_id=state['execution_id']):
+        reply = await llm_service.generate(messages)
 
     log_agent_event(
         event="agent.response_generated",

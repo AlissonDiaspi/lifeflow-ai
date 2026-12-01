@@ -5,11 +5,15 @@ import request from 'supertest';
 import type { Server } from 'node:http';
 import { AppModule } from '../src/app.module';
 import { PrismaService } from '../src/prisma/prisma.service';
+import { PostgresThrottler } from '../src/security/postgres-throttler';
+import { ThrottlerStorageService } from '@nestjs/throttler';
 
 describe('Application health and Gmail module wiring (e2e)', () => {
   let app: INestApplication<Server>;
   beforeAll(async () => {
     const module = await Test.createTestingModule({ imports: [AppModule] })
+      .overrideProvider(PostgresThrottler)
+      .useValue(new ThrottlerStorageService())
       .overrideProvider(PrismaService)
       .useValue({ $queryRaw: jest.fn().mockResolvedValue([{ value: 1 }]) })
       .overrideProvider(ConfigService)

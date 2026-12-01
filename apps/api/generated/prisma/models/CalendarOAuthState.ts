@@ -20,11 +20,22 @@ export type CalendarOAuthStateModel = runtime.Types.Result.DefaultSelection<Pris
 
 export type AggregateCalendarOAuthState = {
   _count: CalendarOAuthStateCountAggregateOutputType | null
+  _avg: CalendarOAuthStateAvgAggregateOutputType | null
+  _sum: CalendarOAuthStateSumAggregateOutputType | null
   _min: CalendarOAuthStateMinAggregateOutputType | null
   _max: CalendarOAuthStateMaxAggregateOutputType | null
 }
 
+export type CalendarOAuthStateAvgAggregateOutputType = {
+  epoch: number | null
+}
+
+export type CalendarOAuthStateSumAggregateOutputType = {
+  epoch: number | null
+}
+
 export type CalendarOAuthStateMinAggregateOutputType = {
+  epoch: number | null
   stateHash: string | null
   userId: string | null
   codeVerifierEncrypted: string | null
@@ -32,6 +43,7 @@ export type CalendarOAuthStateMinAggregateOutputType = {
 }
 
 export type CalendarOAuthStateMaxAggregateOutputType = {
+  epoch: number | null
   stateHash: string | null
   userId: string | null
   codeVerifierEncrypted: string | null
@@ -39,6 +51,7 @@ export type CalendarOAuthStateMaxAggregateOutputType = {
 }
 
 export type CalendarOAuthStateCountAggregateOutputType = {
+  epoch: number
   stateHash: number
   userId: number
   codeVerifierEncrypted: number
@@ -47,7 +60,16 @@ export type CalendarOAuthStateCountAggregateOutputType = {
 }
 
 
+export type CalendarOAuthStateAvgAggregateInputType = {
+  epoch?: true
+}
+
+export type CalendarOAuthStateSumAggregateInputType = {
+  epoch?: true
+}
+
 export type CalendarOAuthStateMinAggregateInputType = {
+  epoch?: true
   stateHash?: true
   userId?: true
   codeVerifierEncrypted?: true
@@ -55,6 +77,7 @@ export type CalendarOAuthStateMinAggregateInputType = {
 }
 
 export type CalendarOAuthStateMaxAggregateInputType = {
+  epoch?: true
   stateHash?: true
   userId?: true
   codeVerifierEncrypted?: true
@@ -62,6 +85,7 @@ export type CalendarOAuthStateMaxAggregateInputType = {
 }
 
 export type CalendarOAuthStateCountAggregateInputType = {
+  epoch?: true
   stateHash?: true
   userId?: true
   codeVerifierEncrypted?: true
@@ -107,6 +131,18 @@ export type CalendarOAuthStateAggregateArgs<ExtArgs extends runtime.Types.Extens
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    *
+   * Select which fields to average
+  **/
+  _avg?: CalendarOAuthStateAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   *
+   * Select which fields to sum
+  **/
+  _sum?: CalendarOAuthStateSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   *
    * Select which fields to find the minimum value
   **/
   _min?: CalendarOAuthStateMinAggregateInputType
@@ -137,16 +173,21 @@ export type CalendarOAuthStateGroupByArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   _count?: CalendarOAuthStateCountAggregateInputType | true
+  _avg?: CalendarOAuthStateAvgAggregateInputType
+  _sum?: CalendarOAuthStateSumAggregateInputType
   _min?: CalendarOAuthStateMinAggregateInputType
   _max?: CalendarOAuthStateMaxAggregateInputType
 }
 
 export type CalendarOAuthStateGroupByOutputType = {
+  epoch: number
   stateHash: string
   userId: string
   codeVerifierEncrypted: string
   expiresAt: Date
   _count: CalendarOAuthStateCountAggregateOutputType | null
+  _avg: CalendarOAuthStateAvgAggregateOutputType | null
+  _sum: CalendarOAuthStateSumAggregateOutputType | null
   _min: CalendarOAuthStateMinAggregateOutputType | null
   _max: CalendarOAuthStateMaxAggregateOutputType | null
 }
@@ -170,6 +211,7 @@ export type CalendarOAuthStateWhereInput = {
   AND?: Prisma.CalendarOAuthStateWhereInput | Prisma.CalendarOAuthStateWhereInput[]
   OR?: Prisma.CalendarOAuthStateWhereInput[]
   NOT?: Prisma.CalendarOAuthStateWhereInput | Prisma.CalendarOAuthStateWhereInput[]
+  epoch?: Prisma.IntFilter<"CalendarOAuthState"> | number
   stateHash?: Prisma.StringFilter<"CalendarOAuthState"> | string
   userId?: Prisma.StringFilter<"CalendarOAuthState"> | string
   codeVerifierEncrypted?: Prisma.StringFilter<"CalendarOAuthState"> | string
@@ -177,6 +219,7 @@ export type CalendarOAuthStateWhereInput = {
 }
 
 export type CalendarOAuthStateOrderByWithRelationInput = {
+  epoch?: Prisma.SortOrder
   stateHash?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   codeVerifierEncrypted?: Prisma.SortOrder
@@ -188,25 +231,30 @@ export type CalendarOAuthStateWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CalendarOAuthStateWhereInput | Prisma.CalendarOAuthStateWhereInput[]
   OR?: Prisma.CalendarOAuthStateWhereInput[]
   NOT?: Prisma.CalendarOAuthStateWhereInput | Prisma.CalendarOAuthStateWhereInput[]
+  epoch?: Prisma.IntFilter<"CalendarOAuthState"> | number
   userId?: Prisma.StringFilter<"CalendarOAuthState"> | string
   codeVerifierEncrypted?: Prisma.StringFilter<"CalendarOAuthState"> | string
   expiresAt?: Prisma.DateTimeFilter<"CalendarOAuthState"> | Date | string
 }, "stateHash">
 
 export type CalendarOAuthStateOrderByWithAggregationInput = {
+  epoch?: Prisma.SortOrder
   stateHash?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   codeVerifierEncrypted?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   _count?: Prisma.CalendarOAuthStateCountOrderByAggregateInput
+  _avg?: Prisma.CalendarOAuthStateAvgOrderByAggregateInput
   _max?: Prisma.CalendarOAuthStateMaxOrderByAggregateInput
   _min?: Prisma.CalendarOAuthStateMinOrderByAggregateInput
+  _sum?: Prisma.CalendarOAuthStateSumOrderByAggregateInput
 }
 
 export type CalendarOAuthStateScalarWhereWithAggregatesInput = {
   AND?: Prisma.CalendarOAuthStateScalarWhereWithAggregatesInput | Prisma.CalendarOAuthStateScalarWhereWithAggregatesInput[]
   OR?: Prisma.CalendarOAuthStateScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CalendarOAuthStateScalarWhereWithAggregatesInput | Prisma.CalendarOAuthStateScalarWhereWithAggregatesInput[]
+  epoch?: Prisma.IntWithAggregatesFilter<"CalendarOAuthState"> | number
   stateHash?: Prisma.StringWithAggregatesFilter<"CalendarOAuthState"> | string
   userId?: Prisma.StringWithAggregatesFilter<"CalendarOAuthState"> | string
   codeVerifierEncrypted?: Prisma.StringWithAggregatesFilter<"CalendarOAuthState"> | string
@@ -214,6 +262,7 @@ export type CalendarOAuthStateScalarWhereWithAggregatesInput = {
 }
 
 export type CalendarOAuthStateCreateInput = {
+  epoch?: number
   stateHash: string
   userId: string
   codeVerifierEncrypted: string
@@ -221,6 +270,7 @@ export type CalendarOAuthStateCreateInput = {
 }
 
 export type CalendarOAuthStateUncheckedCreateInput = {
+  epoch?: number
   stateHash: string
   userId: string
   codeVerifierEncrypted: string
@@ -228,6 +278,7 @@ export type CalendarOAuthStateUncheckedCreateInput = {
 }
 
 export type CalendarOAuthStateUpdateInput = {
+  epoch?: Prisma.IntFieldUpdateOperationsInput | number
   stateHash?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   codeVerifierEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
@@ -235,6 +286,7 @@ export type CalendarOAuthStateUpdateInput = {
 }
 
 export type CalendarOAuthStateUncheckedUpdateInput = {
+  epoch?: Prisma.IntFieldUpdateOperationsInput | number
   stateHash?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   codeVerifierEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
@@ -242,6 +294,7 @@ export type CalendarOAuthStateUncheckedUpdateInput = {
 }
 
 export type CalendarOAuthStateCreateManyInput = {
+  epoch?: number
   stateHash: string
   userId: string
   codeVerifierEncrypted: string
@@ -249,6 +302,7 @@ export type CalendarOAuthStateCreateManyInput = {
 }
 
 export type CalendarOAuthStateUpdateManyMutationInput = {
+  epoch?: Prisma.IntFieldUpdateOperationsInput | number
   stateHash?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   codeVerifierEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
@@ -256,6 +310,7 @@ export type CalendarOAuthStateUpdateManyMutationInput = {
 }
 
 export type CalendarOAuthStateUncheckedUpdateManyInput = {
+  epoch?: Prisma.IntFieldUpdateOperationsInput | number
   stateHash?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   codeVerifierEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
@@ -263,13 +318,19 @@ export type CalendarOAuthStateUncheckedUpdateManyInput = {
 }
 
 export type CalendarOAuthStateCountOrderByAggregateInput = {
+  epoch?: Prisma.SortOrder
   stateHash?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   codeVerifierEncrypted?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
 }
 
+export type CalendarOAuthStateAvgOrderByAggregateInput = {
+  epoch?: Prisma.SortOrder
+}
+
 export type CalendarOAuthStateMaxOrderByAggregateInput = {
+  epoch?: Prisma.SortOrder
   stateHash?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   codeVerifierEncrypted?: Prisma.SortOrder
@@ -277,15 +338,21 @@ export type CalendarOAuthStateMaxOrderByAggregateInput = {
 }
 
 export type CalendarOAuthStateMinOrderByAggregateInput = {
+  epoch?: Prisma.SortOrder
   stateHash?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   codeVerifierEncrypted?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
 }
 
+export type CalendarOAuthStateSumOrderByAggregateInput = {
+  epoch?: Prisma.SortOrder
+}
+
 
 
 export type CalendarOAuthStateSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  epoch?: boolean
   stateHash?: boolean
   userId?: boolean
   codeVerifierEncrypted?: boolean
@@ -293,6 +360,7 @@ export type CalendarOAuthStateSelect<ExtArgs extends runtime.Types.Extensions.In
 }, ExtArgs["result"]["calendarOAuthState"]>
 
 export type CalendarOAuthStateSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  epoch?: boolean
   stateHash?: boolean
   userId?: boolean
   codeVerifierEncrypted?: boolean
@@ -300,6 +368,7 @@ export type CalendarOAuthStateSelectCreateManyAndReturn<ExtArgs extends runtime.
 }, ExtArgs["result"]["calendarOAuthState"]>
 
 export type CalendarOAuthStateSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  epoch?: boolean
   stateHash?: boolean
   userId?: boolean
   codeVerifierEncrypted?: boolean
@@ -307,18 +376,20 @@ export type CalendarOAuthStateSelectUpdateManyAndReturn<ExtArgs extends runtime.
 }, ExtArgs["result"]["calendarOAuthState"]>
 
 export type CalendarOAuthStateSelectScalar = {
+  epoch?: boolean
   stateHash?: boolean
   userId?: boolean
   codeVerifierEncrypted?: boolean
   expiresAt?: boolean
 }
 
-export type CalendarOAuthStateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"stateHash" | "userId" | "codeVerifierEncrypted" | "expiresAt", ExtArgs["result"]["calendarOAuthState"]>
+export type CalendarOAuthStateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"epoch" | "stateHash" | "userId" | "codeVerifierEncrypted" | "expiresAt", ExtArgs["result"]["calendarOAuthState"]>
 
 export type $CalendarOAuthStatePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "CalendarOAuthState"
   objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    epoch: number
     stateHash: string
     userId: string
     codeVerifierEncrypted: string
@@ -406,8 +477,8 @@ export interface CalendarOAuthStateDelegate<ExtArgs extends runtime.Types.Extens
    * // Get first 10 CalendarOAuthStates
    * const calendarOAuthStates = await prisma.calendarOAuthState.findMany({ take: 10 })
    *
-   * // Only select the `stateHash`
-   * const calendarOAuthStateWithStateHashOnly = await prisma.calendarOAuthState.findMany({ select: { stateHash: true } })
+   * // Only select the `epoch`
+   * const calendarOAuthStateWithEpochOnly = await prisma.calendarOAuthState.findMany({ select: { epoch: true } })
    *
    */
   findMany<T extends CalendarOAuthStateFindManyArgs>(args?: Prisma.SelectSubset<T, CalendarOAuthStateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CalendarOAuthStatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -451,9 +522,9 @@ export interface CalendarOAuthStateDelegate<ExtArgs extends runtime.Types.Extens
    *   ]
    * })
    *
-   * // Create many CalendarOAuthStates and only return the `stateHash`
-   * const calendarOAuthStateWithStateHashOnly = await prisma.calendarOAuthState.createManyAndReturn({
-   *   select: { stateHash: true },
+   * // Create many CalendarOAuthStates and only return the `epoch`
+   * const calendarOAuthStateWithEpochOnly = await prisma.calendarOAuthState.createManyAndReturn({
+   *   select: { epoch: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -542,9 +613,9 @@ export interface CalendarOAuthStateDelegate<ExtArgs extends runtime.Types.Extens
    *   ]
    * })
    *
-   * // Update zero or more CalendarOAuthStates and only return the `stateHash`
-   * const calendarOAuthStateWithStateHashOnly = await prisma.calendarOAuthState.updateManyAndReturn({
-   *   select: { stateHash: true },
+   * // Update zero or more CalendarOAuthStates and only return the `epoch`
+   * const calendarOAuthStateWithEpochOnly = await prisma.calendarOAuthState.updateManyAndReturn({
+   *   select: { epoch: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -746,6 +817,7 @@ export interface Prisma__CalendarOAuthStateClient<T, Null = never, ExtArgs exten
  * Fields of the CalendarOAuthState model
  */
 export interface CalendarOAuthStateFieldRefs {
+  readonly epoch: Prisma.FieldRef<"CalendarOAuthState", 'Int'>
   readonly stateHash: Prisma.FieldRef<"CalendarOAuthState", 'String'>
   readonly userId: Prisma.FieldRef<"CalendarOAuthState", 'String'>
   readonly codeVerifierEncrypted: Prisma.FieldRef<"CalendarOAuthState", 'String'>

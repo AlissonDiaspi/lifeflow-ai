@@ -5,6 +5,7 @@ import {
   Post,
   Patch,
   Param,
+  Query,
   Req,
   UseGuards,
 } from '@nestjs/common';
@@ -21,6 +22,7 @@ import {
   type AuthenticatedRequest,
 } from '../auth/guards/jwt-auth.guard';
 import { GmailDraftsService } from './gmail-drafts.service';
+import { SkipThrottle } from '@nestjs/throttler';
 export class DraftDto {
   @IsEmail() @MaxLength(320) toAddress!: string;
   @IsString() @MinLength(1) @MaxLength(300) subject!: string;
@@ -32,9 +34,22 @@ export class GenerateDraftDto {
   @IsString() @MaxLength(2000) instructions!: string;
 }
 @Controller('integrations/gmail')
+@SkipThrottle({ auth: true })
 @UseGuards(JwtAuthGuard)
 export class GmailDraftsController {
   constructor(private readonly drafts: GmailDraftsService) {}
+  @Get('accounts/:accountId/drafts')
+  list(
+    @Req() r: AuthenticatedRequest,
+    @Param('accountId') id: string,
+    @Query('offset') offset?: string,
+  ) {
+    return this.drafts.list(
+      r.user.id,
+      id,
+      offset === undefined ? 0 : Number(offset),
+    );
+  }
   @Post('accounts/:accountId/drafts')
   create(
     @Req() r: AuthenticatedRequest,

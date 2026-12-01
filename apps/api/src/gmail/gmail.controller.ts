@@ -14,6 +14,7 @@ import {
 
 import type { Request } from 'express';
 import { google } from 'googleapis';
+import { SkipThrottle } from '@nestjs/throttler';
 
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import type { AuthenticatedRequest } from '../auth/guards/jwt-auth.guard';
@@ -25,6 +26,7 @@ import { GmailBootstrapService } from './gmail-bootstrap.service';
 import { CalendarOAuth } from '../calendar/calendar-oauth.service';
 
 @Controller('integrations/gmail')
+@SkipThrottle({ auth: true })
 export class GmailController {
   constructor(
     private readonly gmail: GmailService,

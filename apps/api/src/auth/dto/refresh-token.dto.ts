@@ -1,8 +1,8 @@
-
-import { IsString, IsNotEmpty } from 'class-validator';
+import { IsString, IsNotEmpty, MaxLength } from 'class-validator';
 
 export class RefreshTokenDto {
   @IsString()
   @IsNotEmpty()
+  @MaxLength(256)
   refreshToken!: string;
 }

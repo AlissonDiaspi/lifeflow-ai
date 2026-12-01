@@ -5,6 +5,7 @@ import httpx
 from langchain_core.tools import tool
 from app.core.config import settings
 from app.agents.gmail_tools import gmail_capability
+from app.core.request_runtime import internal_headers
 
 AUTOMATION_WRITES = frozenset(['automation_create'])
 AUTOMATION_READS = frozenset(['automation_list', 'automation_history'])
@@ -16,7 +17,7 @@ async def backend(name, args):
     async with httpx.AsyncClient(timeout=12, trust_env=False) as client:
         response = await client.post(
             settings.BACKEND_API_URL.rstrip('/') + '/internal/automations/tools/' + name,
-            headers={'x-internal-api-key': settings.INTERNAL_API_KEY, 'x-gmail-capability': capability},
+            headers=internal_headers(capability),
             json={'args': args},
         )
         if response.status_code >= 400:

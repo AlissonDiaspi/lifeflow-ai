@@ -12,6 +12,12 @@ import { google } from 'googleapis';
 import { CodeChallengeMethod, type OAuth2Client } from 'google-auth-library';
 import { PrismaService } from '../prisma/prisma.service';
 import { GmailCryptoService } from '../gmail/gmail-crypto.service';
+import {
+  lockOAuthUser,
+  oauthEpoch,
+  verifyOAuthEpoch,
+  invalidateOAuth,
+} from '../security/oauth-fence';
 export const CALENDAR_SCOPES = [
   'https://www.googleapis.com/auth/calendar.calendarlist.readonly',
   'https://www.googleapis.com/auth/calendar.events',
@@ -49,13 +55,17 @@ export class CalendarOAuth {
     await this.prisma.calendarOAuthState.deleteMany({
       where: { expiresAt: { lt: new Date() } },
     });
-    await this.prisma.calendarOAuthState.create({
-      data: {
-        stateHash: stateHash(state),
-        userId,
-        codeVerifierEncrypted: this.crypto.encrypt(verifier),
-        expiresAt: new Date(Date.now() + 600000),
-      },
+    await this.prisma.$transaction(async (tx) => {
+      await lockOAuthUser(tx, userId);
+      await tx.calendarOAuthState.create({
+        data: {
+          epoch: await oauthEpoch(tx, userId, 'calendar'),
+          stateHash: stateHash(state),
+          userId,
+          codeVerifierEncrypted: this.crypto.encrypt(verifier),
+          expiresAt: new Date(Date.now() + 600000),
+        },
+      });
     });
     return {
       authorizationUrl: this.client().generateAuthUrl({
@@ -141,6 +151,12 @@ export class CalendarOAuth {
         isActive: true,
       };
       const account = await this.prisma.$transaction(async (tx) => {
+        await verifyOAuthEpoch(
+          tx,
+          pending.userId,
+          'calendar',
+          pending.epoch ?? 0,
+        );
         const row = await tx.calendarAccount.upsert({
           where: {
             userId_googleAccountId: {
@@ -255,10 +271,13 @@ export class CalendarOAuth {
     return oauth;
   }
   async disconnect(userId: string, id: string) {
-    await this.prisma.$transaction(async (tx) => {
+    const account = await this.prisma.$transaction(async (tx) => {
+      await lockOAuthUser(tx, userId);
       await tx.$queryRaw`SELECT id FROM "CalendarAccount" WHERE id=${id} AND "userId"=${userId} FOR UPDATE`;
-      if (!(await tx.calendarAccount.findFirst({ where: { id, userId } })))
-        throw new NotFoundException('Calendar account not found');
+      const owned = await tx.calendarAccount.findFirst({
+        where: { id, userId },
+      });
+      if (!owned) throw new NotFoundException('Calendar account not found');
       if (
         await tx.calendarMutation.count({
           where: {
@@ -278,12 +297,35 @@ export class CalendarOAuth {
         throw new ConflictException(
           'Reject pending approvals and reconcile in-flight or uncertain Calendar writes before disconnecting',
         );
+      await invalidateOAuth(tx, userId, 'calendar');
       await tx.calendarAccount.delete({ where: { id } });
+      const shared = await tx.gmailAccount.findFirst({
+        where: {
+          userId,
+          googleAccountId: owned.googleAccountId,
+          isActive: true,
+        },
+        select: { id: true },
+      });
+      return { ...owned, shared: !!shared };
     });
+    const revocation = account.shared
+      ? 'not_requested_shared_google_grant'
+      : (await this.revokeGrant(account.refreshTokenEncrypted))
+        ? 'completed'
+        : 'not_confirmed';
     return {
       disconnected: true,
-      googleRevocation: 'not_requested_shared_google_grant',
+      googleRevocation: revocation,
       externalEventsDeleted: false,
     };
+  }
+  async revokeGrant(encrypted: string) {
+    try {
+      await this.client().revokeToken(this.crypto.decrypt(encrypted));
+      return true;
+    } catch {
+      return false;
+    }
   }
 }

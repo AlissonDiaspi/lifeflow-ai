@@ -220,6 +220,8 @@ export type UserWhereInput = {
   automationNotices?: Prisma.AutomationNoticeListRelationFilter
   automationUsage?: Prisma.AutomationUsageListRelationFilter
   chatExecutions?: Prisma.ChatExecutionListRelationFilter
+  securityAudit?: Prisma.SecurityAuditListRelationFilter
+  integrationFences?: Prisma.IntegrationFenceListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -252,6 +254,8 @@ export type UserOrderByWithRelationInput = {
   automationNotices?: Prisma.AutomationNoticeOrderByRelationAggregateInput
   automationUsage?: Prisma.AutomationUsageOrderByRelationAggregateInput
   chatExecutions?: Prisma.ChatExecutionOrderByRelationAggregateInput
+  securityAudit?: Prisma.SecurityAuditOrderByRelationAggregateInput
+  integrationFences?: Prisma.IntegrationFenceOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -287,6 +291,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   automationNotices?: Prisma.AutomationNoticeListRelationFilter
   automationUsage?: Prisma.AutomationUsageListRelationFilter
   chatExecutions?: Prisma.ChatExecutionListRelationFilter
+  securityAudit?: Prisma.SecurityAuditListRelationFilter
+  integrationFences?: Prisma.IntegrationFenceListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -345,6 +351,8 @@ export type UserCreateInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -377,6 +385,8 @@ export type UserUncheckedCreateInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -409,6 +419,8 @@ export type UserUpdateInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -441,6 +453,8 @@ export type UserUncheckedUpdateInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -506,6 +520,11 @@ export type UserMinOrderByAggregateInput = {
 export type UserScalarRelationFilter = {
   is?: Prisma.UserWhereInput
   isNot?: Prisma.UserWhereInput
+}
+
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
 }
 
 export type BoolFieldUpdateOperationsInput = {
@@ -764,6 +783,36 @@ export type UserUpdateOneRequiredWithoutSessionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSessionsInput, Prisma.UserUpdateWithoutSessionsInput>, Prisma.UserUncheckedUpdateWithoutSessionsInput>
 }
 
+export type UserCreateNestedOneWithoutSecurityAuditInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSecurityAuditInput, Prisma.UserUncheckedCreateWithoutSecurityAuditInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSecurityAuditInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutSecurityAuditNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSecurityAuditInput, Prisma.UserUncheckedCreateWithoutSecurityAuditInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSecurityAuditInput
+  upsert?: Prisma.UserUpsertWithoutSecurityAuditInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSecurityAuditInput, Prisma.UserUpdateWithoutSecurityAuditInput>, Prisma.UserUncheckedUpdateWithoutSecurityAuditInput>
+}
+
+export type UserCreateNestedOneWithoutIntegrationFencesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIntegrationFencesInput, Prisma.UserUncheckedCreateWithoutIntegrationFencesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIntegrationFencesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutIntegrationFencesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIntegrationFencesInput, Prisma.UserUncheckedCreateWithoutIntegrationFencesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIntegrationFencesInput
+  upsert?: Prisma.UserUpsertWithoutIntegrationFencesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIntegrationFencesInput, Prisma.UserUpdateWithoutIntegrationFencesInput>, Prisma.UserUncheckedUpdateWithoutIntegrationFencesInput>
+}
+
 export type UserCreateNestedOneWithoutConversationsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutConversationsInput, Prisma.UserUncheckedCreateWithoutConversationsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutConversationsInput
@@ -849,6 +898,8 @@ export type UserCreateWithoutAutomationRulesInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAutomationRulesInput = {
@@ -880,6 +931,8 @@ export type UserUncheckedCreateWithoutAutomationRulesInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAutomationRulesInput = {
@@ -927,6 +980,8 @@ export type UserUpdateWithoutAutomationRulesInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAutomationRulesInput = {
@@ -958,6 +1013,8 @@ export type UserUncheckedUpdateWithoutAutomationRulesInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAutomationEventsInput = {
@@ -989,6 +1046,8 @@ export type UserCreateWithoutAutomationEventsInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAutomationEventsInput = {
@@ -1020,6 +1079,8 @@ export type UserUncheckedCreateWithoutAutomationEventsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAutomationEventsInput = {
@@ -1067,6 +1128,8 @@ export type UserUpdateWithoutAutomationEventsInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAutomationEventsInput = {
@@ -1098,6 +1161,8 @@ export type UserUncheckedUpdateWithoutAutomationEventsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAutomationRunsInput = {
@@ -1129,6 +1194,8 @@ export type UserCreateWithoutAutomationRunsInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAutomationRunsInput = {
@@ -1160,6 +1227,8 @@ export type UserUncheckedCreateWithoutAutomationRunsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAutomationRunsInput = {
@@ -1207,6 +1276,8 @@ export type UserUpdateWithoutAutomationRunsInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAutomationRunsInput = {
@@ -1238,6 +1309,8 @@ export type UserUncheckedUpdateWithoutAutomationRunsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAutomationNoticesInput = {
@@ -1269,6 +1342,8 @@ export type UserCreateWithoutAutomationNoticesInput = {
   automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAutomationNoticesInput = {
@@ -1300,6 +1375,8 @@ export type UserUncheckedCreateWithoutAutomationNoticesInput = {
   automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAutomationNoticesInput = {
@@ -1347,6 +1424,8 @@ export type UserUpdateWithoutAutomationNoticesInput = {
   automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAutomationNoticesInput = {
@@ -1378,6 +1457,8 @@ export type UserUncheckedUpdateWithoutAutomationNoticesInput = {
   automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAutomationUsageInput = {
@@ -1409,6 +1490,8 @@ export type UserCreateWithoutAutomationUsageInput = {
   automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAutomationUsageInput = {
@@ -1440,6 +1523,8 @@ export type UserUncheckedCreateWithoutAutomationUsageInput = {
   automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAutomationUsageInput = {
@@ -1487,6 +1572,8 @@ export type UserUpdateWithoutAutomationUsageInput = {
   automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAutomationUsageInput = {
@@ -1518,6 +1605,8 @@ export type UserUncheckedUpdateWithoutAutomationUsageInput = {
   automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutChatExecutionsInput = {
@@ -1549,6 +1638,8 @@ export type UserCreateWithoutChatExecutionsInput = {
   automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutChatExecutionsInput = {
@@ -1580,6 +1671,8 @@ export type UserUncheckedCreateWithoutChatExecutionsInput = {
   automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutChatExecutionsInput = {
@@ -1627,6 +1720,8 @@ export type UserUpdateWithoutChatExecutionsInput = {
   automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChatExecutionsInput = {
@@ -1658,6 +1753,8 @@ export type UserUncheckedUpdateWithoutChatExecutionsInput = {
   automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTaskCategoriesInput = {
@@ -1689,6 +1786,8 @@ export type UserCreateWithoutTaskCategoriesInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTaskCategoriesInput = {
@@ -1720,6 +1819,8 @@ export type UserUncheckedCreateWithoutTaskCategoriesInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTaskCategoriesInput = {
@@ -1767,6 +1868,8 @@ export type UserUpdateWithoutTaskCategoriesInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTaskCategoriesInput = {
@@ -1798,6 +1901,8 @@ export type UserUncheckedUpdateWithoutTaskCategoriesInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTasksInput = {
@@ -1829,6 +1934,8 @@ export type UserCreateWithoutTasksInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTasksInput = {
@@ -1860,6 +1967,8 @@ export type UserUncheckedCreateWithoutTasksInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTasksInput = {
@@ -1907,6 +2016,8 @@ export type UserUpdateWithoutTasksInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTasksInput = {
@@ -1938,6 +2049,8 @@ export type UserUncheckedUpdateWithoutTasksInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTaskSeriesInput = {
@@ -1969,6 +2082,8 @@ export type UserCreateWithoutTaskSeriesInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTaskSeriesInput = {
@@ -2000,6 +2115,8 @@ export type UserUncheckedCreateWithoutTaskSeriesInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTaskSeriesInput = {
@@ -2047,6 +2164,8 @@ export type UserUpdateWithoutTaskSeriesInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTaskSeriesInput = {
@@ -2078,6 +2197,8 @@ export type UserUncheckedUpdateWithoutTaskSeriesInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRoutinesInput = {
@@ -2109,6 +2230,8 @@ export type UserCreateWithoutRoutinesInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRoutinesInput = {
@@ -2140,6 +2263,8 @@ export type UserUncheckedCreateWithoutRoutinesInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRoutinesInput = {
@@ -2187,6 +2312,8 @@ export type UserUpdateWithoutRoutinesInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRoutinesInput = {
@@ -2218,6 +2345,8 @@ export type UserUncheckedUpdateWithoutRoutinesInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTaskEventsInput = {
@@ -2249,6 +2378,8 @@ export type UserCreateWithoutTaskEventsInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTaskEventsInput = {
@@ -2280,6 +2411,8 @@ export type UserUncheckedCreateWithoutTaskEventsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTaskEventsInput = {
@@ -2327,6 +2460,8 @@ export type UserUpdateWithoutTaskEventsInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTaskEventsInput = {
@@ -2358,6 +2493,8 @@ export type UserUncheckedUpdateWithoutTaskEventsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTaskNotificationsInput = {
@@ -2389,6 +2526,8 @@ export type UserCreateWithoutTaskNotificationsInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTaskNotificationsInput = {
@@ -2420,6 +2559,8 @@ export type UserUncheckedCreateWithoutTaskNotificationsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTaskNotificationsInput = {
@@ -2467,6 +2608,8 @@ export type UserUpdateWithoutTaskNotificationsInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTaskNotificationsInput = {
@@ -2498,6 +2641,8 @@ export type UserUncheckedUpdateWithoutTaskNotificationsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutProductivitySettingsInput = {
@@ -2529,6 +2674,8 @@ export type UserCreateWithoutProductivitySettingsInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutProductivitySettingsInput = {
@@ -2560,6 +2707,8 @@ export type UserUncheckedCreateWithoutProductivitySettingsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutProductivitySettingsInput = {
@@ -2607,6 +2756,8 @@ export type UserUpdateWithoutProductivitySettingsInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProductivitySettingsInput = {
@@ -2638,6 +2789,8 @@ export type UserUncheckedUpdateWithoutProductivitySettingsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTaskReceiptsInput = {
@@ -2669,6 +2822,8 @@ export type UserCreateWithoutTaskReceiptsInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTaskReceiptsInput = {
@@ -2700,6 +2855,8 @@ export type UserUncheckedCreateWithoutTaskReceiptsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTaskReceiptsInput = {
@@ -2747,6 +2904,8 @@ export type UserUpdateWithoutTaskReceiptsInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTaskReceiptsInput = {
@@ -2778,6 +2937,8 @@ export type UserUncheckedUpdateWithoutTaskReceiptsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutDocumentsInput = {
@@ -2809,6 +2970,8 @@ export type UserCreateWithoutDocumentsInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDocumentsInput = {
@@ -2840,6 +3003,8 @@ export type UserUncheckedCreateWithoutDocumentsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDocumentsInput = {
@@ -2887,6 +3052,8 @@ export type UserUpdateWithoutDocumentsInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDocumentsInput = {
@@ -2918,6 +3085,8 @@ export type UserUncheckedUpdateWithoutDocumentsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMemorySettingsInput = {
@@ -2949,6 +3118,8 @@ export type UserCreateWithoutMemorySettingsInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMemorySettingsInput = {
@@ -2980,6 +3151,8 @@ export type UserUncheckedCreateWithoutMemorySettingsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMemorySettingsInput = {
@@ -3027,6 +3200,8 @@ export type UserUpdateWithoutMemorySettingsInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMemorySettingsInput = {
@@ -3058,6 +3233,8 @@ export type UserUncheckedUpdateWithoutMemorySettingsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMemoriesInput = {
@@ -3089,6 +3266,8 @@ export type UserCreateWithoutMemoriesInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMemoriesInput = {
@@ -3120,6 +3299,8 @@ export type UserUncheckedCreateWithoutMemoriesInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMemoriesInput = {
@@ -3167,6 +3348,8 @@ export type UserUpdateWithoutMemoriesInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMemoriesInput = {
@@ -3198,6 +3381,8 @@ export type UserUncheckedUpdateWithoutMemoriesInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -3229,6 +3414,8 @@ export type UserCreateWithoutSessionsInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -3260,6 +3447,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -3307,6 +3496,8 @@ export type UserUpdateWithoutSessionsInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -3338,6 +3529,304 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutSecurityAuditInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutSecurityAuditInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutSecurityAuditInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSecurityAuditInput, Prisma.UserUncheckedCreateWithoutSecurityAuditInput>
+}
+
+export type UserUpsertWithoutSecurityAuditInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSecurityAuditInput, Prisma.UserUncheckedUpdateWithoutSecurityAuditInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSecurityAuditInput, Prisma.UserUncheckedCreateWithoutSecurityAuditInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSecurityAuditInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSecurityAuditInput, Prisma.UserUncheckedUpdateWithoutSecurityAuditInput>
+}
+
+export type UserUpdateWithoutSecurityAuditInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSecurityAuditInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutIntegrationFencesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutIntegrationFencesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutUserInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedCreateNestedManyWithoutUserInput
+  memories?: Prisma.PersonalMemoryUncheckedCreateNestedManyWithoutUserInput
+  memorySettings?: Prisma.MemorySettingsUncheckedCreateNestedOneWithoutUserInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  taskCategories?: Prisma.TaskCategoryUncheckedCreateNestedManyWithoutUserInput
+  taskSeries?: Prisma.TaskSeriesUncheckedCreateNestedManyWithoutUserInput
+  routines?: Prisma.RoutineUncheckedCreateNestedManyWithoutUserInput
+  taskEvents?: Prisma.TaskEventUncheckedCreateNestedManyWithoutUserInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedCreateNestedManyWithoutUserInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedCreateNestedOneWithoutUserInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedCreateNestedManyWithoutUserInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedCreateNestedManyWithoutUserInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedCreateNestedManyWithoutUserInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutUserInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutUserInput
+  automationEvents?: Prisma.AutomationEventUncheckedCreateNestedManyWithoutUserInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
+  automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutIntegrationFencesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutIntegrationFencesInput, Prisma.UserUncheckedCreateWithoutIntegrationFencesInput>
+}
+
+export type UserUpsertWithoutIntegrationFencesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutIntegrationFencesInput, Prisma.UserUncheckedUpdateWithoutIntegrationFencesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutIntegrationFencesInput, Prisma.UserUncheckedCreateWithoutIntegrationFencesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutIntegrationFencesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutIntegrationFencesInput, Prisma.UserUncheckedUpdateWithoutIntegrationFencesInput>
+}
+
+export type UserUpdateWithoutIntegrationFencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutIntegrationFencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutUserNestedInput
+  gmailAccounts?: Prisma.GmailAccountUncheckedUpdateManyWithoutUserNestedInput
+  memories?: Prisma.PersonalMemoryUncheckedUpdateManyWithoutUserNestedInput
+  memorySettings?: Prisma.MemorySettingsUncheckedUpdateOneWithoutUserNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  taskCategories?: Prisma.TaskCategoryUncheckedUpdateManyWithoutUserNestedInput
+  taskSeries?: Prisma.TaskSeriesUncheckedUpdateManyWithoutUserNestedInput
+  routines?: Prisma.RoutineUncheckedUpdateManyWithoutUserNestedInput
+  taskEvents?: Prisma.TaskEventUncheckedUpdateManyWithoutUserNestedInput
+  taskNotifications?: Prisma.TaskNotificationUncheckedUpdateManyWithoutUserNestedInput
+  productivitySettings?: Prisma.ProductivitySettingsUncheckedUpdateOneWithoutUserNestedInput
+  taskReceipts?: Prisma.TaskCommandReceiptUncheckedUpdateManyWithoutUserNestedInput
+  calendarAccounts?: Prisma.CalendarAccountUncheckedUpdateManyWithoutUserNestedInput
+  calendarMutations?: Prisma.CalendarMutationUncheckedUpdateManyWithoutUserNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutUserNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutUserNestedInput
+  automationEvents?: Prisma.AutomationEventUncheckedUpdateManyWithoutUserNestedInput
+  automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
+  automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
+  chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutConversationsInput = {
@@ -3369,6 +3858,8 @@ export type UserCreateWithoutConversationsInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutConversationsInput = {
@@ -3400,6 +3891,8 @@ export type UserUncheckedCreateWithoutConversationsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutConversationsInput = {
@@ -3447,6 +3940,8 @@ export type UserUpdateWithoutConversationsInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationsInput = {
@@ -3478,6 +3973,8 @@ export type UserUncheckedUpdateWithoutConversationsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCalendarAccountsInput = {
@@ -3509,6 +4006,8 @@ export type UserCreateWithoutCalendarAccountsInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCalendarAccountsInput = {
@@ -3540,6 +4039,8 @@ export type UserUncheckedCreateWithoutCalendarAccountsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCalendarAccountsInput = {
@@ -3587,6 +4088,8 @@ export type UserUpdateWithoutCalendarAccountsInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCalendarAccountsInput = {
@@ -3618,6 +4121,8 @@ export type UserUncheckedUpdateWithoutCalendarAccountsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCalendarMutationsInput = {
@@ -3649,6 +4154,8 @@ export type UserCreateWithoutCalendarMutationsInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCalendarMutationsInput = {
@@ -3680,6 +4187,8 @@ export type UserUncheckedCreateWithoutCalendarMutationsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCalendarMutationsInput = {
@@ -3727,6 +4236,8 @@ export type UserUpdateWithoutCalendarMutationsInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCalendarMutationsInput = {
@@ -3758,6 +4269,8 @@ export type UserUncheckedUpdateWithoutCalendarMutationsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutGmailAccountsInput = {
@@ -3789,6 +4302,8 @@ export type UserCreateWithoutGmailAccountsInput = {
   automationNotices?: Prisma.AutomationNoticeCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGmailAccountsInput = {
@@ -3820,6 +4335,8 @@ export type UserUncheckedCreateWithoutGmailAccountsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedCreateNestedManyWithoutUserInput
   automationUsage?: Prisma.AutomationUsageUncheckedCreateNestedManyWithoutUserInput
   chatExecutions?: Prisma.ChatExecutionUncheckedCreateNestedManyWithoutUserInput
+  securityAudit?: Prisma.SecurityAuditUncheckedCreateNestedManyWithoutUserInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGmailAccountsInput = {
@@ -3867,6 +4384,8 @@ export type UserUpdateWithoutGmailAccountsInput = {
   automationNotices?: Prisma.AutomationNoticeUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGmailAccountsInput = {
@@ -3898,6 +4417,8 @@ export type UserUncheckedUpdateWithoutGmailAccountsInput = {
   automationNotices?: Prisma.AutomationNoticeUncheckedUpdateManyWithoutUserNestedInput
   automationUsage?: Prisma.AutomationUsageUncheckedUpdateManyWithoutUserNestedInput
   chatExecutions?: Prisma.ChatExecutionUncheckedUpdateManyWithoutUserNestedInput
+  securityAudit?: Prisma.SecurityAuditUncheckedUpdateManyWithoutUserNestedInput
+  integrationFences?: Prisma.IntegrationFenceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -3926,6 +4447,8 @@ export type UserCountOutputType = {
   automationNotices: number
   automationUsage: number
   chatExecutions: number
+  securityAudit: number
+  integrationFences: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3949,6 +4472,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   automationNotices?: boolean | UserCountOutputTypeCountAutomationNoticesArgs
   automationUsage?: boolean | UserCountOutputTypeCountAutomationUsageArgs
   chatExecutions?: boolean | UserCountOutputTypeCountChatExecutionsArgs
+  securityAudit?: boolean | UserCountOutputTypeCountSecurityAuditArgs
+  integrationFences?: boolean | UserCountOutputTypeCountIntegrationFencesArgs
 }
 
 /**
@@ -4101,6 +4626,20 @@ export type UserCountOutputTypeCountChatExecutionsArgs<ExtArgs extends runtime.T
   where?: Prisma.ChatExecutionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSecurityAuditArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SecurityAuditWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountIntegrationFencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.IntegrationFenceWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -4132,6 +4671,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   automationNotices?: boolean | Prisma.User$automationNoticesArgs<ExtArgs>
   automationUsage?: boolean | Prisma.User$automationUsageArgs<ExtArgs>
   chatExecutions?: boolean | Prisma.User$chatExecutionsArgs<ExtArgs>
+  securityAudit?: boolean | Prisma.User$securityAuditArgs<ExtArgs>
+  integrationFences?: boolean | Prisma.User$integrationFencesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -4189,6 +4730,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   automationNotices?: boolean | Prisma.User$automationNoticesArgs<ExtArgs>
   automationUsage?: boolean | Prisma.User$automationUsageArgs<ExtArgs>
   chatExecutions?: boolean | Prisma.User$chatExecutionsArgs<ExtArgs>
+  securityAudit?: boolean | Prisma.User$securityAuditArgs<ExtArgs>
+  integrationFences?: boolean | Prisma.User$integrationFencesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -4219,6 +4762,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     automationNotices: Prisma.$AutomationNoticePayload<ExtArgs>[]
     automationUsage: Prisma.$AutomationUsagePayload<ExtArgs>[]
     chatExecutions: Prisma.$ChatExecutionPayload<ExtArgs>[]
+    securityAudit: Prisma.$SecurityAuditPayload<ExtArgs>[]
+    integrationFences: Prisma.$IntegrationFencePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -4644,6 +5189,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   automationNotices<T extends Prisma.User$automationNoticesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$automationNoticesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationNoticePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   automationUsage<T extends Prisma.User$automationUsageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$automationUsageArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   chatExecutions<T extends Prisma.User$chatExecutionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$chatExecutionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatExecutionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  securityAudit<T extends Prisma.User$securityAuditArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$securityAuditArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SecurityAuditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  integrationFences<T extends Prisma.User$integrationFencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$integrationFencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IntegrationFencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5588,6 +6135,54 @@ export type User$chatExecutionsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.ChatExecutionScalarFieldEnum | Prisma.ChatExecutionScalarFieldEnum[]
+}
+
+/**
+ * User.securityAudit
+ */
+export type User$securityAuditArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SecurityAudit
+   */
+  select?: Prisma.SecurityAuditSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SecurityAudit
+   */
+  omit?: Prisma.SecurityAuditOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SecurityAuditInclude<ExtArgs> | null
+  where?: Prisma.SecurityAuditWhereInput
+  orderBy?: Prisma.SecurityAuditOrderByWithRelationInput | Prisma.SecurityAuditOrderByWithRelationInput[]
+  cursor?: Prisma.SecurityAuditWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SecurityAuditScalarFieldEnum | Prisma.SecurityAuditScalarFieldEnum[]
+}
+
+/**
+ * User.integrationFences
+ */
+export type User$integrationFencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the IntegrationFence
+   */
+  select?: Prisma.IntegrationFenceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the IntegrationFence
+   */
+  omit?: Prisma.IntegrationFenceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IntegrationFenceInclude<ExtArgs> | null
+  where?: Prisma.IntegrationFenceWhereInput
+  orderBy?: Prisma.IntegrationFenceOrderByWithRelationInput | Prisma.IntegrationFenceOrderByWithRelationInput[]
+  cursor?: Prisma.IntegrationFenceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IntegrationFenceScalarFieldEnum | Prisma.IntegrationFenceScalarFieldEnum[]
 }
 
 /**

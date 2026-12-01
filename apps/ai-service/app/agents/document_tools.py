@@ -4,12 +4,13 @@ import httpx
 from langchain_core.tools import tool
 from app.agents.gmail_tools import gmail_capability
 from app.core.config import settings
+from app.core.request_runtime import internal_headers
 
 async def backend(name,args):
     capability=gmail_capability.get()
     if not capability:raise ValueError('Authenticated document context required')
     async with httpx.AsyncClient(timeout=15,trust_env=False) as client:
-        response=await client.post(settings.BACKEND_API_URL.rstrip('/')+'/internal/documents/tools/'+name,headers={'x-internal-api-key':settings.INTERNAL_API_KEY,'x-gmail-capability':capability},json={'args':args})
+        response=await client.post(settings.BACKEND_API_URL.rstrip('/')+'/internal/documents/tools/'+name,headers=internal_headers(capability),json={'args':args})
         if response.status_code>=400:raise RuntimeError('Document tool failed')
         return json.dumps(response.json(),ensure_ascii=False)[:18000]
 

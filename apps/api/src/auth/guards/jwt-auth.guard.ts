@@ -1,4 +1,3 @@
-
 import {
   CanActivate,
   ExecutionContext,
@@ -9,10 +8,8 @@ import { JwtService } from '@nestjs/jwt';
 import { Request } from 'express';
 
 import { PrismaService } from '../../prisma/prisma.service';
-import {
-  AuthenticatedUser,
-  JwtPayload,
-} from '../types/jwt-payload';
+import { requestContext } from '../../security/request-context';
+import { AuthenticatedUser, JwtPayload } from '../types/jwt-payload';
 
 export interface AuthenticatedRequest extends Request {
   user: AuthenticatedUser;
@@ -26,9 +23,7 @@ export class JwtAuthGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const request = context
-      .switchToHttp()
-      .getRequest<AuthenticatedRequest>();
+    const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
 
     const authorization = request.headers.authorization;
 
@@ -38,23 +33,16 @@ export class JwtAuthGuard implements CanActivate {
 
     const [scheme, token, ...extra] = authorization.split(' ');
 
-    if (
-      scheme !== 'Bearer' ||
-      !token ||
-      extra.length > 0
-    ) {
+    if (scheme !== 'Bearer' || !token || extra.length > 0) {
       throw new UnauthorizedException('Invalid authorization header');
     }
 
     let payload: JwtPayload;
 
     try {
-      payload = await this.jwtService.verifyAsync<JwtPayload>(
-        token,
-        {
-          algorithms: ['HS256'],
-        },
-      );
+      payload = await this.jwtService.verifyAsync<JwtPayload>(token, {
+        algorithms: ['HS256'],
+      });
     } catch {
       throw new UnauthorizedException('Invalid or expired access token');
     }
@@ -92,6 +80,8 @@ export class JwtAuthGuard implements CanActivate {
       email: session.user.email,
       name: session.user.name,
     };
+    const scope = requestContext.getStore();
+    if (scope) scope.sessionId = session.id;
 
     return true;
   }

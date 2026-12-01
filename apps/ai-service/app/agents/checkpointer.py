@@ -4,16 +4,19 @@ from contextlib import asynccontextmanager
 from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 
 from app.core.config import settings
-from psycopg.conninfo import make_conninfo
+from app.core.database import pool_for
+import asyncio
+
+setup_locks={}
+prepared=set()
 
 
 @asynccontextmanager
 async def checkpoint_manager():
-    database_url = make_conninfo(settings.DATABASE_URL, connect_timeout=5,
-        options='-csearch_path=langgraph -cstatement_timeout=15000 -clock_timeout=5000')
-
-    async with AsyncPostgresSaver.from_conn_string(
-        database_url
-    ) as checkpointer:
-        await checkpointer.setup()
-        yield checkpointer
+    pool=await pool_for('checkpoints')
+    checkpointer=AsyncPostgresSaver(pool)
+    if pool not in prepared:
+        lock=setup_locks.setdefault(pool,asyncio.Lock())
+        async with lock:
+            if pool not in prepared:await checkpointer.setup();prepared.add(pool)
+    yield checkpointer

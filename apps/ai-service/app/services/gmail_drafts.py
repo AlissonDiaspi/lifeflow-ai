@@ -4,6 +4,7 @@ from app.core.config import settings
 from app.services.llm_service import llm_service
 from app.services.gmail_schema import provider_schema
 from app.services.gemini_runtime import GeminiFailure
+from app.services.model_observations import model_operation
 
 class DraftRequest(BaseModel):
     model_config=ConfigDict(extra="forbid")
@@ -14,6 +15,7 @@ class DraftRequest(BaseModel):
 class DraftResponse(BaseModel):
     body: str=Field(min_length=1,max_length=20000)
 
+@model_operation('gmail-draft-v1')
 async def draft(request: DraftRequest):
     if not settings.GMAIL_AI_ENABLED:
         raise GeminiFailure("AI_DISABLED",False)
