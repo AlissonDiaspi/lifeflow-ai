@@ -52,7 +52,7 @@ const routes: [string, RegExp][] = [
   ],
   [
     'POST',
-    /^integrations\/gmail\/accounts\/[\w-]+\/(?:sync|bootstrap|processing|ask|drafts(?:\/generate)?)$/,
+    /^integrations\/gmail\/accounts\/[\w-]+\/(?:recent|sync|bootstrap|processing|ask|drafts(?:\/generate)?)$/,
   ],
   ['GET', /^integrations\/gmail\/accounts\/[\w-]+\/drafts$/],
   [

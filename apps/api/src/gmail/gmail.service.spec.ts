@@ -317,6 +317,19 @@ describe('GmailService — OAuth 2.0', () => {
       ).rejects.toBeInstanceOf(BadGatewayException);
     });
 
+    it('indica reconexão quando o Google recusa a autorização', async () => {
+      prisma.gmailAccount.findFirst.mockResolvedValue({
+        ...account,
+        tokenExpiresAt: new Date(0),
+      });
+      oauth.refreshAccessToken.mockRejectedValueOnce({
+        response: { data: { error: 'invalid_grant' } },
+      });
+      await expect(
+        service.getAuthorizedClient(userId, accountId),
+      ).rejects.toMatchObject({ response: { code: 'GMAIL_RECONNECT_REQUIRED' } });
+    });
+
     it('exige reconexão sem refresh token', async () => {
       prisma.gmailAccount.findFirst.mockResolvedValue({
         ...account,

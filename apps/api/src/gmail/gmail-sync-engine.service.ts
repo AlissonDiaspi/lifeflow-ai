@@ -559,6 +559,21 @@ export class GmailSyncEngine {
     });
   }
 
+  async refreshRecent(userId: string, accountId: string) {
+    await this.assertAccount(userId, accountId);
+    const page = await this.reader.listMessages(
+      userId,
+      accountId,
+      20,
+      undefined,
+      'in:inbox',
+    );
+    const ids = page.messages.flatMap(({ id }) => (id ? [id] : []));
+    if (!ids.length) return { processed: 0, partial: false };
+    const result = await this.runSelected(userId, accountId, ids);
+    return { processed: result.processed, partial: result.remaining.length > 0 };
+  }
+
   async runSelected(userId: string, accountId: string, messageIds: string[]) {
     this.validateSize(messageIds.length);
     if (

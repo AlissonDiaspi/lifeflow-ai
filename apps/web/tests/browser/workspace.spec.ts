@@ -263,6 +263,10 @@ test('histórico do chat, bloqueio privado e temas acessíveis', async ({}, info
   );
   expect(await page.locator('.message-content script').count()).toBe(0);
   await expect(page.getByRole('button', { name: 'Enviar mensagem ao assistente' })).toBeDisabled();
+  await page.getByLabel('Mensagem para o assistente', {exact:true}).fill('Planeje meu dia');
+  await page.getByRole('button', { name: 'Enviar mensagem ao assistente' }).click();
+  await expect(page.getByRole('heading', {name:/Seu plano para/})).toBeVisible();
+  await expect(page.getByText(/Nenhuma alteração foi aplicada/)).toBeVisible();
   await accessibility();
   await page.getByRole('button', { name: 'Alternar tema' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

@@ -6,7 +6,7 @@ $pythonPath=Join-Path $projectRoot 'apps\ai-service\.venv\Scripts\python.exe'
 function Get-State { if(Test-Path -LiteralPath $statePath){return Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json}; return $null }
 function Matches-Process($entry){
   $process=Get-Process -Id $entry.pid -ErrorAction SilentlyContinue
-  if(-not $process){return $false}
+  if(-not $process -or -not $process.StartTime){return $false}
   return $process.StartTime.ToUniversalTime().ToString('o') -eq $entry.startedAt
 }
 if($Action -eq 'status'){

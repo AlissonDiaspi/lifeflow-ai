@@ -9,6 +9,10 @@ export class GmailSyncService {
     return this.engine.enqueue(userId, accountId, limit);
   }
 
+  refreshRecent(userId: string, accountId: string) {
+    return this.engine.refreshRecent(userId, accountId);
+  }
+
   getStatus(userId: string, accountId: string) {
     return this.engine.getStatus(userId, accountId);
   }

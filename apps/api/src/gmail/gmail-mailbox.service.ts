@@ -4,6 +4,7 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import type { Prisma } from '../../generated/prisma/client';
 import { GmailSearchService } from './gmail-search.service';
 
 @Injectable()
@@ -55,12 +56,34 @@ export class GmailMailboxService {
     await this.access.authorized(userId, accountId);
     if (!Number.isInteger(limit) || limit < 1 || limit > 100)
       throw new BadRequestException('Invalid limit');
+    let after: Prisma.GmailMessageWhereInput = {};
+    if (cursor) {
+      const anchor = await this.prisma.gmailMessage.findFirst({
+        where: { id: cursor, gmailAccountId: accountId },
+        select: { id: true, receivedAt: true },
+      });
+      if (!anchor) throw new BadRequestException('Invalid message cursor');
+      // UUID is only a tie-breaker. Page through the same chronological order
+      // even when newer messages arrive between requests; undated mail comes last.
+      after = anchor.receivedAt
+        ? {
+            OR: [
+              { receivedAt: { lt: anchor.receivedAt } },
+              { receivedAt: anchor.receivedAt, id: { lt: anchor.id } },
+              { receivedAt: null },
+            ],
+          }
+        : { receivedAt: null, id: { lt: anchor.id } };
+    }
     const rows = await this.prisma.gmailMessage.findMany({
       where: {
         gmailAccountId: accountId,
-        ...(cursor ? { id: { gt: cursor } } : {}),
+        ...after,
       },
-      orderBy: { id: 'asc' },
+      orderBy: [
+        { receivedAt: { sort: 'desc', nulls: 'last' } },
+        { id: 'desc' },
+      ],
       take: limit + 1,
       select: {
         id: true,

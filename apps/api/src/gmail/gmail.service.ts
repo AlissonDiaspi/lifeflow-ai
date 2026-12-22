@@ -296,7 +296,7 @@ export class GmailService {
     }
 
     if (!account.refreshTokenEncrypted) {
-      throw new ConflictException('Gmail account requires reconnection');
+      throw new ConflictException({ code: 'GMAIL_RECONNECT_REQUIRED' });
     }
 
     const oauth = this.oauthClient();
@@ -341,7 +341,12 @@ export class GmailService {
           ...oauth.credentials,
           ...refreshed,
         });
-      } catch {
+      } catch (error) {
+        const response = (error as { response?: { data?: { error?: string } } })
+          ?.response;
+        if (response?.data?.error === 'invalid_grant') {
+          throw new ConflictException({ code: 'GMAIL_RECONNECT_REQUIRED' });
+        }
         throw new BadGatewayException('Unable to refresh Gmail authorization');
       }
     }

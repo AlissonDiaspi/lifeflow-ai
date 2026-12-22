@@ -19,7 +19,6 @@ import { toast } from 'sonner';
 import { useAI, useUser } from '@/components/providers';
 import { PlanResult } from '@/components/results';
 import {
-  AIHint,
   Badge,
   Button,
   Detail,
@@ -33,6 +32,7 @@ import {
 } from '@/components/ui';
 import { dateLabel, responseError, useResource, useWrite } from '@/lib/api';
 import { readEvents } from '@/lib/sse';
+import { askLocal, type LocalAnswer } from '@/lib/local-assistant';
 import type { ChatResult, Conversation, Execution } from '@/lib/types';
 import { ApprovalCard } from './approvals';
 const progressNames: Record<string, string> = {
@@ -50,6 +50,8 @@ export function Chat() {
   const params = useSearchParams();
   const user = useUser();
   const ai = useAI();
+  const [local, setLocal] = useState<LocalAnswer | null>(null);
+  const [thinking, setThinking] = useState(false);
   const cache = useQueryClient();
   const [active, setActive] = useState<string | null>(null);
   const [offset, setOffset] = useState(0);
@@ -131,7 +133,22 @@ export function Chat() {
     });
   }
   async function send() {
-    if (sending || !input.trim() || !ai.allowed || interrupted) return;
+    if (sending || thinking || !input.trim() || interrupted) return;
+    if (!ai.allowed) {
+      setThinking(true);
+      setLocal(null);
+      setActive(null);
+      setStructured(null);
+      try {
+        setLocal(await askLocal(input.trim()));
+        setInput('');
+      } catch (e) {
+        toast.error(e instanceof Error ? e.message : 'Não foi possível consultar suas fontes.');
+      } finally {
+        setThinking(false);
+      }
+      return;
+    }
     const requestId = crypto.randomUUID();
     setPendingRequest(requestId);
     remember(requestId, active);
@@ -190,8 +207,9 @@ export function Chat() {
         <aside className="chat-history" aria-label="Histórico de conversas">
           <Button
             variant="secondary"
-            disabled={sending}
+            disabled={sending || thinking}
             onClick={() => {
+              setLocal(null);
               setActive(null);
               setOffset(0);
               setStructured(null);
@@ -209,8 +227,9 @@ export function Chat() {
               <button
                 key={c.id}
                 className={`conversation-link ${c.id === active ? 'active' : ''}`}
-                disabled={sending}
+                disabled={sending || thinking}
                 onClick={() => {
+                  setLocal(null);
                   setActive(c.id);
                   setOffset(0);
                   setStructured(null);
@@ -240,7 +259,7 @@ export function Chat() {
                 <CalendarDays size={16} /> Plano local
               </Button>
               <Badge tone={ai.allowed ? 'green' : 'neutral'}>
-                {ai.allowed ? 'IA disponível' : 'Modo local'}
+                {ai.allowed ? 'IA disponível' : 'Assistente local'}
               </Badge>
             </div>
           </header>
@@ -250,7 +269,31 @@ export function Chat() {
             aria-live="polite"
             aria-relevant="additions text"
           >
-            {active ? (
+            {thinking ? (
+              <Skeleton rows={4} />
+            ) : local ? (
+              <section className="answer-box">
+                <h3>{local.title}</h3>
+                {local.lines?.map((line, i) => (
+                  <p key={i} style={{ marginBlock: 10 }}>
+                    {line}
+                  </p>
+                ))}
+                {local.links?.map((link) => (
+                  <Link key={link.href} className="list-row" href={link.href}>
+                    {link.label}
+                  </Link>
+                ))}
+                {!!local.plan && (
+                  <>
+                    <Link className="button ghost" href="/app/integracoes">
+                      Ver integrações
+                    </Link>
+                    <PlanResult value={local.plan} />
+                  </>
+                )}
+              </section>
+            ) : active ? (
               conversation.isPending ? (
                 <Skeleton rows={4} />
               ) : conversation.isError ? (
@@ -332,14 +375,15 @@ export function Chat() {
                 </p>
                 <div className="chat-prompts">
                   {[
+                    'Planeje meu dia',
                     'Organize meu dia de amanhã',
                     'O que exige minha atenção nos e-mails?',
-                    'Encontre um trecho nos meus documentos',
+                    'Busque nos documentos sobre ',
                     'Quais são minhas próximas tarefas?',
                   ].map((prompt) => (
                     <button
                       key={prompt}
-                      disabled={!ai.allowed}
+                      disabled={interrupted}
                       onClick={() => {
                         setInput(prompt);
                         text.current?.focus();
@@ -434,7 +478,11 @@ export function Chat() {
               void send();
             }}
           >
-            {!ai.allowed && <AIHint compact />}
+            {!ai.allowed && (
+              <p className="muted" style={{ fontSize: 13, marginBottom: 8 }}>
+                Consultas locais sem Gemini. A resposta atual não será salva no histórico.
+              </p>
+            )}
             <div className="compose-box">
               <label className="sr-only" htmlFor="chat-input">
                 Mensagem para o assistente
@@ -446,11 +494,11 @@ export function Chat() {
                 maxLength={20000}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                disabled={!ai.allowed || sending || interrupted}
+                disabled={thinking || sending || interrupted}
                 placeholder={
                   ai.allowed
                     ? 'O que vamos organizar hoje?'
-                    : 'O histórico está disponível. Geração privada indisponível neste plano.'
+                    : 'Peça um plano para hoje ou amanhã, consulte tarefas, e-mails, documentos ou memórias.'
                 }
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -472,7 +520,8 @@ export function Chat() {
                 <Button
                   type="submit"
                   aria-label="Enviar mensagem ao assistente"
-                  disabled={!ai.allowed || !input.trim() || interrupted}
+                  busy={thinking}
+                  disabled={thinking || !input.trim() || interrupted}
                 >
                   <Send size={18} />
                 </Button>

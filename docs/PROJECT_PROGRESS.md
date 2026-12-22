@@ -1,7 +1,19 @@
 # LifeFlow AI — progresso verificado
 
-Atualizado em 30/11/2026. Fonte: código, migrações, testes executados e autorização da conversa.
+Atualizado em 22/12/2026. Fonte: código, migrações, testes executados e autorização da conversa.
 Nesta entrega, nenhum commit, push ou deploy foi realizado.
+
+## Manutenção do Gmail em 22/12/2026
+
+Na Caixa de entrada, Sincronizar consulta até 20 mensagens de `in:inbox` pela rota autenticada `POST /api/integrations/gmail/accounts/:accountId/recent`. A tela aguarda a gravação e retorna à primeira página. A importação histórica permanece separada e depende do worker. A lista local continua abrangendo as mensagens já importadas de outras pastas.
+
+Passaram 110 testes de integração Gmail, 20 testes do GmailService, 9 testes web, compilação da API e verificação de tipos web. Após a reconexão, a sincronização real processou 20 mensagens. A primeira página do GmailMailboxService continha as 20 mensagens mais recentes da caixa de entrada do Google, com a mais nova em primeiro lugar.
+
+## Assistente local em 22/12/2026
+
+Com o Gemini privado desabilitado, o chat reconhece pedidos em português por similaridade entre palavras e exemplos. “Planeje meu dia” usa o fuso de produtividade e o planejador central. A resposta inclui até quatro mensagens entre as 20 últimas sincronizadas da primeira conta ativa. A seleção considera assunto, prioridade, prazo e necessidade de resposta. Documentos e memórias usam busca textual, por exemplo `documentos "projeto"`. A resposta local é temporária. Não há geração livre, execução de ações ou envio ao Gemini nesse caminho.
+
+Validação com 14 testes web, verificação TypeScript e dois testes Playwright com dados sintéticos em desktop e celular. O calendário real solicitou reconexão. Sem disponibilidade confirmada, os horários não devem ser tratados como livres.
 
 ## Etapa atual e autorização
 
@@ -19,6 +31,8 @@ Interface, arquitetura, bibliotecas, arquivos, comandos e limitações em [FRONT
 - Seis contas de teste conhecidas removidas pelo fluxo de privacidade, sem avançar relógio; duas contas vazias de tentativas anteriores tiveram teardown restrito. Assinaturas das 21 tabelas de negócio verificadas preservadas, zero schemas temporários, migrações de produção mantidas em 29. Nenhuma nova reserva Gemini ou observação de chamada; nenhum envio real ou mutação real de evento.
 - Geração e embeddings privados continuam indisponíveis no Gemini gratuito. Perfil sem edição/recuperação de senha porque não há esses endpoints no backend. OAuth usa o callback existente, com fechamento da janela e atualização das contas; limites atuais de eventos pessoais/recorrência preservados. Não se alegou nova homologação de serviços Google por testes com fixtures.
 - Launcher local com processos ocultos, portas verificadas e parada só dos PIDs próprios: frontend 3000, API 3001, IA 18000 e PostgreSQL existente 15432. `.env`, dados pessoais, volume e outros projetos preservados. Sem commit, push ou deploy.
+
+Correção de manutenção em 01/12: a caixa Gmail ordenava mensagens por UUID, sem relação com a data. A listagem agora usa recebimento decrescente, desempate por ID e mensagens sem data ao final; o cursor mantém essa ordem entre páginas, inclusive com novas chegadas. Validada por 109 testes de integração Gmail, incluindo quatro novos casos de regressão; nenhuma chamada Gemini ou migração necessária.
 
 Próxima etapa: **fase 13 — DevOps, CI/CD e deploy público**, condicionada à autorização; nenhuma cobrança/infraestrutura pública foi criada.
 

@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { toast } from 'sonner';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import {
@@ -428,7 +429,7 @@ export function InboxPage() {
   const digest = useResource<Record<string, unknown>>(
     base && tab === 'digest' ? base + '/digest?days=7' : null,
   );
-  const write = useWrite(['integrations/gmail']);
+  const write = useWrite<{ processed: number; partial: boolean }>(['integrations/gmail']);
   const ai = useAI();
   const listing = tab === 'messages' ? (submitted ? searched : page) : special;
   const rows = tab === 'messages' ? (submitted ? searched.data : page.data?.items) : special.data;
@@ -452,10 +453,17 @@ export function InboxPage() {
           disabled={!account || write.isPending}
           busy={write.isPending}
           onClick={() =>
-            write.mutate({
-              path: base + '/sync?limit=20',
-              success: 'Sincronização solicitada. Atualize o estado em instantes.',
-            })
+            write.mutate(
+              { path: base + '/recent' },
+              {
+                onSuccess: ({ processed, partial }) => {
+                  switchTab('messages');
+                  if (partial) toast.warning('Atualização parcial. Tente sincronizar novamente.');
+                  else if (!processed) toast.info('Nenhuma mensagem na caixa de entrada do Gmail.');
+                  else toast.success('Mensagens recentes atualizadas.');
+                },
+              },
+            )
           }
         >
           <RefreshCw size={16} /> Sincronizar

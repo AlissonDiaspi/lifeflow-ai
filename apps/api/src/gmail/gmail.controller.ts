@@ -138,6 +138,14 @@ export class GmailController {
     return this.gmailReader.getMessage(user.id, accountId, messageId);
   }
 
+  @Post('accounts/:accountId/recent')
+  @HttpCode(200)
+  @UseGuards(JwtAuthGuard)
+  refreshRecent(@Req() req: Request, @Param('accountId') accountId: string) {
+    const user = (req as AuthenticatedRequest).user;
+    return this.gmailSync.refreshRecent(user.id, accountId);
+  }
+
   @Post('accounts/:accountId/sync')
   @HttpCode(202)
   @UseGuards(JwtAuthGuard)

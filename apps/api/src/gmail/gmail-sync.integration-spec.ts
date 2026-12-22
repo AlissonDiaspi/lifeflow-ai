@@ -1611,6 +1611,113 @@ describe('Gmail durable synchronization / real PostgreSQL, synthetic Gmail', () 
       .send({ q: 'Test', userId: 'other-user' })
       .expect(400);
   });
+  it('HTTP lists newest received mail first and paginates ties and undated messages consistently', async () => {
+    const ids = [
+      '10000000-0000-4000-8000-000000000001',
+      '90000000-0000-4000-8000-000000000001',
+      '80000000-0000-4000-8000-000000000001',
+      'ffffffff-0000-4000-8000-000000000001',
+      'ffffffff-0000-4000-8000-000000000002',
+      '70000000-0000-4000-8000-000000000001',
+    ];
+    const dates = [
+      '2026-12-01T10:00:00Z',
+      '2026-11-30T10:00:00Z',
+      '2026-11-30T10:00:00Z',
+      '2026-11-20T10:00:00Z',
+      null,
+      null,
+    ];
+    await prisma.gmailMessage.createMany({
+      data: ids.map((id, i) => ({
+        id,
+        gmailAccountId: accountId,
+        gmailMessageId: 'ordered-' + i,
+        receivedAt: dates[i] ? new Date(dates[i]) : null,
+      })),
+    });
+    const authorization = 'Bearer ' + (await token());
+    type Page = { items: { id: string }[]; nextCursor: string | null };
+    const getPage = async (cursor?: string) => {
+      const response = await request(app.getHttpServer())
+        .get(
+          endpoint(
+            'local/messages?limit=2' + (cursor ? '&cursor=' + cursor : ''),
+          ),
+        )
+        .set('Authorization', authorization)
+        .expect(200);
+      return response.body as Page;
+    };
+    const first = await getPage();
+    expect(first.items.map((m) => m.id)).toEqual(ids.slice(0, 2));
+    expect(first.nextCursor).toBe(ids[1]);
+    // Arrival ahead of the current cursor must not repeat or skip older rows.
+    const newest = await prisma.gmailMessage.create({
+      data: {
+        gmailAccountId: accountId,
+        gmailMessageId: 'arrived-between-pages',
+        receivedAt: new Date('2026-12-02T10:00:00Z'),
+      },
+    });
+    const second = await getPage(first.nextCursor!);
+    expect(second.items.map((m) => m.id)).toEqual(ids.slice(2, 4));
+    const third = await getPage(second.nextCursor!);
+    expect(third.items.map((m) => m.id)).toEqual(ids.slice(4));
+    expect(third.nextCursor).toBeNull();
+    expect(
+      new Set(
+        [...first.items, ...second.items, ...third.items].map((m) => m.id),
+      ).size,
+    ).toBe(6);
+    expect((await getPage()).items[0].id).toBe(newest.id);
+  });
+  it('HTTP rejects another account cursor without exposing its messages', async () => {
+    const foreign = await prisma.gmailAccount.create({
+      data: {
+        userId,
+        email: 'other@example.test',
+        googleAccountId: randomUUID(),
+        accessTokenEncrypted: 'synthetic',
+      },
+    });
+    const message = await prisma.gmailMessage.create({
+      data: {
+        gmailAccountId: foreign.id,
+        gmailMessageId: 'foreign-cursor',
+        receivedAt: new Date(),
+      },
+    });
+    await request(app.getHttpServer())
+      .get(endpoint('local/messages?cursor=' + message.id))
+      .set('Authorization', 'Bearer ' + (await token()))
+      .expect(400);
+  });
+  it('HTTP rejects missing or deleted chronological anchors', async () => {
+    await request(app.getHttpServer())
+      .get(endpoint('local/messages?cursor=' + randomUUID()))
+      .set('Authorization', 'Bearer ' + (await token()))
+      .expect(400);
+  });
+  it('HTTP returns a single chronological page without a cursor when all messages fit', async () => {
+    const created = await prisma.gmailMessage.create({
+      data: {
+        gmailAccountId: accountId,
+        gmailMessageId: 'only-message',
+        receivedAt: new Date(),
+      },
+    });
+    const response = await request(app.getHttpServer())
+      .get(endpoint('local/messages?limit=20'))
+      .set('Authorization', 'Bearer ' + (await token()))
+      .expect(200);
+    const body = response.body as {
+      items: { id: string }[];
+      nextCursor: string | null;
+    };
+    expect(body.items.map((m) => m.id)).toEqual([created.id]);
+    expect(body.nextCursor).toBeNull();
+  });
   it('HTTP exposes dashboard and scheduled digest configuration to the owner', async () => {
     await batch();
     const authorization = 'Bearer ' + (await token());
@@ -1730,6 +1837,26 @@ describe('Gmail durable synchronization / real PostgreSQL, synthetic Gmail', () 
       }),
     ).toMatchObject({ status: 'PENDING', attempts: 0 });
     expect(await prisma.gmailWorkJob.count()).toBe(2);
+  });
+
+  it('refreshes the inbox independently of the import queue', async () => {
+    await expect(engine.refreshRecent('other', accountId)).rejects.toThrow();
+    expect(reader.listMessages).not.toHaveBeenCalled();
+    reader.listMessages.mockResolvedValueOnce({ messages: [] });
+    expect(await engine.refreshRecent(userId, accountId)).toEqual({
+      processed: 0,
+      partial: false,
+    });
+    remote.set('m2', message('m2'));
+    reader.listMessages.mockResolvedValueOnce({ messages: [{ id: 'm2' }] });
+    expect(await engine.refreshRecent(userId, accountId)).toEqual({
+      processed: 1,
+      partial: false,
+    });
+    expect(reader.listMessages).toHaveBeenCalledWith(
+      userId, accountId, 20, undefined, 'in:inbox',
+    );
+    expect(await prisma.gmailMessage.count()).toBe(1);
   });
 
   it('imports selected messages without advancing an unrelated bootstrap checkpoint', async () => {
