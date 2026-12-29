@@ -232,7 +232,7 @@ export function Documents() {
               <Empty
                 icon={FileText}
                 title={search ? 'Nenhum arquivo com esse nome' : 'Sua biblioteca começa aqui'}
-                description="Guarde documentos e encontre trechos com busca local. A geração de respostas depende de uma modalidade de IA compatível."
+                description="Adicione um documento para encontrar trechos por palavra ou frase."
               />
             </Panel>
           ) : (
@@ -277,7 +277,7 @@ export function Documents() {
         <Panel className="panel-pad">
           <PanelTitle
             title="Encontre o trecho certo"
-            subtitle="A busca textual é local. Busca híbrida e respostas com IA ficam disponíveis quando a modalidade permitir."
+            subtitle="A busca por palavras funciona localmente. A busca híbrida e as respostas com IA dependem do plano do Gemini."
           />
           <form onSubmit={ask}>
             <Field label="O que você quer encontrar?">
@@ -462,7 +462,7 @@ export function Documents() {
                 </Button>
                 <Confirm
                   title="Reprocessar documento?"
-                  description="Uma nova extração será colocada na fila. O estado de processamento será atualizado."
+                  description="O LifeFlow vai extrair o texto novamente. Você pode acompanhar o progresso aqui."
                   busy={write.isPending}
                   dangerous={false}
                   onConfirm={() =>
@@ -478,7 +478,7 @@ export function Documents() {
                 </Confirm>
                 <Confirm
                   title="Excluir documento e suas versões?"
-                  description="O acesso será removido e os arquivos entrarão na fila de exclusão segura."
+                  description="Você perderá o acesso ao documento agora. Os arquivos serão excluídos em segundo plano."
                   busy={write.isPending}
                   onConfirm={async () => {
                     await write.mutateAsync({
@@ -501,7 +501,7 @@ export function Documents() {
                 <Failure error={chunks.error} retry={chunks.refetch} />
               ) : !chunks.data.length ? (
                 <p className="muted" style={{ marginTop: 12 }}>
-                  Nenhum trecho disponível. Confira o estado de extração e se o worker está ativo.
+                  Ainda não há trechos disponíveis. Confira se a extração do texto já terminou.
                 </p>
               ) : (
                 chunks.data.map((c) => (

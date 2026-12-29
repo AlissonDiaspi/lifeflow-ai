@@ -47,16 +47,10 @@ export function Dashboard() {
     <>
       <div className="page-heading">
         <div>
-          <div className="eyebrow">SEU DIA, COM MAIS CLAREZA</div>
-          <h1>
-            Olá, {user?.name.split(' ')[0]} <span className="muted">— bom ter você aqui.</span>
-          </h1>
-          <p
-            className="muted"
-            style={{ marginTop: 9, textTransform: 'capitalize', fontSize: '.875rem' }}
-          >
-            {today}
-          </p>
+          <div className="eyebrow dashboard-date">
+            <CalendarDays size={15} aria-hidden="true" /> {today}
+          </div>
+          <h1>Olá, {user?.name.split(' ')[0]}!</h1>
         </div>
         <Link href="/app/tarefas?nova=1" className="button primary">
           <Plus size={17} /> Nova tarefa
@@ -64,14 +58,11 @@ export function Dashboard() {
       </div>
       <section className="dashboard-hero">
         <div>
-          <div className="eyebrow">UM POUCO DE FOCO FAZ DIFERENÇA</div>
           <h2>
-            Menos coisas na cabeça.
-            <br />
-            <em>Mais espaço para o seu dia.</em>
+            Vamos organizar <em>seu dia?</em>
           </h2>
           <p>
-            Comece pelo que importa. Suas tarefas, ideias e compromissos encontram um lugar aqui.
+            Confira suas prioridades ou peça ao assistente um plano com suas tarefas e compromissos.
           </p>
           <div className="inline-actions">
             <Link href="/app/tarefas" className="button primary">
@@ -82,17 +73,13 @@ export function Dashboard() {
             </Link>
           </div>
         </div>
-        <div className="hero-graphic" aria-hidden="true">
-          <Layers3 size={53} strokeWidth={1.2} />
-          <i />
-        </div>
       </section>
       <div className="stats-grid">
         {[
           {
             title: 'Tarefas em aberto',
             value: tasks.isSuccess ? open.length : '—',
-            sub: 'Na página recente · até 50',
+            sub: 'Entre as 50 tarefas mais recentes',
             icon: CheckSquare2,
             href: '/app/tarefas',
           },
@@ -105,14 +92,14 @@ export function Dashboard() {
               : accounts.isSuccess
                 ? '—'
                 : '…',
-            sub: account ? 'Amostra local · até 20' : 'Conecte sua conta Gmail',
+            sub: account ? 'Até 20 pendências sincronizadas' : 'Conecte sua conta Gmail',
             icon: Inbox,
             href: '/app/emails',
           },
           {
             title: 'Documentos',
             value: documents.isSuccess ? documents.data.length : '—',
-            sub: 'Na página recente · até 50',
+            sub: 'Até 50 documentos recentes',
             icon: FileText,
             href: '/app/documentos',
           },
@@ -246,7 +233,7 @@ export function Dashboard() {
         </div>
         <div className="stack">
           <Panel>
-            <PanelTitle title="Seu ritmo" subtitle="Progresso das tarefas na página recente" />
+            <PanelTitle title="Seu ritmo" subtitle="Progresso das tarefas exibidas no painel" />
             <div className="progress-panel">
               <div
                 className="progress-ring"

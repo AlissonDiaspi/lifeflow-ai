@@ -15,8 +15,8 @@ export class ApiError extends Error {
 const errors: Record<string, string> = {
   GMAIL_RECONNECT_REQUIRED: 'Em Integrações, clique em Conectar Gmail e autorize a mesma conta novamente.',
   PRIVATE_AI_POLICY_REQUIRED:
-    'A IA para dados privados está indisponível na modalidade gratuita do Gemini.',
-  GEMINI_DAILY_BUDGET_EXHAUSTED: 'A cota diária de IA foi atingida. Tente após a reposição.',
+    'O LifeFlow não envia dados privados ao Gemini no plano gratuito.',
+  GEMINI_DAILY_BUDGET_EXHAUSTED: 'Você atingiu o limite diário de consultas ao Gemini. Tente amanhã.',
   GEMINI_CIRCUIT_OPEN: 'O Gemini está temporariamente indisponível. Aguarde antes de tentar.',
   CALENDAR_PERMISSION_REQUIRED: 'Reconecte o Calendar para conceder as permissões necessárias.',
   CALENDAR_API_DISABLED: 'Ative a Google Calendar API no projeto conectado.',

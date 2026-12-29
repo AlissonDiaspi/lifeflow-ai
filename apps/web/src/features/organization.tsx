@@ -264,7 +264,7 @@ function RoutineForm({
       <p className="muted" style={{ fontSize: '.8125rem', marginTop: 18 }}>
         {routine
           ? 'A frequência e os passos existentes são preservados. Você pode gerenciar cada tarefa recorrente na aba ao lado.'
-          : 'O worker de produtividade gera as tarefas a partir da recorrência. Os horários digitados usam o fuso do navegador.'}
+          : 'As tarefas são criadas em segundo plano na frequência escolhida. Os horários seguem o fuso do seu navegador.'}
       </p>
       <div className="form-actions">
         <Button variant="secondary" type="button" onClick={close}>
@@ -374,7 +374,7 @@ export function Routines() {
                 </Button>
                 <Confirm
                   title="Excluir rotina?"
-                  description="A rotina e suas séries serão removidas. Tarefas já geradas seguem as regras de preservação do backend."
+                  description="Você vai excluir a rotina e suas séries. Nenhuma nova tarefa será criada a partir delas."
                   busy={write.isPending}
                   onConfirm={() =>
                     write.mutateAsync({
@@ -632,8 +632,8 @@ function AutomationForm({ close }: { close: () => void }) {
         </>
       )}
       <div className="warning-box">
-        A regra será ativada. Execuções seguem os limites do backend, dependem do worker ativo e
-        respeitam aprovações quando há uma ação sensível.
+        A regra ficará ativa e será executada em segundo plano, dentro dos limites diários.
+        Ações sensíveis ainda precisam da sua aprovação.
       </div>
       <div className="form-actions">
         <Button variant="secondary" type="button" onClick={close}>
@@ -761,14 +761,14 @@ export function Automations() {
                 />
                 <Confirm
                   title="Executar esta regra agora?"
-                  description="Uma execução será colocada na fila. O resultado e eventuais pedidos de aprovação aparecem no histórico."
+                  description="O LifeFlow vai executar a regra em segundo plano. Confira o resultado e os pedidos de aprovação no histórico."
                   dangerous={false}
                   busy={write.isPending}
                   onConfirm={async () => {
                     const result = await write.mutateAsync({
                       path: `automations/rules/${rule.id}/run`,
                       data: { idempotencyKey: crypto.randomUUID() },
-                      success: 'Execução colocada na fila.',
+                      success: 'Execução solicitada. Acompanhe pelo histórico.',
                     });
                     setRun(result.id);
                   }}
@@ -789,7 +789,7 @@ export function Automations() {
             <Empty
               icon={CalendarClock}
               title="O histórico começa com a primeira execução"
-              description="Acompanhe estados, resultados, retentativas e pedidos de aprovação."
+              description="Veja o andamento, os resultados, as novas tentativas e os pedidos de aprovação."
             />
           ) : (
             history.data.map((r) => (
@@ -816,8 +816,8 @@ export function Automations() {
       ) : (
         <Panel className="panel-pad">
           <PanelTitle
-            title="Uso com limites claros"
-            subtitle="Limites reais retornados pelo backend, por dia UTC."
+            title="Uso diário"
+            subtitle="Os limites são renovados à meia-noite no horário UTC."
           />
           {limits.isPending ? (
             <Skeleton rows={3} />
@@ -879,7 +879,7 @@ export function Automations() {
                 ) && (
                   <Confirm
                     title="Cancelar execução?"
-                    description="O backend interromperá o que ainda puder ser cancelado. Operações já confirmadas não são desfeitas."
+                    description="O LifeFlow vai interromper as etapas que ainda podem ser canceladas. As ações já confirmadas serão mantidas."
                     busy={write.isPending}
                     onConfirm={() =>
                       write.mutateAsync({

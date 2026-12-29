@@ -8,7 +8,6 @@ import {
   Layers3,
   MessageCircle,
   ShieldCheck,
-  Sparkles,
   Workflow,
 } from 'lucide-react';
 import { Brand } from '@/components/brand';
@@ -29,9 +28,6 @@ export default function Landing() {
       <main id="main">
         <section className="landing-hero">
           <div className="landing-copy">
-            <span className="pill">
-              <Sparkles size={15} /> Menos ruído. Mais intenção.
-            </span>
             <h1>
               Sua vida tem
               <br />
@@ -138,7 +134,7 @@ export default function Landing() {
               {
                 icon: MessageCircle,
                 title: 'Um assistente com contexto',
-                text: 'Converse com seu espaço quando houver uma modalidade de IA compatível com seus dados.',
+                text: 'Peça um plano para hoje, confira seus e-mails e encontre trechos nos seus documentos.',
                 color: 'teal',
               },
             ].map(({ icon: Icon, title, text, color }) => (
@@ -167,8 +163,8 @@ export default function Landing() {
               e-mails e alterações na agenda exigem confirmação.
             </p>
             <p>
-              Na modalidade gratuita do Gemini, conteúdo privado não é encaminhado à IA. Seu espaço
-              local continua disponível.
+              No plano gratuito, o LifeFlow mantém seus dados privados fora do Gemini. Você ainda
+              pode usar o assistente local para organizar o dia.
             </p>
             <Link href="/cadastro" className="button primary">
               Criar meu espaço

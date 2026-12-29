@@ -164,7 +164,7 @@ export function AuthForm({ register: registering = false }: { register?: boolean
             </Link>
           </p>
           <div className="auth-security">
-            <Check size={15} /> Sessão protegida. Sem tokens no armazenamento do navegador.
+            <Check size={15} /> Sua sessão é protegida por cookies de acesso restrito.
           </div>
         </div>
         <Link href="/" className="back-home">

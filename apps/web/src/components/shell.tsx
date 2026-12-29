@@ -93,12 +93,11 @@ export function Shell({ children }: { children: ReactNode }) {
     <>
       <div className="sidebar-brand">
         <Brand />
-        <span className="workspace-label">ESPAÇO PESSOAL</span>
       </div>
       <button className="quick-search" onClick={() => setCommand(true)}>
         <Search size={17} />
         <span>Ir para…</span>
-        <kbd>⌘ K</kbd>
+        <kbd>Ctrl K</kbd>
       </button>
       <nav aria-label="Navegação principal">
         {['Seu espaço', 'Conhecimento', 'Organização', 'Preferências'].map((group) => (
@@ -116,7 +115,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 >
                   <Icon size={19} strokeWidth={1.7} />
                   <span>{title}</span>
-                  {href === '/app/chat' && <span className="nav-tag">AI</span>}
+                  {href === '/app/chat' && <span className="nav-tag">IA</span>}
                 </Link>
               ))}
           </div>

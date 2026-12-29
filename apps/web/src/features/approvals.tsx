@@ -136,7 +136,7 @@ export function ApprovalCard({ approval, onDone }: { approval: Approval; onDone?
         description={
           decision
             ? 'A confirmação pode executar a operação no serviço conectado.'
-            : 'A operação não será executada por esta aprovação.'
+            : 'Se você recusar, o LifeFlow não realizará esta ação.'
         }
       >
         {decision && draft.data ? (

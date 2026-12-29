@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" fill="none">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#fff6b8"/>
+      <stop offset="1" stop-color="#fdf6cf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ridge" x2="0.25" y2="1">
+      <stop stop-color="#3ba18b"/><stop offset="1" stop-color="#09685e"/>
+    </linearGradient>
+    <path id="pine" d="M0 0l-4 14 2-1-5 13 4-2-6 14 7-2v6h4v-6l7 2-6-14 4 2-5-13 2 1Z"/>
+    <g id="woods">
+      <use href="#pine" transform="translate(1 7) scale(.9)"/>
+      <use href="#pine" transform="translate(11 14) scale(.7)"/>
+      <use href="#pine" transform="translate(21 -5) scale(1.3)"/>
+      <use href="#pine" transform="translate(31 5)"/>
+      <use href="#pine" transform="translate(42 16) scale(.65)"/>
+      <use href="#pine" transform="translate(50 2)"/>
+    </g>
+  </defs>
+  <circle cx="610" cy="147" r="232" fill="url(#glow)"/>
+  <circle cx="610" cy="147" r="68" fill="#fffad9"/>
+  <g stroke="#fff" opacity=".66" stroke-linecap="round">
+    <path d="M363 103h114m-48-8h68m159 27h96m-70 9h110m-334 22h110" stroke-width="3"/>
+    <circle cx="610" cy="147" r="92"/><circle cx="610" cy="147" r="111" opacity=".6"/>
+  </g>
+  <path d="M418 69q7-1 11 5 3-8 12-10m15 15q6-1 10 4 4-7 10-7m266-17q7 0 10 5 3-8 12-9" stroke="#19645d" stroke-linecap="round" stroke-width="2"/>
+  <path fill="#95d4bc" d="M0 222Q112 116 210 151T400 161Q469 142 521 175T640 170L732 127Q763 112 800 134L900 94V361H0Z"/>
+  <path fill="#64bba4" d="M0 230Q140 214 277 160T473 189Q556 236 704 166T900 148V361H0Z"/>
+  <path fill="#b9edda" d="M306 216H830V360H306Z"/>
+  <path stroke="#fdfde6" stroke-linecap="round" stroke-width="3" d="M548 223h114m-146 10h92m-24 12h109m-152 14h66m-91 16h118m-150 17h105"/>
+  <path fill="url(#ridge)" d="M900 118Q841 143 763 189T594 220Q696 226 726 245T900 288ZM0 176Q160 101 306 187T545 221Q349 248 493 288L0 360Z"/>
+  <g fill="#14645b">
+    <use href="#woods" transform="translate(730 206) scale(.75)"/><use href="#woods" transform="translate(769 187)"/><use href="#woods" transform="translate(812 164) scale(1.5)"/>
+    <path d="M900 184Q840 189 780 222T621 280Q530 287 437 360H900Z"/>
+  </g>
+  <g fill="#0c4944">
+    <path d="M900 232Q821 228 732 281T491 360H900ZM0 219Q184 215 360 291T562 360H0Z"/>
+    <use href="#woods" transform="translate(674 290) scale(.94)"/><use href="#woods" transform="translate(725 255) scale(1.3)"/>
+    <use href="#woods" transform="translate(800 191) scale(2.2)"/><use href="#woods" transform="translate(279 241) scale(1.4)"/>
+  </g>
+</svg>

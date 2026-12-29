@@ -1,16 +1,16 @@
 @import url('./workspace.css');
 :root {
-  --bg: #f6f8fa;
+  --bg: #f3f7f6;
   --surface: #fff;
-  --surface-alt: #f9fafb;
-  --ink: #202c32;
-  --muted: #52656e;
-  --faint: #52656e;
-  --border: #e5ebed;
-  --accent: #14765d;
-  --accent-hover: #0c624b;
-  --accent-soft: #e9f5ef;
-  --sidebar: #fcfdfd;
+  --surface-alt: #f7faf9;
+  --ink: #142e2b;
+  --muted: #526963;
+  --faint: #526963;
+  --border: #dce7e3;
+  --accent: #087357;
+  --accent-hover: #065b47;
+  --accent-soft: #dff6ed;
+  --sidebar: #102e2b;
   --red: #b93845;
   --red-soft: #fff0f1;
   --amber: #946520;
@@ -22,17 +22,17 @@
   color-scheme: light;
 }
 [data-theme='dark'] {
-  --bg: #131c20;
-  --surface: #1a262b;
-  --surface-alt: #202e34;
-  --ink: #edf4f4;
+  --bg: #0c191a;
+  --surface: #142526;
+  --surface-alt: #1a3030;
+  --ink: #ecf7f4;
   --muted: #a6b8bd;
   --faint: #a0b2b9;
-  --border: #304047;
-  --accent: #7bd7b2;
+  --border: #294342;
+  --accent: #72e4c0;
   --accent-hover: #9be5c5;
-  --accent-soft: #203c33;
-  --sidebar: #172226;
+  --accent-soft: #193e36;
+  --sidebar: #0b1f20;
   --red: #ff9ba5;
   --red-soft: #432a32;
   --amber: #edc783;
@@ -364,14 +364,6 @@ button:focus:not(:focus-visible) {
 }
 .sidebar-brand {
   padding: 0 10px 24px;
-}
-.workspace-label {
-  display: block;
-  margin-top: 23px;
-  font-size: 0.6875rem;
-  letter-spacing: 2px;
-  font-weight: 600;
-  color: var(--faint);
 }
 .quick-search {
   display: flex;
@@ -741,7 +733,7 @@ button:focus:not(:focus-visible) {
 .field small.field-error {
   color: var(--red);
 }
-input:not([type='checkbox']):not([type='radio']),
+input:not([type='checkbox']):not([type='radio']):not(:where(.sr-only)),
 textarea,
 select {
   background: var(--surface);
@@ -1093,23 +1085,11 @@ select {
   align-items: center;
   min-height: 720px;
 }
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border: 1px solid var(--border);
-  background: var(--surface-alt);
-  border-radius: 30px;
-  font-size: 0.8125rem;
-  color: var(--accent);
-  font-weight: 500;
-}
 .landing-copy h1 {
   font-size: clamp(2.8rem, 4.7vw, 4.5rem);
   line-height: 1.12;
   letter-spacing: -3px;
-  margin: 27px 0 25px;
+  margin: 0 0 25px;
 }
 .landing-copy em,
 .control-section em {

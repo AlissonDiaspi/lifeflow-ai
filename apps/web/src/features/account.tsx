@@ -259,7 +259,7 @@ export function Integrations() {
         <Panel className="panel-pad">
           <PanelTitle
             title="Gemini"
-            subtitle="A modalidade configurada define quais dados podem ser processados."
+            subtitle="Veja quais recursos de IA estão disponíveis na sua conta."
           />
           <div className="inline-actions" style={{ marginBottom: 16 }}>
             <span className="art-icon green">
@@ -270,13 +270,12 @@ export function Integrations() {
             </Badge>
           </div>
           <p style={{ fontSize: '.9375rem', lineHeight: 1.8 }}>
-            A modalidade gratuita confirmada não recebe seus e-mails, documentos, memórias ou
-            conversas privadas. Busca textual, organização local e rascunhos manuais continuam
-            disponíveis.
+            No plano gratuito, o LifeFlow não envia e-mails, documentos, memórias ou conversas
+            ao Gemini. Você ainda pode buscar por palavras, planejar o dia e escrever rascunhos.
           </p>
           <p style={{ fontSize: '.8125rem', marginTop: 14 }}>
-            O limite configurado continua em 20 requisições por dia. Esta tela não consulta o modelo
-            e não ativa cobrança.
+            O LifeFlow permite até 20 consultas ao Gemini por dia. Abrir esta página não consome
+            sua cota.
           </p>
           <Link
             href="/app/privacidade"
@@ -468,8 +467,8 @@ export function Settings() {
               <input readOnly value={user?.email ?? ''} />
             </Field>
             <p className="muted" style={{ fontSize: '.8125rem' }}>
-              O backend atual não oferece edição de perfil ou recuperação de senha. Seus dados de
-              acesso não são alterados por esta tela.
+              Você pode consultar seus dados aqui. A edição do perfil e a recuperação de senha ainda
+              não estão disponíveis.
             </p>
             <Link href="/app/privacidade" className="button secondary" style={{ marginTop: 18 }}>
               <ShieldCheck size={16} /> Gerenciar sessões e privacidade
@@ -493,7 +492,7 @@ export function Settings() {
         <Panel className="panel-pad">
           <PanelTitle
             title="Seu ritmo de trabalho"
-            subtitle="Essas preferências orientam o planejamento determinístico."
+            subtitle="O assistente usa essas preferências para sugerir horários para suas tarefas."
           />
           {settings.isPending ? (
             <Skeleton />
@@ -530,19 +529,18 @@ export function Privacy() {
             <PanelTitle title="Seu espaço, suas escolhas" />
             <h3>O que fica no LifeFlow</h3>
             <p>
-              Mensagens sincronizadas, documentos, tarefas, memórias e histórico são guardados pelo
-              backend, com acesso vinculado à sua conta. A interface não salva esses conteúdos em
-              localStorage.
+              O LifeFlow guarda suas mensagens sincronizadas, documentos, tarefas, memórias e
+              histórico no servidor. Para acessar esses dados, entre na sua conta.
             </p>
             <h3>O que vai para a IA</h3>
             <p>
-              Na modalidade gratuita confirmada do Gemini, o envio de conteúdo privado está
-              bloqueado. Isso inclui gerar novos resumos, respostas e embeddings privados.
+              No plano gratuito, seus dados privados ficam fora do Gemini. Por isso, o LifeFlow
+              não usa o Gemini para resumir, responder ou fazer buscas por significado nesses dados.
             </p>
             <h3>Ações que pedem confirmação</h3>
             <p>
-              Rascunhos não são envios. E-mails e alterações no Calendar precisam de aprovação
-              explícita. Falhas sem confirmação devem ser consultadas antes de repetir.
+              Você precisa aprovar o envio de e-mails e as alterações no Google Calendar. Se não
+              receber uma confirmação, confira o resultado antes de tentar de novo.
             </p>
             <div className="inline-actions">
               <Link href="/app/integracoes" className="button secondary">
@@ -559,9 +557,9 @@ export function Privacy() {
               subtitle="Requer sua senha e confirmação explícita."
             />
             <p style={{ fontSize: '.875rem', marginBottom: 18 }}>
-              A conta fica inacessível imediatamente. Após uma janela de segurança, o worker remove
-              dados locais, arquivos e checkpoints. Eventos e mensagens já enviados no Google não
-              são apagados.
+              Você perde o acesso à conta imediatamente. Após um período de segurança, o LifeFlow
+              apaga seus dados, arquivos e histórico em segundo plano. Seus e-mails e eventos no
+              Google permanecem intactos.
             </p>
             <Button variant="danger" onClick={() => setErase(true)}>
               <Trash2 size={16} /> Solicitar exclusão
@@ -627,7 +625,7 @@ export function Privacy() {
         title={receipt ? 'Exclusão solicitada' : 'Você quer excluir sua conta?'}
         description={
           receipt
-            ? 'O acesso foi desativado. A limpeza de dados é assíncrona.'
+            ? 'Seu acesso foi desativado. A exclusão dos dados continua em segundo plano.'
             : 'Esta operação não pode ser desfeita pelo frontend.'
         }
       >
@@ -635,8 +633,8 @@ export function Privacy() {
           <>
             <div className="success-box">Solicitação recebida. Referência: {receipt}</div>
             <p>
-              O processamento depende do worker de privacidade. A revogação remota no Google pode
-              não ser confirmada; você também pode revisar os acessos na sua conta Google.
+              A exclusão pode levar alguns minutos. Para confirmar que o LifeFlow perdeu o
+              acesso ao Google, confira as permissões na sua Conta do Google.
             </p>
             <Button
               style={{ marginTop: 20 }}
@@ -672,8 +670,8 @@ export function Privacy() {
             }}
           >
             <p className="warning-box">
-              A conta será desativada agora. Conteúdo local entra na fila de exclusão. Operações
-              externas em andamento podem impedir a solicitação.
+              Ao confirmar, você perde o acesso à conta e a exclusão dos dados é agendada. Se uma
+              ação estiver em andamento em outro serviço, talvez seja preciso aguardar.
             </p>
             <Field label="Sua senha atual">
               <input

@@ -5,6 +5,11 @@ import { useSearchParams } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   CalendarDays,
+  Sunrise,
+  Inbox,
+  FileSearch,
+  ListChecks,
+  BookOpen,
   LoaderCircle,
   MessageCircle,
   Plus,
@@ -98,6 +103,7 @@ export function Chat() {
   }, [user]);
   useEffect(() => () => controller.current?.abort(), []);
   useEffect(() => {
+    if (!conversation.data?.messages?.length && !progress) return;
     bottom.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [conversation.data?.messages?.length, progress]);
   function remember(requestId: string, conversationId?: string | null) {
@@ -349,8 +355,8 @@ export function Chat() {
                     !conversation.data.approvals?.length && (
                       <Empty
                         icon={MessageCircle}
-                        title="A conversa está aberta"
-                        description="Quando a modalidade de IA permitir dados privados, você poderá continuar por aqui."
+                        title="Ainda não há mensagens nesta conversa"
+                        description="Experimente pedir ao assistente que organize seu dia."
                       />
                     )}
                   {(offset > 0 || (conversation.data.messages?.length ?? 0) >= 100) && (
@@ -375,12 +381,33 @@ export function Chat() {
                 </p>
                 <div className="chat-prompts">
                   {[
-                    'Planeje meu dia',
-                    'Organize meu dia de amanhã',
-                    'O que exige minha atenção nos e-mails?',
-                    'Busque nos documentos sobre ',
-                    'Quais são minhas próximas tarefas?',
-                  ].map((prompt) => (
+                    { icon: Sunrise, label: 'Planejar hoje', prompt: 'Planeje meu dia' },
+                    {
+                      icon: CalendarDays,
+                      label: 'Organizar amanhã',
+                      prompt: 'Organize meu dia de amanhã',
+                    },
+                    {
+                      icon: Inbox,
+                      label: 'Revisar e-mails',
+                      prompt: 'O que exige minha atenção nos e-mails?',
+                    },
+                    {
+                      icon: ListChecks,
+                      label: 'Ver tarefas',
+                      prompt: 'Quais são minhas próximas tarefas?',
+                    },
+                    {
+                      icon: FileSearch,
+                      label: 'Buscar documentos',
+                      prompt: 'Busque nos documentos sobre ',
+                    },
+                    {
+                      icon: BookOpen,
+                      label: 'Consultar memórias',
+                      prompt: 'Busque nas memórias sobre ',
+                    },
+                  ].map(({ icon: Icon, label, prompt }) => (
                     <button
                       key={prompt}
                       disabled={interrupted}
@@ -389,7 +416,8 @@ export function Chat() {
                         text.current?.focus();
                       }}
                     >
-                      {prompt}
+                      <Icon size={18} aria-hidden="true" />
+                      {label}
                     </button>
                   ))}
                 </div>
@@ -425,7 +453,7 @@ export function Chat() {
                       {receipt.data.errorCode && (
                         <p style={{ marginTop: 10, fontSize: '.8125rem' }}>
                           {receipt.data.errorCode === 'PRIVATE_AI_POLICY_REQUIRED'
-                            ? 'A modalidade gratuita bloqueou o processamento privado.'
+                            ? 'O Gemini gratuito não pode processar seus dados privados.'
                             : 'A execução precisa de revisão antes de continuar.'}
                         </p>
                       )}
@@ -480,7 +508,8 @@ export function Chat() {
           >
             {!ai.allowed && (
               <p className="muted" style={{ fontSize: 13, marginBottom: 8 }}>
-                Consultas locais sem Gemini. A resposta atual não será salva no histórico.
+                O assistente local consulta seus dados sem usar o Gemini. A resposta não fica no
+                histórico.
               </p>
             )}
             <div className="compose-box">
@@ -496,9 +525,7 @@ export function Chat() {
                 onChange={(e) => setInput(e.target.value)}
                 disabled={thinking || sending || interrupted}
                 placeholder={
-                  ai.allowed
-                    ? 'O que vamos organizar hoje?'
-                    : 'Peça um plano para hoje ou amanhã, consulte tarefas, e-mails, documentos ou memórias.'
+                  ai.allowed ? 'O que vamos organizar hoje?' : 'O que você quer organizar?'
                 }
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -538,7 +565,7 @@ export function Chat() {
         open={planOpen}
         onOpenChange={setPlanOpen}
         title="Um plano para o seu dia"
-        description="Planejamento determinístico, sem chamada Gemini. Consulta tarefas e calendários selecionados."
+        description="O LifeFlow sugere horários com base nas suas tarefas e nos calendários selecionados, sem enviar dados ao Gemini."
         wide
       >
         <form
@@ -553,7 +580,7 @@ export function Chat() {
         >
           <Field
             label="Dia do planejamento"
-            hint="De hoje até um ano, no fuso configurado em produtividade."
+            hint="Escolha uma data entre hoje e daqui a um ano. Deixe em branco para planejar amanhã."
           >
             <input type="date" name="day" />
           </Field>

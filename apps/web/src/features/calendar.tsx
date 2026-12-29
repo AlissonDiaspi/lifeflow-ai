@@ -551,7 +551,7 @@ export function CalendarPage() {
         open={!!proposal}
         onOpenChange={(v) => !v && setProposal(null)}
         title="Revise sua proposta"
-        description="A operação ainda depende de uma decisão explícita."
+        description="Revise os detalhes e decida se quer aplicar a alteração."
         wide
       >
         {proposal && (

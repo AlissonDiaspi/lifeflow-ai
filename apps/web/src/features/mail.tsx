@@ -161,7 +161,7 @@ export function DraftComposer({
             </Button>
             {!ai.allowed && (
               <p className="muted" style={{ fontSize: '.75rem', marginTop: 8 }}>
-                Geração privada indisponível no Gemini gratuito. Você pode escrever normalmente.
+                No plano gratuito, escreva o rascunho diretamente no campo de mensagem.
               </p>
             )}
           </>
@@ -638,8 +638,8 @@ export function InboxPage() {
                 <>
                   <h2 style={{ marginBottom: 18 }}>Sua semana em e-mails</h2>
                   <p className="muted" style={{ fontSize: '.875rem', marginBottom: 20 }}>
-                    Resumo extraído das mensagens já sincronizadas e analisadas. Esta visualização
-                    não usa uma nova chamada Gemini.
+                    Este resumo reúne as mensagens já sincronizadas e analisadas. Abrir o resumo
+                    não consome sua cota do Gemini.
                   </p>
                   <DigestResult
                     value={digest.data}

@@ -8,6 +8,7 @@ import '@fontsource/manrope/600.css';
 import '@fontsource/manrope/700.css';
 import '@fontsource/manrope/800.css';
 import './globals.css';
+import './theme.css';
 import { Providers } from '@/components/providers';
 export const metadata: Metadata = {
   title: { default: 'LifeFlow AI — mais espaço para viver', template: '%s · LifeFlow' },
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
     'Seu espaço para organizar e-mails, tarefas, documentos e agenda. Com clareza, contexto e você no controle.',
   robots: { index: false, follow: false },
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#f6f8fa' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#102e2b' };
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const nonce = (await headers()).get('x-nonce') ?? '';
   return (

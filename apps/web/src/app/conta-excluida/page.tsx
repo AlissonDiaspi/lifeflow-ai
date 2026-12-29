@@ -19,8 +19,8 @@ export default function DeletedAccount() {
       <ShieldCheck size={42} color="var(--accent)" />
       <h1>Exclusão solicitada.</h1>
       <p>
-        Seu acesso foi desativado. A limpeza de dados, arquivos e histórico é assíncrona e depende
-        do worker de privacidade, após a janela mínima de segurança.
+        Seu acesso foi desativado. Após um período de segurança, o LifeFlow vai excluir seus dados,
+        arquivos e histórico em segundo plano.
       </p>
       {receipt && (
         <p style={{ fontSize: '.875rem', overflowWrap: 'anywhere' }}>Referência: {receipt}</p>
